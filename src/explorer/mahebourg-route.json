@@ -1,0 +1,24 @@
+{
+  "id": "mahebourg-osrm",
+  "source": "https://routing.openstreetmap.de/routed-car/route/v1/driving/57.705500,-20.407010;57.709115,-20.405494?overview=full&geometries=geojson&steps=false&generate_hints=false",
+  "attribution": "© OpenStreetMap contributors · Routing by FOSSGIS OSRM",
+  "license": "ODbL-1.0",
+  "retrieved": "2026-12-01",
+  "sourceSha256": "ea980996b6f99ed0ea5f0c1d5fd3dd89222dcb72b5e7019933b7f1b023f147ee",
+  "distanceM": 412.9,
+  "durationS": 37.2,
+  "points": [
+    [57.7055,-20.40701],
+    [57.706134,-20.406744],
+    [57.706725,-20.406496],
+    [57.707124,-20.406328],
+    [57.707535,-20.406153],
+    [57.707935,-20.405988],
+    [57.708136,-20.405905],
+    [57.708242,-20.405859],
+    [57.708308,-20.405832],
+    [57.708643,-20.405688],
+    [57.708765,-20.40564],
+    [57.709115,-20.405494]
+  ]
+}

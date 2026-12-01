@@ -5,6 +5,7 @@ import {createContext,runInContext} from 'node:vm';
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {createStreetLayout,roadStyle} from '../src/explorer/street-layout.js';
+import {routedFleet} from '../src/explorer/simulated-traffic.js';
 
 const source=readFileSync(new URL('../src/explorer/app.js',import.meta.url),'utf8');
 function production(start,end){
@@ -16,7 +17,7 @@ const emptyRegion={id:'port-louis',roads:[],buildings:[],parks:[]};
 function streaming(){
  const reads=[],builds=[],root=new THREE.Group(),nodes=new Map();
  let keys=['A','B','C'],height=40,load=async ks=>ks.map(()=>({roads:[],buildings:[]}));
- const scope=createContext({THREE,createStreetLayout,roadStyle,AbortController,Set,performance,root,markers:[],cars:[],buildingHits:[],cpuFaces:[],
+ const scope=createContext({THREE,createStreetLayout,roadStyle,routedFleet,AbortController,Set,performance,root,markers:[],cars:[],buildingHits:[],cpuFaces:[],
   groups:{},selectedBuilding:null,renderedStreet:null,sceneryKey:'',current:emptyRegion,overviewMode:false,
   roamingRegion:null,streetRequest:null,roamKey:'',roamGeneration:0,demActive:false,demToken:0,surface:null,
   tileIndex:new Set(keys),terrainMeshes:null,roadTapVersion:0,roadPickPaths:[],selectedRoad:null,trafficLines:[],

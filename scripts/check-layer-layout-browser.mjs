@@ -38,6 +38,12 @@ try{
   `});
   await send('Page.navigate',{url:app});await wait('window.__MU_TEST__?.().region && document.querySelector("#loading").hidden && typeof document.querySelector("#layers-button").onclick==="function"');
   assert.equal(await ev("getComputedStyle(document.querySelector('.progress i')).animationName"),'none','Loading animation respects reduced motion');
+  await ev("document.querySelector('#help').click()");
+  assert.deepEqual(await ev(`(()=>{
+    const dialog=document.querySelector('#about'),heading=dialog.querySelector('h2');
+    return {open:dialog.open,heading:heading.textContent,lead:heading.nextElementSibling.tagName,eyebrows:document.querySelectorAll('.eyebrow').length};
+  })()`),{open:true,heading:'Welcome to Mauritius Life.',lead:'P',eyebrows:0});
+  await ev("document.querySelector('#close-about').click()");
   await ev("document.querySelector('#layers-button').click()");
   assert.equal(await ev("document.querySelector('#layers-button').getAttribute('aria-expanded')"),'true');
   await mkdir(output,{recursive:true});
@@ -55,21 +61,23 @@ try{
     const closed=await ev(`(()=>{
       const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom,width:r.width,height:r.height}};
       const overlap=(a,b)=>a.x<b.right&&a.right>b.x&&a.y<b.bottom&&a.bottom>b.y;
-      const tools=rect(document.querySelector('.right-tools')),rail=rect(document.querySelector('.explore-rail')),dock=rect(document.querySelector('footer'));
+      const tools=rect(document.querySelector('.right-tools')),rail=rect(document.querySelector('.explore-rail')),dock=rect(document.querySelector('footer')),credits=rect(document.querySelector('.credits'));
       const small=[];for(const e of document.querySelectorAll('body *')){
         const s=getComputedStyle(e);if(s.visibility==='hidden'||s.display==='none')continue;
         for(const n of e.childNodes)if(n.nodeType===3&&n.textContent.trim()){
           const range=document.createRange();range.selectNode(n);const r=range.getBoundingClientRect();
-          if(r.width&&r.height&&parseFloat(s.fontSize)<11)small.push({text:n.textContent.trim(),size:s.fontSize});
+          if(r.width&&r.height&&parseFloat(s.fontSize)<12)small.push({text:n.textContent.trim(),size:s.fontSize});
         }
       }
       return {controls:[...document.querySelectorAll('.right-tools > button,#layers-button,#help,#overview')].map(rect),
-        overlap:overlap(tools,rail)||overlap(tools,dock)||overlap(rail,dock),small,
+        overlap:overlap(tools,rail)||overlap(tools,dock)||overlap(rail,dock)||overlap(dock,credits),small,
+        compactLabelFont:parseFloat(getComputedStyle(document.querySelector('#layers-button'),'::after').fontSize),
         overflow:document.documentElement.scrollWidth>innerWidth};
     })()`);
     assert.equal(closed.overflow,false,JSON.stringify({width,closed}));
-    assert.equal(closed.overlap,false,'Closed tools, search rail and town dock must not overlap: '+width);
-    assert.deepEqual(closed.small,[],'Visible functional text must be at least 11px');
+    assert.equal(closed.overlap,false,'Closed tools, search rail, town dock and credits must not overlap: '+width+'x'+height);
+    assert.deepEqual(closed.small,[],'Visible functional text must be at least 12px at '+width+'x'+height);
+    if(width<=600||height<=650)assert.ok(closed.compactLabelFont>=12,'Compact Style label must be at least 12px');
     for(const c of closed.controls)assert.ok(c.width>=44&&c.height>=44&&c.x>=0&&c.right<=width&&c.y>=0&&c.bottom<=height,JSON.stringify({width,c}));
     const closedShot=await send('Page.captureScreenshot',{format:'png'});
     await writeFile(`${output}/closed-${width}x${height}.png`,Buffer.from(closedShot.data,'base64'));

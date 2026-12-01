@@ -7,6 +7,7 @@ import {searchPlaces,panelAlpha} from './search.js';
 import {TerrainSurface} from './surface.js';
 import {TileStore,visibleTileKeys} from './streaming.js';
 import {trafficTile, readTraffic, refreshMs, congestionColors, normalizeTrafficToken} from './traffic.js';
+import {routedFleet} from './simulated-traffic.js';
 import {ribbon,roadPass} from './road-ribbon.js';
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -393,14 +394,20 @@ function buildWorld(region,isOverview=false){clearWorld();if(region.id!=='free')
   }
  }
  for(const b of buildingHits.filter(b=>b.b.name).slice(0,8)){const icon=/bank/i.test(b.b.name)?'🏦':/mosq|church|temple/i.test(b.b.name)?'🏛':/market|shop|store/i.test(b.b.name)?'🛍':'📍';marker(b.b.name,icon,b.center,()=>showBuilding(b));}
- const selected=region.roads.filter(r=>['primary','secondary','tertiary','residential'].includes(r.kind)&&r.points.length>2).filter((r,i)=>i%7===0).slice(0,14);
- for(const [i,r]of selected.entries()){const g=new THREE.Group();traffic.add(g);const paint=['#efce67','#b95747','#e8e7dc','#367586','#94acb7'][i%5];
+ const routed=routedFleet(region.tileKeys);
+ const selected=region.roads.filter(r=>['primary','secondary','tertiary','residential'].includes(r.kind)&&r.points.length>2).filter((r,i)=>i%7===0).slice(0,14-routed.length);
+ const local=selected.map(r=>{
+  const curve=new THREE.CurvePath(),pts=r.points.map(fromGeo);for(const p of pts)p.y=groundY(p)+.13;
+  for(let j=1;j<pts.length;j++)curve.add(new THREE.LineCurve3(pts[j-1],pts[j]));
+  return {curve,lane:r.kind==='residential'?.15:.23,offset:seeded(r.id),speed:.7/Math.max(curve.getLength(),1)};
+ });
+ for(const [i,plan]of [...routed,...local].entries()){const g=new THREE.Group();traffic.add(g);const paint=['#efce67','#b95747','#e8e7dc','#367586','#94acb7'][i%5];
  box(g,paint,0,.045,0,.18,.075,.44);
  box(g,'#394f5b',0,.12,-.015,.155,.06,.22);
  box(g,paint,0,.18,-.015,.14,.016,.14);
  for(const x of [-.09,.09])for(const z of [-.135,.135])box(g,'#293133',x,.005,z,.025,.07,.075);
  for(const x of [-.061,.061]){box(g,'#fff0c5',x,.08,.22,.037,.025,.006);box(g,'#b83c37',x,.08,-.22,.037,.025,.006);}
- compile(g);const curve=new THREE.CurvePath();const pts=r.points.map(fromGeo);for(const p of pts)p.y=groundY(p)+.13;for(let j=1;j<pts.length;j++)curve.add(new THREE.LineCurve3(pts[j-1],pts[j]));cars.push({g,curve,lane:r.kind==='residential'?.15:.23,offset:seeded(r.id),speed:.7/Math.max(curve.getLength(),1)});}
+ compile(g);g.visible=!plan.sample;cars.push({g,...plan});}
  }else{
  for(const r of data.regions)marker(r.name,r.icon,fromGeo(r.center),()=>goRegion(r.id));
  // Overview uses DEM only. Named illustrative scenery loads in nearby detail views.
@@ -494,7 +501,7 @@ function pose(target,world=false,animate=true,mode='close'){roadTapVersion++;if(
  const aspect=host.clientWidth/host.clientHeight;if(world)span=Math.min(MAX_VIEW,Math.max(span,6000/aspect));else if(aspect<.8)span*=1.3;
  resize();controls.minZoom=span/MAX_VIEW;controls.maxZoom=span/MIN_VIEW;desiredView=null;anchor=null;setView(animate?initial:span);
  const pos=target.clone().add(world?vector(1700,7000,3900):mode==='building'?vector(24,48,40):vector(90,170,130));if(animate){animation={initial,end:span,start:performance.now(),from:camera.position.clone(),to:pos,fromTarget:controls.target.clone(),toTarget:target};}else{camera.position.copy(pos);controls.target.copy(target);controls.update();}dirty=true;}
-function goRegion(id,animate=true){clearRoadSelection();dismissSearch();searchLocation=null;marineSource(null);streetRequest?.abort();roamingRegion=null;roamGeneration++;roamKey='';const r=data.regions.find(r=>r.id===id);if(!r)return;demActive=false;buildWorld(r);$('region-tag').textContent=r.tag;$('region-name').innerHTML=r.name+'<span>.</span>';$('region-description').textContent=r.description;$('world-status').textContent='Building close-up · '+r.name;$('overview').classList.remove('active');document.querySelectorAll('.destination').forEach(b=>b.classList.toggle('active',b.dataset.region===id));pose(closeFocus(r),false,animate,'close');void requestElevation();}
+function goRegion(id,animate=true){clearRoadSelection();dismissSearch();searchLocation=null;marineSource(null);streetRequest?.abort();roamingRegion=null;roamGeneration++;roamKey='';const r=data.regions.find(r=>r.id===id);if(!r)return;demActive=false;buildWorld(r);$('region-name').innerHTML=r.name+'<span>.</span>';$('region-description').textContent=r.description;$('world-status').textContent='Building close-up · '+r.name;$('overview').classList.remove('active');document.querySelectorAll('.destination').forEach(b=>b.classList.toggle('active',b.dataset.region===id));pose(closeFocus(r),false,animate,'close');void requestElevation();}
 function showBuilding(entry){selectedBuilding=entry;$('detail').hidden=false;$('building-name').textContent=entry.b.name||'Island rooftop';$('building-description').textContent=`Footprint from OpenStreetMap. ${entry.known?'Height based on a mapped height or level count.':'Height is an illustration; no usable height was recorded.'} Shown at ${heightScale}× height. Colours and rooftop details are decorative.`;$('building-link').href=`https://www.openstreetmap.org/way/${entry.b.id}`;}
 function setTerrainStatus(text){$('terrain-status').textContent=text;}
 async function requestElevation(){
@@ -535,7 +542,7 @@ function localFrame(mode){pose(controls.target.clone(),false,true,mode);}
 function freeLabel(wide){
  marineSource(searchLocation);
  const island=wide&&view()>450;
- $('region-tag').textContent=searchLocation?.kind??'FREE EXPLORATION';$('region-name').textContent=searchLocation?.name??'Mauritius.';
+ $('region-name').textContent=searchLocation?.name??'Mauritius.';
  $('region-description').textContent=searchLocation?.description??'WASD to travel. Point and scroll to explore anywhere on the island.';
  $('world-status').textContent=island?'Island map':searchLocation?.scenery?'Illustrative landmark':'Mapped streets';$('overview').classList.toggle('active',island);
  document.querySelectorAll('.destination.active').forEach(b=>b.classList.remove('active'));
@@ -599,7 +606,7 @@ function setupSearch(){
   const target=fromGeo(place.center);target.y=groundY(target);
   pose(target,false,!matchMedia('(prefers-reduced-motion: reduce)').matches,'close');if(place.scenery&&animation)animation.end=place.view??75;if(place.marine){const marineView=place.view*Math.max(1,host.clientHeight/host.clientWidth);if(animation)animation.end=marineView;else setView(marineView);void getMarineControls().then(m=>m.setEnabled(true)).catch(()=>{});}marineSource(place);input.value=place.name;
   $('region-name').textContent=place.name;$('region-description').textContent=place.description??'Explore the surrounding streets and landscape with WASD or the mouse.';
-  $('region-tag').textContent=place.kind;status.textContent='Exploring '+place.name;
+  status.textContent='Exploring '+place.name;
  }
  async function update(){
   const token=++queryVersion,q=input.value.trim();
@@ -685,7 +692,7 @@ function setupInteraction(){
  };
  $('clear-road').onclick=()=>{clearRoadSelection();$('search-status').textContent='Road selection cleared. Search another road or place.';};
  $('destinations').innerHTML=data.regions.map(r=>`<button class="destination" data-region="${r.id}"><span class="destination-icon">${r.icon}</span><span><strong>${r.name}</strong><small>${r.tag}</small></span></button>`).join('');document.querySelectorAll('.destination').forEach(b=>b.onclick=()=>goRegion(b.dataset.region));
- $('overview').onclick=()=>{clearRoadSelection();dismissSearch();searchLocation=null;marineSource(null);streetRequest?.abort();roamingRegion=null;roamGeneration++;roamKey='';demActive=false;buildWorld(current,true);$('region-tag').textContent='ONE ISLAND. MANY LITTLE WORLDS.';$('region-name').innerHTML='Mauritius<span>.</span>';$('region-description').textContent='Point at any part of the island and scroll into its streets. This is the main island, shaped by OpenStreetMap.';$('world-status').textContent='The whole island';$('overview').classList.add('active');document.querySelectorAll('.destination').forEach(b=>b.classList.remove('active'));pose(fromGeo([57.565,-20.265]),true,true);void requestElevation();};
+ $('overview').onclick=()=>{clearRoadSelection();dismissSearch();searchLocation=null;marineSource(null);streetRequest?.abort();roamingRegion=null;roamGeneration++;roamKey='';demActive=false;buildWorld(current,true);$('region-name').innerHTML='Mauritius<span>.</span>';$('region-description').textContent='Point at any part of the island and scroll into its streets. This is the main island, shaped by OpenStreetMap.';$('world-status').textContent='The whole island';$('overview').classList.add('active');document.querySelectorAll('.destination').forEach(b=>b.classList.remove('active'));pose(fromGeo([57.565,-20.265]),true,true);void requestElevation();};
  $('reset').onclick=()=>roamingRegion?localFrame('close'):pose(overviewMode?fromGeo([57.565,-20.265]):cameraMode==='district'?fromGeo(current.center):closeFocus(current),overviewMode,true,overviewMode?'overview':cameraMode==='district'?'district':'close');
  $('close-view').onclick=()=>{if(overviewMode||roamingRegion){localFrame('close');return;}pose(closeFocus(current),false,true,'close');$('world-status').textContent='Building close-up · '+current.name;};
  $('district-view').onclick=()=>{if(overviewMode||roamingRegion){localFrame('district');return;}pose(fromGeo(current.center),false,true,'district');$('world-status').textContent='District view · '+current.name;};
@@ -728,7 +735,9 @@ function animateCars(time){
  lastCarTime=time;
  for(const car of cars){
   const t=(time*.001*car.speed+car.offset)%1;
-  const p=car.curve.getPoint(t,carPoint),tangent=car.curve.getTangent(t,carTangent);
+  const p=carPoint,tangent=carTangent;
+  if(car.sample){car.g.visible=car.sample(t,p,tangent);if(!car.g.visible)continue;}
+  else {car.curve.getPoint(t,p);car.curve.getTangent(t,tangent);}
   car.g.position.set(p.x+tangent.z*car.lane,0,p.z-tangent.x*car.lane);
   car.g.position.y=groundY(car.g.position)+.056;car.g.rotation.y=Math.atan2(tangent.x,tangent.z);
  }
@@ -816,4 +825,5 @@ if(import.meta.hot){
 }
 
 // Supported smoke-test state, separate from geographic accuracy claims.
-window.__MU_TEST__=(includeRoadSamples=false)=>({roadIndexReady:!!roadIndex,roadCount:roadIndex?.roads.length??0,roadHover:roadHover?.id??null,roadSelection:selectedRoad?{id:selectedRoad.road.id,name:selectedRoad.road.name,ready:!!selectedRoad.paths,wayIds:selectedRoad.road.wayIds}:null,roadMeshes:groups.roadSelection?.children.length??0,roadGeometryBuckets:roadGeometryCache.size,roadSamples:includeRoadSamples&&roadIndex?screenRoads().flatMap(r=>r.points.slice(1).map((b,i)=>({wayId:r.wayId,id:roadsByWay.get(r.wayId)?.id,x:(r.points[i].x+b.x)/2,y:(r.points[i].y+b.y)/2}))).filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>340&&p.x<host.clientWidth-90&&p.y>110&&p.y<host.clientHeight-170).slice(0,100):undefined,trafficKey,trafficLines:trafficLines.length,trafficMeshes:groups.flow?.children.length??0,trafficVertices:groups.flow?.children.reduce((n,m)=>n+m.geometry.attributes.position.count,0)??0,sceneryVisible:groups.scenery?.visible??false,scenery:groups.scenery?.userData.sites??[],sceneryMeshes:groups.scenery?.children.length??0,region:current?.id||null,overview:overviewMode,view:view(),target:controls?.target.toArray(),roamKey,cachedTiles:tileStore.cache.size,dem:demActive,theme:themeId,cameraMode,span,zoom:camera.zoom,focus:current?focusCache.get(current.id):null,buildingHits:buildingHits.length,roads:overviewMode?data.mainRoads.length:(roamingRegion??current)?.roads.length||0,software,marine:marineControls?.stats()??null});
+const visibleRouteCars=()=>cars.filter(c=>c.routeId&&c.g.visible&&groups.traffic?.visible);
+window.__MU_TEST__=(includeRoadSamples=false)=>({roadIndexReady:!!roadIndex,roadCount:roadIndex?.roads.length??0,roadHover:roadHover?.id??null,roadSelection:selectedRoad?{id:selectedRoad.road.id,name:selectedRoad.road.name,ready:!!selectedRoad.paths,wayIds:selectedRoad.road.wayIds}:null,roadMeshes:groups.roadSelection?.children.length??0,roadGeometryBuckets:roadGeometryCache.size,roadSamples:includeRoadSamples&&roadIndex?screenRoads().flatMap(r=>r.points.slice(1).map((b,i)=>({wayId:r.wayId,id:roadsByWay.get(r.wayId)?.id,x:(r.points[i].x+b.x)/2,y:(r.points[i].y+b.y)/2}))).filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>340&&p.x<host.clientWidth-90&&p.y>110&&p.y<host.clientHeight-170).slice(0,100):undefined,simulatedCars:{total:cars.length,routed:visibleRouteCars().map(c=>c.g.position.toArray()),routeIds:[...new Set(visibleRouteCars().map(c=>c.routeId))]},trafficKey,trafficLines:trafficLines.length,trafficMeshes:groups.flow?.children.length??0,trafficVertices:groups.flow?.children.reduce((n,m)=>n+m.geometry.attributes.position.count,0)??0,sceneryVisible:groups.scenery?.visible??false,scenery:groups.scenery?.userData.sites??[],sceneryMeshes:groups.scenery?.children.length??0,region:current?.id||null,overview:overviewMode,view:view(),target:controls?.target.toArray(),roamKey,cachedTiles:tileStore.cache.size,dem:demActive,theme:themeId,cameraMode,span,zoom:camera.zoom,focus:current?focusCache.get(current.id):null,buildingHits:buildingHits.length,roads:overviewMode?data.mainRoads.length:(roamingRegion??current)?.roads.length||0,software,marine:marineControls?.stats()??null});

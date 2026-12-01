@@ -259,7 +259,27 @@ and dedicated Chrome debugger on port 9238. `APP_URL`, `CHROME_DEBUG_URL` and
 external provider fetches; native-device performance and live DEM/traffic
 accuracy are not established by it.
 
-## Optional traffic overlay in the main explorer
+## Simulated cars
+
+**Layers & Style → Simulated cars** runs locally. With street detail loaded,
+some cars follow bundled OpenStreetMap driving routes calculated by
+[FOSSGIS OSRM](https://routing.openstreetmap.de/about.html):
+
+| Area | Route snapshot |
+| --- | ---: |
+| Port Louis | [3.06 km](src/explorer/port-louis-route.json) |
+| Grand Baie | [643 m](src/explorer/grand-baie-route.json) |
+| Mahébourg | [413 m](src/explorer/mahebourg-route.json) |
+| Tamarin | [751 m](src/explorer/tamarin-route.json) |
+
+Routed cars appear only on loaded street tiles. Areas without a bundled route
+retain the original local simulation. The routes and estimated travel times
+are illustrative, not live speeds or congestion. No API key or visitor request
+to the routing service is needed. Each snapshot records its source, date and
+checksum. Data © OpenStreetMap contributors, ODbL.
+[Fix the map](https://www.openstreetmap.org/fixthemap).
+
+## Optional live traffic overlay in the main explorer
 
 Open **Layers & Style → Mapbox public token**, paste your public `pk.` token and
 select **Apply & refresh**. Then enable **Mapbox traffic · centre tile**. Replacing
