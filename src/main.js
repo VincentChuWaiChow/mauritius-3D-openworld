@@ -10,6 +10,7 @@ import {
 import { DESTINATIONS, DEFAULT_DESTINATION, DEFAULT_PALETTE, renderExperience, setCameraFrame } from './experience.js';
 import { fetchJSON, parseOSM } from './data-source.js';
 import { bundledKey, localBounds, createVectorScene, recolorVectorScene, disposeGroup as clearGroup } from './vector-scene.js';
+import { createWebGLRenderer } from './webgl-renderer.js';
 import './style.css';
 
 // Island overview uses z11: 5x5 visible raster tiles cover the main island.
@@ -53,7 +54,7 @@ scene.fog = new THREE.FogExp2(palette.fog, 0.000014);
 
 let renderer;
 try {
-  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  renderer = await createWebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 } catch (error) {
   console.error('WebGL renderer unavailable', error);
   setStatus('WebGL2 is required. Enable hardware acceleration in your browser.');

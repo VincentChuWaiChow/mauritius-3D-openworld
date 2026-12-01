@@ -29,13 +29,20 @@ test('production assets and textures work under the GitHub Pages project path', 
       for (const page of ['index.html', 'classic.html'])
         assert.ok(!eager(page).has(entry[0]), `${module} must not be imported eagerly by ${page}`);
     }
+    const renderer = deferred.find(([key]) => key.endsWith('/renderers/WebGLRenderer.js'));
+    const shaderChunk = Object.keys(manifest).find(key => manifest[key].name === 'three-shaders');
+    assert.ok(renderer, 'WebGL renderer must be a real dynamic chunk');
+    assert.ok(shaderChunk && eager(renderer[0]).has(shaderChunk), 'WebGL shader library must be a separate renderer dependency');
     for (const chunk of Object.values(manifest)) {
       if (chunk.file.endsWith('.js'))
-        assert.ok((await stat(join(outDir, chunk.file))).size <= 500_000, `${chunk.file} exceeds the 500 kB chunk budget`);
+        assert.ok((await stat(join(outDir, chunk.file))).size <= 275_000, `${chunk.file} exceeds the 275 kB chunk budget`);
     }
     for (const page of ['index.html', 'classic.html']) {
+      const imports = eager(page);
+      assert.ok([...imports].some(key => manifest[key].dynamicImports?.includes(renderer[0])), `${page} must be able to load the renderer`);
+      assert.ok(!imports.has(renderer[0]) && !imports.has(shaderChunk), `${page} must not preload the renderer or its shader library`);
       let bytes = 0;
-      for (const key of eager(page)) bytes += (await stat(join(outDir, manifest[key].file))).size;
+      for (const key of imports) bytes += (await stat(join(outDir, manifest[key].file))).size;
       assert.ok(bytes <= 625_000, `${page} eager JS grew beyond the 625 kB baseline guard: ${bytes}`);
     }
     const explorer = await readFile(join(outDir, 'index.html'), 'utf8');

@@ -39,8 +39,10 @@ const waitFor = async (expression, label) => {
   throw Error('Timed out: ' + label);
 };
 const count = suffix => requests.filter(path => path.endsWith(suffix)).length;
+const rendererChunks = () => requests.filter(path => /\/(WebGLRenderer|three-shaders)-[^/]+\.js$/.test(path));
 try {
   await send('Page.enable'); await send('Page.bringToFront'); await send('Runtime.enable'); await send('Network.enable');
+  await send('Network.setCacheDisabled', {cacheDisabled: true});
   await send('Page.addScriptToEvaluateOnNewDocument', {source: `
     const originalFetch = fetch.bind(window);
     window.__failPlaceLoad = false;
@@ -57,6 +59,8 @@ try {
   await send('Page.navigate', {url: appURL});
   await waitFor('window.__MU_TEST__?.().buildingHits > 0', 'explorer first view');
   await sleep(1200);
+  assert.equal(await ev('__MU_TEST__().software'), false, 'WebGL must initialize on the supported path');
+  assert.equal(new Set(rendererChunks()).size, 2, 'Explorer loads the renderer and its separate shader chunk');
   assert.equal(count('/places.json'), 0, 'Place index must not be a startup request');
   assert(!requests.some(path => /\/(scenery|vector-tile|pbf|traffic-decoder)-[^/]+\.js$/.test(path)),
     'Optional modules must not load at startup');
@@ -85,6 +89,7 @@ try {
   requests.length = 0; responses.length = 0;
   await send('Page.navigate', {url: new URL('classic.html', appURL).href});
   await waitFor("document.querySelector('#app canvas') && document.getElementById('surfaceDetail')", 'classic initialization');
+  assert.equal(new Set(rendererChunks()).size, 2, 'Classic loads the same renderer and shader chunks');
   await sleep(1500);
   for (const atlas of ['surface-atlas.png', 'building-atlas.png'])
     assert.equal(count('/' + atlas), 0, 'Classic must not download atlases at 0% texture');
@@ -100,6 +105,19 @@ try {
   for (const atlas of ['surface-atlas.png', 'building-atlas.png']) assert.equal(count('/' + atlas), 1);
   assert.deepEqual(errors, []);
   console.log('Classic lazy atlases PASS: no startup downloads, both loaded successfully once on demand, no shader/JS errors');
+
+  requests.length = 0;
+  await send('Page.addScriptToEvaluateOnNewDocument', {source: `
+    const getContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function(type, ...args) {
+      return type === 'webgl2' ? null : getContext.call(this, type, ...args);
+    };
+  `});
+  await send('Page.navigate', {url: appURL});
+  await waitFor('window.__MU_TEST__?.().buildingHits > 0 && __MU_TEST__().software', 'explorer software fallback');
+  assert.deepEqual(rendererChunks(), [], 'Software mode must not request either WebGL chunk');
+  assert.deepEqual(errors, []);
+  console.log('Renderer chunks PASS: WebGL explorer and classic load both chunks; software explorer loads neither');
 } finally {
   ws.close(); await fetch(debuggerURL + '/json/close/' + tab.id);
 }

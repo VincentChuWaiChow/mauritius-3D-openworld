@@ -14,6 +14,7 @@ import {project, unproject} from './geo.js';
 import {TerrainCache, buildTerrainGeometry} from './terrain.js';
 import {THEMES,selectLook,windowSlots} from './style.js';
 import {selectBuildingCluster,cameraSpan} from './focus.js';
+import {createWebGLRenderer} from '../webgl-renderer.js';
 document.documentElement.dataset.started='true';
 const assets=import.meta.env.BASE_URL+'explorer/';
 const $=id=>document.getElementById(id),host=$('world');
@@ -758,7 +759,17 @@ function tick(time){requestAnimationFrame(tick);if(document.hidden){previousFram
  if(dirty||controls.autoRotate){if(software)softwareRender();else renderer.render(scene,camera);updateLabels();dirty=false;}lastRender=time;
 }
 async function init(){try{
- try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.setClearColor(colors.water);}catch(error){software=true;const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');if(!ctx)throw new Error('This browser cannot create a drawing canvas.');renderer={domElement:canvas,ctx,ratio:Math.min(devicePixelRatio,1.25),setSize(w,h){canvas.width=w*this.ratio;canvas.height=h*this.ratio;canvas.style.width=w+'px';canvas.style.height=h+'px';}};$('renderer-status').textContent='Three.js · software view';}
+ const rendererReady=createWebGLRenderer({antialias:true}).then(webgl=>{
+   renderer=webgl;renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.setClearColor(colors.water);
+ }).catch(()=>{
+   software=true;const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');if(!ctx)throw new Error('This browser cannot create a drawing canvas.');renderer={domElement:canvas,ctx,ratio:Math.min(devicePixelRatio,1.25),setSize(w,h){canvas.width=w*this.ratio;canvas.height=h*this.ratio;canvas.style.width=w+'px';canvas.style.height=h+'px';}};$('renderer-status').textContent='Three.js · software view';
+ });
+ // Start the map data request while Vite downloads the WebGL chunks.
+ const mapReady=fetch(assets+'mauritius-osm.json').then(response=>{
+   if(!response.ok)throw new Error('The OpenStreetMap dataset could not be loaded. Please reload.');
+   return response.json();
+ });
+ [,data]=await Promise.all([rendererReady,mapReady]);
  renderer.domElement.setAttribute('aria-label','Explore Mauritius: WASD to move, drag to rotate, point and scroll to zoom');renderer.domElement.tabIndex=0;host.append(renderer.domElement);controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=false;controls.screenSpacePanning=false;controls.maxPolarAngle=Math.PI*.43;controls.minPolarAngle=.001;controls.minZoom=.35;controls.maxZoom=18;controls.autoRotateSpeed=.4;controls.addEventListener('change',()=>{roadTapVersion++;dirty=true;});controls.addEventListener('start',()=>{roadTapVersion++;animation=null;desiredView=null;anchor=null;roadDragging=true;clearRoadHover();});controls.addEventListener('end',()=>{roadDragging=false;});
  renderer.domElement.addEventListener('wheel',e=>{
    e.preventDefault();e.stopImmediatePropagation();
@@ -776,7 +787,6 @@ async function init(){try{
  window.addEventListener('blur',()=>held.clear());
  document.addEventListener('visibilitychange',()=>{previousFrame=null;held.clear();clearRoadHover();updateTraffic();});
  scene.add(new THREE.HemisphereLight('#fffbe6','#7d8f6a',1.9));sun=new THREE.DirectionalLight('#fff7d7',2.0);sun.position.set(-100,250,140);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-280;sun.shadow.camera.right=280;sun.shadow.camera.top=280;sun.shadow.camera.bottom=-280;sun.shadow.camera.near=1;sun.shadow.camera.far=1700;sun.shadow.bias=-.0003;scene.add(sun);scene.add(sun.target);
- const response=await fetch(assets+'mauritius-osm.json');if(!response.ok)throw new Error('The OpenStreetMap dataset could not be loaded. Please reload.');data=await response.json();
  try{const terrainResponse=await fetch(assets+'terrain-mesh.json');terrainMeshes=terrainResponse.ok?await terrainResponse.json():null;}catch(error){terrainMeshes=null;}
  tileIndex=new Set((await (await fetch(assets+'tiles/index.json')).json()).keys);setupInteraction();goRegion('port-louis',false);$('world-status').textContent='Building close-up · Port Louis';$('loading').hidden=true;requestAnimationFrame(tick);
  }catch(e){$('loading').hidden=true;$('error').hidden=false;$('error-message').textContent=e.message;console.error(e);}}
