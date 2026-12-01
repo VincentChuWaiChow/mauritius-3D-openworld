@@ -79,6 +79,9 @@ test('merged finite non-indexed meshes and all owned resources stay inside the a
 test('GPU waves change one time uniform only, keep buffers stable, and pause/resume without a jump',()=>{
  const layer=createMarineLayer(fixture()),ocean=meshes(layer).find(m=>m.material.isShaderMaterial);
  assert.ok(ocean);assert.equal(ocean.userData.marineOcean,true);
+ assert.equal(ocean.material.transparent,true);
+ assert.equal(ocean.material.depthTest,true,'Opaque land still occludes foam');
+ assert.equal(ocean.material.depthWrite,false,'Foam must not hide mapped features');
  const buffers=meshes(layer).map(m=>m.geometry.attributes.position.array),copies=buffers.map(b=>b.slice());
  const ids=layer.stats().geometryIds,bufferIds=layer.stats().bufferIds;
  assert.equal(layer.tick(0,500,true),false);
@@ -99,6 +102,18 @@ test('GPU waves change one time uniform only, keep buffers stable, and pause/res
  layer.dispose();
 });
 
+test('the WebGL wave surface excludes the mapped land rings',()=>{
+ const layer=createMarineLayer({features:[]},{coastline:[outer,island]});
+ const ocean=meshes(layer).find(m=>m.userData.marineOcean);
+ const faces=triangles(ocean);
+ for(const [lon,lat,water] of [[57.41,-20.29,false],[57.455,-20.295,false],[57.44,-20.29,true]]){
+  const {x,z}=project([lon,lat]);assert.equal(faces.some(t=>contains(t,[x,z])),water);
+ }
+ const expected=60000**2-area(outer)-area(island);
+ assert.ok(Math.abs(faces.reduce((sum,t)=>sum+triangleArea(t),0)-expected)<2);
+ layer.dispose();
+});
+
 test('wave toggle freezes visible crests and reanchors the absolute clock on resume',()=>{
  const layer=createMarineLayer(fixture()),count=meshes(layer).length;
  layer.tick(0,500,true);layer.tick(1,500,true);layer.setWaves(false);
@@ -110,9 +125,9 @@ test('wave toggle freezes visible crests and reanchors the absolute clock on res
  layer.dispose();
 });
 
-test('software and reduced-motion mode keep visible static water/foam without animation',()=>{
+test('software renders static foam without a second ocean surface; reduced motion freezes foam',()=>{
  const software=createMarineLayer(fixture(),{software:true});
- assert.ok(meshes(software).filter(m=>m.userData.marineOcean).length>=2);
+ assert.deepEqual(meshes(software).filter(m=>m.userData.marineOcean).map(m=>m.name),['marineFoam']);
  assert.ok(meshes(software).every(m=>!m.material.isShaderMaterial));
  for(const seconds of [0,1,10,100])assert.equal(software.tick(seconds,500,true),false);
  assert.equal(software.stats().waveTime,0);assert.equal(software.stats().animated,false);

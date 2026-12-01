@@ -4,9 +4,8 @@
 import {BufferGeometry,Color,DoubleSide,Float32BufferAttribute,Group,Mesh,MeshBasicMaterial,ShaderMaterial,ShapeUtils,Vector2} from 'three';
 import {project} from './geo.js';
 
-const COLORS={reef:'#bd8f91',lagoon:'#58b9b6',ocean:'#82b9c8',foam:'#e1f1e5'};
-const MAX_TRIANGLES=20000,FOAM_ROWS=32,FOAM_COLUMNS=24;
-const STATIC_FOAM_TRIANGLES=FOAM_ROWS*FOAM_COLUMNS*4;
+const COLORS={reef:'#bd8f91',lagoon:'#58b9b6',foam:'#e1f1e5'};
+const MAX_TRIANGLES=20000,FOAM_ROWS=32,FOAM_COLUMNS=24,OCEAN_RADIUS=30000;
 const vertexShader=/* glsl */`
  varying vec2 vOcean;
  void main(){
@@ -17,7 +16,7 @@ const vertexShader=/* glsl */`
 const fragmentShader=/* glsl */`
  uniform float uTime;
  uniform float uWaveScale;
- uniform vec3 uWater;
+ uniform float uOceanRadius;
  uniform vec3 uFoam;
  varying vec2 vOcean;
  void main(){
@@ -29,8 +28,11 @@ const fragmentShader=/* glsl */`
   float aa=max(fwidth(crest),.015);
   float broken=smoothstep(-.35,.55,sin(p.x*.32+sin(p.y*.18)));
   float foam=smoothstep(.91-aa,.98+aa,crest)*broken;
-  float swell=sin(p.x*.16-p.y*.21+uTime*.065)*.025;
-  gl_FragColor=vec4(mix(uWater*(.985+swell),uFoam,foam*.55),1.0);
+  // Draw only foam over the scene's water color, fading before mesh and clip edges.
+  float edge=1.0-smoothstep(.85,1.0,max(abs(vOcean.x),abs(vOcean.y))/uOceanRadius);
+  float depth=gl_FragCoord.z;
+  float clipFade=smoothstep(0.0,.04,depth)*(1.0-smoothstep(.85,1.0,depth));
+  gl_FragColor=vec4(uFoam,foam*.4*edge*clipFade);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
  }
@@ -55,7 +57,11 @@ function projectedRing(ring){
 function appendPolygon(target,rings,ground,remaining){
  if(!Array.isArray(rings)||!rings.length)throw new Error('Marine polygon has no rings');
  if(rings.reduce((sum,ring)=>sum+(ring?.length??0),0)>MAX_TRIANGLES*3)throw new RangeError('Marine polygon exceeds the geometry budget');
- const [outer,...holes]=rings.map(projectedRing),points=[outer,...holes].flat();
+ const [outer,...holes]=rings.map(projectedRing);
+ return appendSurface(target,outer,holes,p=>ground({x:p.x,z:p.y})+.09,remaining);
+}
+function appendSurface(target,outer,holes,heightAt,remaining){
+ const points=[outer,...holes].flat();
  const faces=ShapeUtils.triangulateShape(outer,holes);
  if(faces.length>remaining)throw new RangeError('Marine triangles exceed the 20000 triangle budget');
  // Earcut can ignore malformed holes. Do not silently fill or lose source area.
@@ -64,7 +70,7 @@ function appendPolygon(target,rings,ground,remaining){
  for(const [i,j,k] of faces){const a=points[i],b=points[j],c=points[k];actual+=Math.abs((b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x))*.5;}
  if(expected<=0||!faces.length||Math.abs(actual-expected)>Math.max(1e-6,expected*1e-6))throw new Error('Marine polygon or holes could not be triangulated without losing source area');
  const heights=points.map(p=>{
-  const height=ground({x:p.x,z:p.y})+.09;
+  const height=heightAt(p);
   if(!Number.isFinite(height)||!Number.isFinite(Math.fround(height)))throw new Error('Marine terrain height must be finite');
   return height;
  });
@@ -72,8 +78,11 @@ function appendPolygon(target,rings,ground,remaining){
  return faces.length;
 }
 function quad(out,a,b,c,d){out.push(...a,...b,...c,...a,...c,...d);}
-function oceanPositions(){
- const out=[];quad(out,[-30000,-.05,-30000],[-30000,-.05,30000],[30000,-.05,30000],[30000,-.05,-30000]);return out;
+function oceanPositions(coastline){
+ const r=OCEAN_RADIUS,out=[],boundary=[new Vector2(-r,-r),new Vector2(-r,r),new Vector2(r,r),new Vector2(r,-r)];
+ // Cut land out of the wave mesh: thin, nearly coplanar surfaces can bleed at a shallow angle.
+ appendSurface(out,boundary,coastline.map(projectedRing),()=>-.05,MAX_TRIANGLES);
+ return out;
 }
 function foamPositions(){
  const out=[];
@@ -95,9 +104,9 @@ function foamPositions(){
  * animate=false (hidden/reduced-motion) or setWaves(false) freezes visible water.
  * The first resumed tick only reanchors; elapsed paused time never jumps waves.
  */
-export function createMarineLayer(dataset,{software=false,ground=()=>0,waterColor=COLORS.ocean}={}){
+export function createMarineLayer(dataset,{software=false,ground=()=>0,coastline=[]}={}){
  if(!Array.isArray(dataset?.features))throw new Error('Marine dataset features must be an array');
- const buckets={reef:[],lagoon:[]};let triangleCount=2+(software?STATIC_FOAM_TRIANGLES:0);
+ const foam=software?foamPositions():oceanPositions(coastline),buckets={reef:[],lagoon:[]};let triangleCount=foam.length/9;
  for(const feature of dataset.features){
   if(!Object.hasOwn(buckets,feature?.kind))throw new Error('Unknown marine feature kind');
   const geometry=feature.geometry;
@@ -117,11 +126,12 @@ export function createMarineLayer(dataset,{software=false,ground=()=>0,waterColo
   geometries.push(geometry);materials.push(material);group.add(mesh);return mesh;
  }
  for(const kind of ['lagoon','reef'])if(buckets[kind].length)add(kind,buckets[kind],new MeshBasicMaterial({color:COLORS[kind],side:DoubleSide,transparent:true,opacity:kind==='reef'?.82:.65,depthWrite:false}),COLORS[kind]);
- const uniforms={uTime:{value:0},uWaveScale:{value:240},uWater:{value:new Color(waterColor)},uFoam:{value:new Color(COLORS.foam)}};
- add('marineOcean',oceanPositions(),software?new MeshBasicMaterial({color:waterColor,side:DoubleSide}):new ShaderMaterial({uniforms,vertexShader,fragmentShader,side:DoubleSide}),waterColor,true);
+ const uniforms={uTime:{value:0},uWaveScale:{value:240},uOceanRadius:{value:OCEAN_RADIUS},uFoam:{value:new Color(COLORS.foam)}};
  if(software){
-  const foam=add('marineFoam',foamPositions(),new MeshBasicMaterial({color:COLORS.foam,side:DoubleSide,depthWrite:false}),COLORS.foam,true);
-  foam.renderOrder=-1;
+  const mesh=add('marineFoam',foam,new MeshBasicMaterial({color:COLORS.foam,side:DoubleSide,depthWrite:false}),COLORS.foam,true);
+  mesh.renderOrder=-1;
+ }else {
+  add('marineOcean',foam,new ShaderMaterial({uniforms,vertexShader,fragmentShader,side:DoubleSide,transparent:true,depthWrite:false}),COLORS.foam,true);
  }
  let disposed=false,wavesEnabled=true,animated=false,lastSeconds=null,waveTime=0;
  return {

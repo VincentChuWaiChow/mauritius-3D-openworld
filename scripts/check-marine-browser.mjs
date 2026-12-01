@@ -107,6 +107,44 @@ try{
  await ev('delete window.__MU_TEST__');await send('Page.reload',{ignoreCache:true});await wait('window.__MU_TEST__?.().region && document.querySelector("#loading").hidden');
  await ev("__marineMock.mode='malformed'");await click('#marine-enabled');await wait("document.querySelector('#marine-status').textContent.includes('unavailable')");
  await click('#marine-enabled');await ev("__marineMock.mode='real'");await click('#marine-enabled');await wait('__MU_TEST__().marine.meshCount>0');assert.equal(await ev('__marineMock.calls'),2);
+ if(!software){
+  // Reproduce a shallow angle and wheel out from town, not the preset island pose.
+  await send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+  await ev('delete window.__MU_TEST__');await send('Page.reload',{ignoreCache:true});await wait('window.__MU_TEST__?.().region && document.querySelector("#loading").hidden');
+  await click('#terrain-enabled');
+  await send('Input.dispatchMouseEvent',{type:'mousePressed',x:735,y:470,button:'left',buttons:1,clickCount:1});
+  await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:735,y:363,button:'left',buttons:1});
+  await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:735,y:363,button:'left',buttons:0,clickCount:1});
+  await ev(`{const canvas=document.querySelector('#world canvas'),deltaY=Math.log(7600/__MU_TEST__().view)/.0025/6;
+   for(let i=0;i<6;i++)canvas.dispatchEvent(new WheelEvent('wheel',{deltaY,clientX:innerWidth/2,clientY:innerHeight/2,cancelable:true}));}`);
+  await wait('Math.abs(__MU_TEST__().view-7600)<.05 && __MU_TEST__().overview');await sleep(300);
+  const off=(await send('Page.captureScreenshot',{format:'png'})).data;
+  await click('#marine-enabled');await wait('__MU_TEST__().marine?.meshCount>0');await sleep(200);
+  const on=(await send('Page.captureScreenshot',{format:'png'})).data;
+  const pixels=await ev(`(async()=>{
+   async function decode(base64){
+    const img=new Image();img.src='data:image/png;base64,'+base64;await img.decode();
+    const canvas=document.createElement('canvas');canvas.width=img.width;canvas.height=img.height;
+    const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0);return ctx.getImageData(0,0,img.width,img.height);
+   }
+   const flat=await decode(${JSON.stringify(off)}),waves=await decode(${JSON.stringify(on)});
+   let foregroundLand=0,coveredLand=0,water=0,changedWater=0;
+   for(let y=200;y<675;y++)for(let x=355;x<1200;x++){
+    const i=(y*flat.width+x)*4,r=flat.data[i],g=flat.data[i+1],b=flat.data[i+2];
+    const delta=Math.max(Math.abs(r-waves.data[i]),Math.abs(g-waves.data[i+1]),Math.abs(b-waves.data[i+2]));
+    if(y>=460&&y<565&&x>=540&&x<1100&&g>r+8&&r>b+10){foregroundLand++;if(delta>8)coveredLand++;}
+    if(b>g+5&&g>r+20){water++;if(delta>4)changedWater++;}
+   }
+   return {foregroundLand,coveredLand,water,changedWater};
+  })()`);
+  await mkdir(out,{recursive:true});
+  await writeFile(out+'/webgl-shallow-off.png',Buffer.from(off,'base64'));await writeFile(out+'/webgl-shallow-on.png',Buffer.from(on,'base64'));
+  console.log('Shallow-view pixels:',pixels);
+  assert.ok(pixels.foregroundLand>1500,'Zoomed-out foreground must not be cut off by the camera: '+JSON.stringify(pixels));
+  assert.ok(pixels.coveredLand/pixels.foregroundLand<.02,'Waves must not paint over the foreground land');
+  const changed=pixels.changedWater/pixels.water;
+  assert.ok(changed>.01&&changed<.3,'Foam should change visible crests, not tint the whole ocean: '+JSON.stringify(pixels));
+ }
  assert.deepEqual(errors,[],'No runtime or shader errors');
  console.log('Marine browser PASS: '+JSON.stringify({software,features:39,initial,requests:await ev('__marineMock.calls'),screenshots:out}));
 }finally{ws.close();await fetch(debug+'/json/close/'+tab.id);}

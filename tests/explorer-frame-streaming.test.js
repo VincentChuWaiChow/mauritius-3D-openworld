@@ -104,6 +104,30 @@ test('failed street load clears pending identity and can be retried for the same
  assert.equal(h.reads.length,2);assert.equal(h.builds.length,1);
 });
 
+test('wide tilted orthographic views fit foreground and distant land without changing their framing',()=>{
+ const maxTilt=Math.PI*.43,vertical=Math.cos(maxTilt),horizontal=Math.sin(maxTilt);
+ const camera=new THREE.OrthographicCamera(-100,100,80,-80,.1,22000);
+ camera.position.set(0,230*vertical,230*horizontal);camera.lookAt(0,0,0);camera.updateMatrixWorld();
+ let span=15500;
+ const scope=createContext({camera,cameraOffset:new THREE.Vector3(),BASE_CAMERA_FAR:22000,
+  controls:{target:new THREE.Vector3()},view:()=>span,dirty:false});
+ runInContext(production('function fitCameraDepth(','function queueZoom('),scope);
+ camera.top=span/2;camera.bottom=-span/2;camera.updateProjectionMatrix();
+ const samples=[-1,1].map(sign=>new THREE.Vector3(0,0,sign*.45*span/vertical));
+ const original=samples.map(point=>point.clone().project(camera));
+ assert.ok(original.some(p=>Math.abs(p.z)>1),'Fixture reproduces clipping before the fit');
+ scope.fitCameraDepth();camera.updateMatrixWorld();
+ for(const [i,point] of samples.entries()){
+  const p=point.clone().project(camera);
+  assert.ok(Math.abs(p.z)<1,'Depth now lies inside the clip volume');
+  assert.ok(Math.abs(p.y-original[i].y)<1e-9,'Screen-space framing is unchanged');
+ }
+ assert.ok(camera.far>22000);
+ span=35;scope.fitCameraDepth();
+ assert.equal(camera.far,22000,'Zooming into town restores the normal depth range');
+ assert.ok(camera.position.length()<1100);
+});
+
 test('tick refreshes camera matrices before every screen-space consumer without hover/detail side effects',()=>{
  const camera=new THREE.OrthographicCamera(-100,100,80,-80,.1,22000);
  camera.position.set(90,170,130);
@@ -115,12 +139,13 @@ test('tick refreshes camera matrices before every screen-space consumer without 
   const point=new THREE.Vector3(45,4,-30),actual=point.clone().project(camera),expected=point.project(independent);
   assert.ok(actual.distanceTo(expected)*1440<1e-6,name+' uses current matrices');observed.push(name);
  };
- const scope=createContext({camera,controls,requestAnimationFrame(){},document:{hidden:false},previousFrame:0,
+ const scope=createContext({camera,cameraOffset:new THREE.Vector3(),BASE_CAMERA_FAR:22000,controls,requestAnimationFrame(){},document:{hidden:false},previousFrame:0,
   motionTime:0,reducedMotion:{matches:false},marineControls:null,followSun(){},animateCars(){},
   animation:null,desiredView:null,held:new Set(),groundY:()=>0,dirty:true,lastCheck:Infinity,
   groups:{},scene:new THREE.Scene(),software:false,overviewMode:false,lastRender:0,demActive:false,surface:null,view:()=>40,
   updateRoadHover:()=>check('hover'),updateRoadLocator:()=>check('locator'),
   animateScenery(){},drawWeather:()=>check('weather'),renderer:{render:()=>check('render')},updateLabels(){}});
+ runInContext(production('function fitCameraDepth(','function queueZoom('),scope);
  runInContext(production('function tick(time){','async function init()'),scope);
  for(const time of [16,32,48])scope.tick(time);
  assert.deepEqual(observed,['hover','locator','weather','render','hover','locator','weather','render','hover','locator','weather','render']);

@@ -2,7 +2,7 @@ import {createMarineLayer} from './marine.js';
 import {project} from './geo.js';
 
 // Loaded only after layer/search intent. No provider requests or extra frame loop.
-export function mountMarine({scene,software,ground,waterColor=()=>undefined,toggle,details,status,waveButton,reducedMotion,url,onChange,fetcher=fetch}){
+export function mountMarine({scene,software,ground,coastline,toggle,details,status,waveButton,reducedMotion,url,onChange,fetcher=fetch}){
  let dataset=null,loading=null,layer=null,enabled=false,waves=true,generation=0,surfaceKey='',destroyed=false;
  const request=new AbortController();
  async function load(){
@@ -24,7 +24,7 @@ export function mountMarine({scene,software,ground,waterColor=()=>undefined,togg
  }
  function release(){layer?.dispose();layer=null;}
  function create(){
-  release();layer=createMarineLayer(dataset,{software,ground,waterColor:waterColor()});scene.add(layer.group);syncMotion();
+  release();layer=createMarineLayer(dataset,{software,ground,coastline});scene.add(layer.group);syncMotion();
   const reefs=dataset.features.filter(f=>f.kind==='reef').length,lagoons=dataset.features.filter(f=>f.kind==='lagoon').length;
   status.textContent=`${reefs} mapped reef${reefs===1?'':'s'} · ${lagoons} lagoon${lagoons===1?'':'s'}. Partial coverage.`;
   onChange();

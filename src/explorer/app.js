@@ -19,7 +19,8 @@ document.documentElement.dataset.started='true';
 const assets=import.meta.env.BASE_URL+'explorer/';
 const $=id=>document.getElementById(id),host=$('world');
 const scene=new THREE.Scene();scene.background=new THREE.Color('#82b9c8');
-const camera=new THREE.OrthographicCamera(-150,150,120,-120,.1,22000);
+const BASE_CAMERA_FAR=22000;
+const camera=new THREE.OrthographicCamera(-150,150,120,-120,.1,BASE_CAMERA_FAR),cameraOffset=new THREE.Vector3();
 let renderer,software=false,controls,data,current,overviewMode=false,topMode=false,span=220,dirty=true,lastRender=0,heightScale=1;
 let surface=null,terrainLoad=null;
 let terrainMeshes=null,demActive=false,demToken=0,themeId='little',sun;
@@ -32,6 +33,18 @@ const view=()=>span/camera.zoom;
 function setView(h){
  camera.zoom=span/THREE.MathUtils.clamp(h,MIN_VIEW,MAX_VIEW);
  camera.updateProjectionMatrix(); dirty=true;
+}
+function fitCameraDepth(){
+ const offset=cameraOffset.subVectors(camera.position,controls.target),distance=offset.length();
+ if(offset.y<=0)return;
+ // At shallow angles the foreground extends toward the camera as the view widens.
+ // Moving along the sightline changes clip depth, not the orthographic framing.
+ const vertical=offset.y/distance;
+ const shift=camera.view?.enabled?Math.abs(camera.view.offsetY)/camera.view.fullHeight:0;
+ const halfDepth=(view()*(.5+shift)*Math.hypot(offset.x,offset.z)/distance+200)/vertical; // Allow terrain and building relief.
+ const setback=Math.max(250,halfDepth+5),far=Math.max(BASE_CAMERA_FAR,setback+halfDepth+5);
+ if(Math.abs(distance-setback)>.001){camera.position.copy(controls.target).addScaledVector(offset,setback/distance);dirty=true;}
+ if(Math.abs(camera.far-far)>.01){camera.far=far;camera.updateProjectionMatrix();dirty=true;}
 }
 function queueZoom(factor,point=null){
  roadTapVersion++;animation=null; anchor=point; desiredView=THREE.MathUtils.clamp((desiredView??view())*factor,MIN_VIEW,MAX_VIEW);
@@ -47,7 +60,7 @@ let marineControls=null,marineLoading=null;
 async function getMarineControls(){
  if(marineControls)return marineControls;
  marineLoading??=import('./marine-controls.js').then(({mountMarine})=>marineControls=mountMarine({
-  scene,software,ground:groundY,waterColor:()=>colors.water,toggle:$('marine-enabled'),details:$('marine-details'),status:$('marine-status'),waveButton:$('marine-waves'),
+  scene,software,ground:groundY,coastline:data.land,toggle:$('marine-enabled'),details:$('marine-details'),status:$('marine-status'),waveButton:$('marine-waves'),
   reducedMotion,url:assets+'marine/index.json',onChange(){if(software)collectFaces();dirty=true;},
  }));
  try{return await marineLoading;}catch(error){
@@ -746,7 +759,7 @@ function tick(time){requestAnimationFrame(tick);if(document.hidden){previousFram
   const h=groundY(controls.target),dy=(h-controls.target.y)*(1-Math.exp(-8*delta));
   controls.target.y+=dy;camera.position.y+=dy;if(Math.abs(dy)>.0001)dirty=true;
  }
- controls.update(delta);
+ fitCameraDepth();controls.update(delta);
  followSun();
  // Screen-space consumers run before renderer.render refreshes camera matrices.
  camera.updateMatrixWorld();updateRoadHover(time);

@@ -23,7 +23,7 @@ function frames(){
  curve.getPoint=(t,target)=>{samples.push({kind:'point',target});return samplePoint(t,target);};
  curve.getTangent=(t,target)=>{samples.push({kind:'tangent',target});return sampleTangent(t,target);};
  let renders=0;
- const scope=createContext({THREE,camera,scene,sun,reducedMotion,document:{hidden:false},
+ const scope=createContext({THREE,camera,cameraOffset:new THREE.Vector3(),BASE_CAMERA_FAR:22000,scene,sun,reducedMotion,document:{hidden:false},
   controls:{target:new THREE.Vector3(),autoRotate:false,update(){}},
   requestAnimationFrame(){},previousFrame:null,motionTime:0,lastCarTime:-Infinity,
   carPoint:new THREE.Vector3(),carTangent:new THREE.Vector3(),sunShift:new THREE.Vector3(),
@@ -35,6 +35,7 @@ function frames(){
  // New helpers are optional here so RED diagnoses original behavior, not missing names.
  if(source.includes('function animateCars('))runInContext(production('function animateCars(','function followSun('),scope);
  if(source.includes('function followSun('))runInContext(production('function followSun(','function tick('),scope);
+ runInContext(production('function fitCameraDepth(','function queueZoom('),scope);
  runInContext(production('function tick(time){','async function init()'),scope);
  const body=source.match(/document.addEventListener\('visibilitychange',\(\)=>\{([^}]+)\}\)/)?.[1];
  assert(body,'Production visibility listener found');
