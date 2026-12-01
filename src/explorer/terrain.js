@@ -20,6 +20,41 @@ async function loadImageTile(z,x,y){
     img.src=urlFor(z,x,y);
   });
 }
+function pixelHeight(tile,x,y){
+ const i=(y*tile.w+x)*4;
+ return decodeTerrarium(tile.rgba[i],tile.rgba[i+1],tile.rgba[i+2]);
+}
+const coastalSamples=new WeakMap();
+function coarseCoastalHeight(tile,x,y){
+ const raw=pixelHeight(tile,x,y),radius=3;
+ if(raw<=35||x<radius||y<radius||x>=tile.w-radius||y>=tile.h-radius)return raw;
+ let memo=coastalSamples.get(tile);
+ if(!memo)coastalSamples.set(tile,memo=new Map());
+ const key=y*tile.w+x;
+ if(memo.has(key))return memo.get(key);
+ // Around Île aux Cerfs, the z10 source has narrow positive spikes beside
+ // deep pits. Require that pattern AND a low surrounding surface so broad
+ // slopes and isolated inland peaks are not smoothed. About 1 km across at z10.
+ const neighbors=[];
+ let pit=false;
+ for(let j=y-radius;j<=y+radius;j++)for(let i=x-radius;i<=x+radius;i++){
+  const rgba=(j*tile.w+i)*4;
+  if(tile.rgba[rgba]===0||tile.rgba[rgba+3]!==255){memo.set(key,raw);return raw;}
+  if(i===x&&j===y)continue;
+  const h=pixelHeight(tile,i,j);
+  if(h<-150)pit=true;
+  neighbors.push(h);
+ }
+ let height=raw;
+ if(pit){
+  neighbors.sort((a,b)=>a-b);
+  // Use the upper quartile so nearby bathymetry does not flatten the coast.
+  const nearby=neighbors[Math.floor(neighbors.length*.75)];
+  if(nearby<=35&&raw-nearby>30)height=nearby;
+ }
+ memo.set(key,height);
+ return height;
+}
 /** Cache only viewed-island DEM parents, never cache OSM raster maps. */
 export class TerrainCache {
  constructor(){this.data=new Map();this.pending=new Map();this.zoom=10;this.available=false;}
@@ -43,7 +78,7 @@ export class TerrainCache {
  sample(lon,lat,z=this.zoom){const t=tileXY([lon,lat],z),x=Math.floor(t[0]),y=Math.floor(t[1]);const tile=this.data.get(this.key(z,x,y));if(!tile)return 0;
   const px=Math.min(tile.w-1,Math.max(0,(t[0]-x)*tile.w-.5)),py=Math.min(tile.h-1,Math.max(0,(t[1]-y)*tile.h-.5));
   const x0=Math.floor(px),y0=Math.floor(py),x1=Math.min(x0+1,tile.w-1),y1=Math.min(y0+1,tile.h-1);
-  const read=(i,j)=>{const idx=(j*tile.w+i)*4;return decodeTerrarium(tile.rgba[idx],tile.rgba[idx+1],tile.rgba[idx+2]);};
+  const read=(i,j)=>z===10?coarseCoastalHeight(tile,i,j):pixelHeight(tile,i,j);
   const sx=px-x0,sy=py-y0;
   const top=read(x0,y0)*(1-sx)+read(x1,y0)*sx;
   const bottom=read(x0,y1)*(1-sx)+read(x1,y1)*sx;

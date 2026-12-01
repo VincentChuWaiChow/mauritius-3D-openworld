@@ -48,7 +48,9 @@ With **Real DEM terrain (online)** enabled, the overview and street views share 
 coarse OSM-clipped terrain mesh. Road ribbons are split at terrain triangle
 boundaries and lifted above that same surface; building foundations use its
 heights. A bounded z10 Mapzen DEM request loads on demand and is reused while
-navigating. Failed requests fall back to flat terrain and can be retried by
+navigating. Where an isolated coastal peak sits beside a deep pit in otherwise
+low terrain, nearby samples replace the suspect height before interpolation.
+Failed requests fall back to flat terrain and can be retried by
 toggling the checkbox. Terrain detail is currently fixed, not a high-resolution
 streaming terrain system; buildings and streets stream independently.
 
