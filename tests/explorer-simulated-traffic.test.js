@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {Vector3} from 'three';
 import {distanceMeters,project} from '../src/explorer/geo.js';
-import {routedFleet} from '../src/explorer/simulated-traffic.js';
+import {nearbyCarRoads,routedFleet} from '../src/explorer/simulated-traffic.js';
 import portLouis from '../src/explorer/port-louis-route.json' with {type:'json'};
 import grandBaie from '../src/explorer/grand-baie-route.json' with {type:'json'};
 import mahebourg from '../src/explorer/mahebourg-route.json' with {type:'json'};
@@ -29,6 +29,20 @@ const routes=[
  [mahebourg,'mahebourg',[57.707,-20.408],12,412.9,37.2],
  [tamarin,'tamarin',[57.374,-20.325],21,750.8,58.5],
 ];
+
+test('local cars favor nearby drivable streets even when padded tiles arrive first',()=>{
+ const road=(id,kind,start,end,z)=>({id,kind,points:[{x:start,z},{x:end,z}]});
+ const distant=road(1,'residential',30,34,1);
+ const veryLong=road(2,'primary',-60,60,0);
+ const nearby=road(3,'residential',-3,3,2);
+ const duplicate=road(3,'residential',-3,3,4);
+ const secondary=road(4,'secondary',0,5,4);
+ const path=road(5,'footway',-3,3,0);
+ const tiny=road(6,'residential',0,1,0);
+ const candidates=[distant,veryLong,duplicate,secondary,path,tiny,nearby];
+ assert.deepEqual(nearbyCarRoads(candidates,{x:0,z:0},2),[nearby,secondary]);
+ assert.deepEqual(nearbyCarRoads(candidates,{x:32,z:1},1),[distant]);
+});
 
 test('all four route snapshots retain their source and stay near their towns',()=>{
  for(const [route,town,center,points,length,duration] of routes){

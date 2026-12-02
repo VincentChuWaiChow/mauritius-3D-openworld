@@ -29,7 +29,7 @@ function frames(){
   carPoint:new THREE.Vector3(),carTangent:new THREE.Vector3(),sunShift:new THREE.Vector3(),
   animation:null,desiredView:null,held:new Set(),groundY:()=>0,dirty:false,lastCheck:Infinity,
   groups:{traffic:{visible:true}},cars:[car],software:false,overviewMode:false,lastRender:0,
-  demActive:false,surface:null,marineControls:null,view:()=>40,updateRoadHover(){},updateRoadLocator(){},
+  demActive:false,surface:null,marineControls:null,host:{clientHeight:900},view:()=>40,updateRoadHover(){},updateRoadLocator(){},
   animateScenery:time=>times.push(time),drawWeather(){},updateLabels(){},
   renderer:{render:()=>{renders++;}},clearRoadHover(){},updateTraffic(){}});
  // New helpers are optional here so RED diagnoses original behavior, not missing names.
@@ -93,6 +93,19 @@ test('a rebuilt scene initializes replacement cars even while simulation time is
  const replacement={...h.car,g:new THREE.Group()};s.cars=[replacement];s.groups.traffic={visible:true};
  h.frame(32);
  assert.ok(replacement.g.position.distanceTo(expectedCar(replacement,16).position)<1e-9);
+});
+
+test('a wider camera makes cars easier to see without advancing paused traffic',()=>{
+ const h=frames();h.frame(0);
+ const before=h.car.g.position.clone();
+ assert.equal(h.car.g.scale.x,1);
+ h.scope.reducedMotion.matches=true;
+ h.scope.view=()=>130;
+ h.frame(16);
+ assert.ok(h.car.g.scale.x>1&&h.car.g.scale.x<=2.4);
+ assert.ok(h.car.g.position.equals(before));
+ h.scope.view=()=>20;h.frame(32);
+ assert.equal(h.car.g.scale.x,1);
 });
 
 test('car curve samples reuse output vectors across cars and frames',()=>{

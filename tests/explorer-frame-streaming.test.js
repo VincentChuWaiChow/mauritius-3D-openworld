@@ -5,7 +5,8 @@ import {createContext,runInContext} from 'node:vm';
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {createStreetLayout,roadStyle} from '../src/explorer/street-layout.js';
-import {routedFleet} from '../src/explorer/simulated-traffic.js';
+import {nearbyCarRoads,routedFleet} from '../src/explorer/simulated-traffic.js';
+import {project,unproject} from '../src/explorer/geo.js';
 
 const source=readFileSync(new URL('../src/explorer/app.js',import.meta.url),'utf8');
 function production(start,end){
@@ -14,15 +15,21 @@ function production(start,end){
  return source.slice(a,b);
 }
 const emptyRegion={id:'port-louis',roads:[],buildings:[],parks:[]};
+const loadRoads=async keys=>keys.map(key=>{
+ const {roads}=JSON.parse(readFileSync(new URL('../public/explorer/tiles/'+key+'.json',import.meta.url),'utf8'));
+ return {roads,buildings:[]};
+});
 function streaming(){
  const reads=[],builds=[],root=new THREE.Group(),nodes=new Map();
  let keys=['A','B','C'],height=40,load=async ks=>ks.map(()=>({roads:[],buildings:[]}));
- const scope=createContext({THREE,createStreetLayout,roadStyle,routedFleet,AbortController,Set,performance,root,markers:[],cars:[],buildingHits:[],cpuFaces:[],
-  groups:{},selectedBuilding:null,renderedStreet:null,sceneryKey:'',current:emptyRegion,overviewMode:false,
+ const scope=createContext({THREE,createStreetLayout,roadStyle,nearbyCarRoads,routedFleet,AbortController,Set,performance,root,markers:[],cars:[],buildingHits:[],cpuFaces:[],
+  groups:{},selectedBuilding:null,renderedStreet:null,localTraffic:null,sceneryKey:'',current:emptyRegion,overviewMode:false,
   roamingRegion:null,streetRequest:null,roamKey:'',roamGeneration:0,demActive:false,demToken:0,surface:null,
   tileIndex:new Set(keys),terrainMeshes:null,roadTapVersion:0,roadPickPaths:[],selectedRoad:null,trafficLines:[],
   data:{land:[],regions:[],mainRoads:[]},colors:{},marineControls:null,themeId:'little',software:false,dirty:false,lastCheck:0,
-  controls:{target:new THREE.Vector3()},view:()=>height,viewportKeys:()=>keys,unproject:()=>[57.5,-20.16],
+  controls:{target:new THREE.Vector3()},host:{clientWidth:1440,clientHeight:900},view:()=>height,viewportKeys:()=>keys,unproject,
+  fromGeo:point=>{const {x,z}=project(point);return new THREE.Vector3(x,0,z);},
+  vector:(x,y,z)=>new THREE.Vector3(x,y,z),groundY:()=>0,seeded:()=>1,path(){},box(){},
   clearRoadHover(){},compile(){},freeLabel(){},setTerrainStatus(){},requestElevation(){},
   document:{querySelectorAll:()=>[]},
   $:id=>{if(!nodes.has(id))nodes.set(id,{checked:true,hidden:true});return nodes.get(id);},
@@ -50,6 +57,48 @@ test('covered street subsets reuse actual meshes without accumulating tile cover
  assert.notEqual(h.scope.groups.buildings,meshRoot);
  h.keys=['A'];await h.track();
  assert.equal(h.builds.length,3,'No union of previously visited footprints');
+});
+
+test('a pan in cached Flic-en-Flac streets retargets cars without rebuilding meshes',{timeout:2000},async()=>{
+ const h=streaming(),s=h.scope;
+ const coverage=['72_142','72_143','73_142','73_143','73_144','74_142','74_143','74_144','74_145','74_146',
+  '75_142','75_143','75_144','75_145','75_146','76_142','76_143','76_144','76_145','76_146'];
+ h.keys=coverage;h.view=35;h.load=loadRoads;
+ const origin=s.fromGeo([57.3725,-20.2775]),target=s.controls.target;
+ target.copy(origin);await h.track();
+ const groups=[s.groups.roads,s.groups.buildings,s.groups.traffic],models=[...s.groups.traffic.children];
+ const curves=()=>Array.from(s.cars,car=>car.curve);
+ const initial=curves();
+ assert.equal(initial.length,14);
+ target.x+=1;await h.track();
+ assert.deepEqual(curves(),initial,'A small camera nudge keeps local paths');
+
+ h.keys=coverage.slice(0,14).filter(key=>key!=='74_146');
+ target.copy(origin).add(new THREE.Vector3(-47,0,25));s.lastCarTime=500;
+ await h.track();
+ assert.equal(h.reads.length,1);assert.equal(h.builds.length,1);
+ assert.deepEqual([s.groups.roads,s.groups.buildings,s.groups.traffic],groups);
+ assert.deepEqual(s.groups.traffic.children,models);
+ const cam=new THREE.OrthographicCamera(-28,28,17.5,-17.5,.1,22000);
+ cam.position.copy(target).add(new THREE.Vector3(90,170,130));cam.lookAt(target);cam.updateMatrixWorld();
+ const inView=curve=>{const p=curve.getPoint(.5).project(cam);return Math.abs(p.x)<.9&&Math.abs(p.y)<.9;};
+ assert.equal(initial.some(inView),false,'Old paths are outside the new frame');
+ assert.ok(curves().some(inView),'At least one refreshed local road is in frame');
+ assert.equal(s.lastCarTime,-Infinity,'New paths update even if the animation clock is paused');
+});
+
+test('retargeting local paths does not change the routed fleet or car budget',async()=>{
+ const h=streaming(),s=h.scope;
+ h.keys=['99_167','100_167','101_167'];h.view=35;h.load=loadRoads;
+ s.controls.target.copy(s.fromGeo([57.5014,-20.1601]));await h.track();
+ const routed=()=>Array.from(s.cars).filter(car=>car.routeId);
+ const models=routed().map(({g,sample})=>[g,sample]);
+ const previous=Array.from(s.cars).filter(car=>car.curve).map(car=>car.curve);
+ assert.equal(models.length,8);assert.equal(previous.length,6);
+ s.controls.target.x+=35;await h.track();
+ assert.ok(Array.from(s.cars).some(car=>car.curve&&!previous.includes(car.curve)));
+ assert.deepEqual(routed().map(({g,sample})=>[g,sample]),models);
+ assert.equal(s.cars.length,14);assert.equal(h.builds.length,1);
 });
 
 test('LOD changes rebuild, while completed terrain/style rebuilds retain their coverage',{timeout:2000},async()=>{

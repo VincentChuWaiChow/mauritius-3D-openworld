@@ -64,3 +64,33 @@ export function routedFleet(loadedTiles){
   return Array.from({length:count},(_,j)=>({routeId:route.id,sample,speed:route.speed,offset:j/count,lane:.14}));
  });
 }
+
+const localRoadKinds=new Set(['primary','secondary','tertiary','residential']);
+
+// Streamed tiles extend past the viewport. Spend the remaining car budget on
+// streets near the view, favoring paths that stay nearby over long through roads.
+export function nearbyCarRoads(roads,focus,limit){
+ const candidates=[];
+ for(const road of roads){
+  if(!localRoadKinds.has(road.kind)||road.points.length<2)continue;
+  let nearest=Infinity,farthest=0,length=0;
+  for(let i=1;i<road.points.length;i++){
+   const a=road.points[i-1],b=road.points[i],dx=b.x-a.x,dz=b.z-a.z;
+   const span=dx*dx+dz*dz;
+   if(!span)continue;
+   const x=focus.x-a.x,z=focus.z-a.z,t=Math.max(0,Math.min(1,(x*dx+z*dz)/span));
+   nearest=Math.min(nearest,(x-t*dx)**2+(z-t*dz)**2);
+   farthest=Math.max(farthest,x*x+z*z,(focus.x-b.x)**2+(focus.z-b.z)**2);
+   length+=Math.sqrt(span);
+  }
+  if(length>=2)candidates.push({road,score:nearest+.2*farthest});
+ }
+ candidates.sort((a,b)=>a.score-b.score);
+ const picked=[],ids=new Set();
+ for(const {road} of candidates){
+  if(picked.length>=limit)break;
+  if(ids.has(road.id))continue;
+  ids.add(road.id);picked.push(road);
+ }
+ return picked;
+}

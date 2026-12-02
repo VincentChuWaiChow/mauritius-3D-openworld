@@ -7,7 +7,7 @@ import {searchPlaces,panelAlpha} from './search.js';
 import {TerrainSurface} from './surface.js';
 import {TileStore,visibleTileKeys} from './streaming.js';
 import {trafficTile, readTraffic, refreshMs, congestionColors, normalizeTrafficToken} from './traffic.js';
-import {routedFleet} from './simulated-traffic.js';
+import {nearbyCarRoads,routedFleet} from './simulated-traffic.js';
 import {ribbon,roadPass} from './road-ribbon.js';
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -53,6 +53,7 @@ function queueZoom(factor,point=null){
 const focusCache=new Map();
 const elevation=new TerrainCache(), textures=surfaceTextures(assets,()=>{dirty=true;},failedTexture);
 let groups={},markers=[],buildingHits=[],cars=[],cpuFaces=[],animation=null,renderedStreet=null;
+let localTraffic=null;
 const colors={...THEMES.little};
 const fromGeo=point=>{const p=project(point);return new THREE.Vector3(p.x,0,p.z)};
 const vector=(x,y,z)=>new THREE.Vector3(x,y,z);
@@ -135,7 +136,7 @@ function textureFor(name){return textures(name);}
 function group(name){const g=new THREE.Group();g.name=name;root.add(g);groups[name]=g;return g;}
 function tree(g,x,z,size=1,seed=0){if(sceneryVegetationArea({x,z}))return;const floor=groundY({x,z});box(g,'#887b51',x,floor+.1,z,.2*size,1.1*size,.2*size);cone(g,['#3f8356','#548e56','#609a5b','#408c65'][seed%4],x,floor+.75*size,z,.85*size,1.5*size,5);cone(g,'#76a966',x,floor+1.5*size,z,.6*size,1.1*size,5);}
 function palm(g,x,z,size=1){if(sceneryVegetationArea({x,z}))return;const floor=groundY({x,z});box(g,'#a48a61',x,floor+.1,z,.15*size,1.7*size,.15*size);for(let i=0;i<6;i++){const a=i*Math.PI/3;const dx=Math.cos(a),dz=Math.sin(a);tri(g,i%2?'#4b9577':'#378367',[x,floor+1.9*size,z],[x+dx*1.2*size-dz*.22*size,floor+1.5*size,z+dz*1.2*size+dx*.22*size],[x+dx*1.5*size,floor+1.3*size,z+dz*1.5*size]);}}
-function clearWorld(){renderedStreet=null;lastCarTime=-Infinity;sceneryKey='';markers.forEach(m=>m.el.remove());markers=[];cars=[];buildingHits=[];selectedBuilding=null;cpuFaces=[];root.traverse(o=>{o.geometry?.dispose();if(o.material)o.material.dispose()});root.clear();groups={};$('detail').hidden=true;}
+function clearWorld(){renderedStreet=null;localTraffic=null;lastCarTime=-Infinity;sceneryKey='';markers.forEach(m=>m.el.remove());markers=[];cars=[];buildingHits=[];selectedBuilding=null;cpuFaces=[];root.traverse(o=>{o.geometry?.dispose();if(o.material)o.material.dispose()});root.clear();groups={};$('detail').hidden=true;}
 function inPolygon(p,poly){let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if(((a.z>p.z)!==(b.z>p.z))&&(p.x<(b.x-a.x)*(p.z-a.z)/(b.z-a.z)+a.x))inside=!inside;}return inside;}
 function heightMeters(value){
  if(value==null)return NaN;
@@ -395,12 +396,9 @@ function buildWorld(region,isOverview=false){clearWorld();if(region.id!=='free')
  }
  for(const b of buildingHits.filter(b=>b.b.name).slice(0,8)){const icon=/bank/i.test(b.b.name)?'🏦':/mosq|church|temple/i.test(b.b.name)?'🏛':/market|shop|store/i.test(b.b.name)?'🛍':'📍';marker(b.b.name,icon,b.center,()=>showBuilding(b));}
  const routed=routedFleet(region.tileKeys);
- const selected=region.roads.filter(r=>['primary','secondary','tertiary','residential'].includes(r.kind)&&r.points.length>2).filter((r,i)=>i%7===0).slice(0,14-routed.length);
- const local=selected.map(r=>{
-  const curve=new THREE.CurvePath(),pts=r.points.map(fromGeo);for(const p of pts)p.y=groundY(p)+.13;
-  for(let j=1;j<pts.length;j++)curve.add(new THREE.LineCurve3(pts[j-1],pts[j]));
-  return {curve,lane:r.kind==='residential'?.15:.23,offset:seeded(r.id),speed:.7/Math.max(curve.getLength(),1)};
- });
+ const focus=region.id==='free'?controls.target.clone():region.center?fromGeo(region.center):controls.target;
+ const local=nearbyCarRoads(projectedRoads,focus,14-routed.length).map(localCarPlan);
+ if(region.id==='free'&&local.length)localTraffic={roads:projectedRoads,focus};
  for(const [i,plan]of [...routed,...local].entries()){const g=new THREE.Group();traffic.add(g);const paint=['#efce67','#b95747','#e8e7dc','#367586','#94acb7'][i%5];
  box(g,paint,0,.045,0,.18,.075,.44);
  box(g,'#394f5b',0,.12,-.015,.155,.06,.22);
@@ -420,6 +418,26 @@ function buildWorld(region,isOverview=false){clearWorld();if(region.id!=='free')
  if(software)collectFaces();dirty=true;
  // Retain only the keys represented by this completed scene, never pending tiles.
  renderedStreet=!isOverview&&region.id==='free'?region:null;
+}
+function localCarPlan(road){
+ const curve=new THREE.CurvePath(),pts=road.points.map(p=>p.clone().setY(groundY(p)+.13));
+ for(let i=1;i<pts.length;i++)curve.add(new THREE.LineCurve3(pts[i-1],pts[i]));
+ return {road,curve,lane:road.kind==='residential'?.15:.23,offset:seeded(road.id),speed:.7/Math.max(curve.getLength(),1)};
+}
+function retargetLocalTraffic(target,v){
+ if(!localTraffic||!groups.traffic?.visible)return;
+ const {roads,focus}=localTraffic;
+ const step=Math.max(1,v*.2*Math.min(1,host.clientWidth/host.clientHeight));
+ if(Math.hypot(target.x-focus.x,target.z-focus.z)<step)return;
+ focus.copy(target);
+ const local=cars.filter(car=>car.road);
+ const pending=new Set(nearbyCarRoads(roads,focus,local.length));
+ // Keep cars already on selected road fragments; reuse only the models whose
+ // paths dropped out. The eligible road pool and number of slots are unchanged.
+ const vacant=local.filter(car=>!pending.delete(car.road));
+ let i=0;
+ for(const road of pending)Object.assign(vacant[i++],localCarPlan(road));
+ if(i)lastCarTime=-Infinity;
 }
 // Geometry is imported only on approach; scene resources are discarded on departure.
 let sceneryModule=null,sceneryLoading=null,sceneryKey='';
@@ -565,6 +583,7 @@ async function trackDetail(){
  // meshes (and fresh terrain/style rebuilds) instead of rebuilding cached JSON.
  if(renderedStreet?.simple===(lod==='simple')&&renderedStreet.tileKeys&&keys.every(k=>renderedStreet.tileKeys.has(k))){
   if(streetRequest){streetRequest.abort();streetRequest=null;roamGeneration++;}
+  retargetLocalTraffic(p,v);
   roamKey=key;return;
  }
  if(roamKey===key&&streetRequest&&!streetRequest.signal.aborted)return;
@@ -731,9 +750,13 @@ function setupInteraction(){
  window.addEventListener('resize',resize);document.addEventListener('keydown',e=>{if(e.key==='Escape'){clearRoadSelection();$('detail').hidden=true;if(!$('layers-panel').hidden)setLayers(false);controls.autoRotate=false;}if(e.key.toLowerCase()==='r'&&!$('about').open&&!e.target.closest?.('input,textarea,select,[contenteditable=true]'))$('reset').click();});
 }
 function animateCars(time){
- if(!groups.traffic?.visible||overviewMode||time===lastCarTime)return;
+ if(!groups.traffic?.visible||overviewMode||!cars.length)return;
+ // Preserve model size close up, but keep the cars legible in district views.
+ const scale=Math.min(2.4,Math.max(1,7*view()/(host.clientHeight*.44)));
+ if(time===lastCarTime&&cars[0].g.scale.x===scale)return;
  lastCarTime=time;
  for(const car of cars){
+  car.g.scale.setScalar(scale);
   const t=(time*.001*car.speed+car.offset)%1;
   const p=carPoint,tangent=carTangent;
   if(car.sample){car.g.visible=car.sample(t,p,tangent);if(!car.g.visible)continue;}
@@ -741,7 +764,7 @@ function animateCars(time){
   car.g.position.set(p.x+tangent.z*car.lane,0,p.z-tangent.x*car.lane);
   car.g.position.y=groundY(car.g.position)+.056;car.g.rotation.y=Math.atan2(tangent.x,tangent.z);
  }
- if(cars.length)dirty=true;
+ dirty=true;
 }
 function followSun(){
  if(!sun)return;
