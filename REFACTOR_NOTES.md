@@ -157,7 +157,8 @@ and `src/explorer/marine-controls.js` by path.
 
 | Module | Holds |
 | --- | --- |
-| `main.js` | entry: `createContext()`, `init()` (renderer, controls, lights, data fetches), the `systems` table, start-up wiring |
+| `main.js` | entry: `createContext()`, the `systems` table, start-up wiring (25 lines; `init` moved to `core/init.js` after Phase 3) |
+| `core/init.js` | `init()`: renderer or 2D fallback, controls, input listeners, lights, map/terrain/tile-index fetches, first region and frame |
 | `core/geometry.js` | `fromGeo`, `vector`, `seeded` |
 | `core/loop.js` | `tick`, `followSun`, `onVisibilityChange` |
 | `core/resize.js`, `core/test-state.js` | `resize`; the `window.__MU_TEST__` state the browser checks read |
@@ -283,3 +284,11 @@ Removing it would be a product decision for the owner; nothing was deleted.
 Checked: `npm test` 194/194; build clean; every chunk the same size as Phase 2
 (explorer 269,919 B, classic 265,825 B up front); `check-lazy-assets`,
 `check-hmr`, `check-explorer`, `check-layer-layout` pass.
+
+### Follow-up: `main.js` only wires
+
+`init()` moved verbatim from `src/explorer/main.js` to `src/explorer/core/init.js`,
+so `main.js` (25 lines) only creates the context, builds `systems` and starts.
+The shaders test's PCF check now reads `core/init.js`, where the renderer is
+configured. Checked: 194/194; build clean; explorer up front 269,919 → 269,920 B;
+`check-explorer`, `check-hmr`, `check-lazy-assets`, `check-road` pass.
