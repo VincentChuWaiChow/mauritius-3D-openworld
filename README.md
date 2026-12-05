@@ -37,7 +37,7 @@ WebGL render loops and event handlers cannot accumulate. Use the dev URL, not
 changes can restart the dev server.
 
 To verify HMR, start a dedicated Chrome debugger on port 9239 and run
-`node scripts/check-hmr-browser.mjs`. The check starts its own loopback Vite server
+`node scripts/browser-checks/check-hmr-browser.mjs`. The check starts its own loopback Vite server
 on port 5175, edits only a temporary source copy, blocks provider requests and
 cleans up its server/tab/files. `CHROME_DEBUG_URL` and `HMR_TEST_PORT` override
 those test defaults; the normal development server is not modified.
@@ -56,7 +56,7 @@ streaming terrain system; buildings and streets stream independently.
 
 ## Free-roam explorer
 
-The default entry uses `src/explorer/` and `public/explorer/`. To regenerate the street tiles from a Mauritius OSM extract with pyosmium installed, run `python scripts/build_street_tiles.py mauritius.osm.pbf public/explorer/tiles` into an empty output directory. The index records attribution and the input checksum. For a browser interaction check against the production preview, run `node scripts/check-explorer-browser.mjs` with a dedicated headless Chrome debugger on port 9238.
+The default entry uses `src/explorer/` and `public/explorer/`. To regenerate the street tiles from a Mauritius OSM extract with pyosmium installed, run `python scripts/data/build_street_tiles.py mauritius.osm.pbf public/explorer/tiles` into an empty output directory. The index records attribution and the input checksum. For a browser interaction check against the production preview, run `node scripts/browser-checks/check-explorer-browser.mjs` with a dedicated headless Chrome debugger on port 9238.
 
 Street geometry reuses the currently rendered tile footprint while the viewport
 stays inside it at the same detail level; it does not accumulate visited meshes.
@@ -121,7 +121,7 @@ The bundled extracts were built from the **2026-11-15T21:22:28Z** Geofabrik Maur
 | `src/classic/terrain.js`, `src/classic/map-shaders.js` | Live DEM sampling and raster/sea shaders |
 | `src/classic/palettes.js` | Semantic colour and lighting presets |
 | `public/data/` | Four bounded town snapshots and main-island coastline, with provenance |
-| `scripts/build-scene-data.py` | Build-only snapshot extraction from a supplied PBF; requires pyosmium |
+| `scripts/data/build-scene-data.py` | Build-only snapshot extraction from a supplied PBF; requires pyosmium |
 
 The snapshot script makes no network requests. It joins coastline segments by OSM node ID and fails rather than bridging an incomplete coast. It does not install tools or publish data. The web app has no new runtime dependency.
 
@@ -147,7 +147,7 @@ Production tests inspect the emitted manifest: optional code must stay outside
 the eager dependency graph, each JS chunk is limited to 500 kB, and combined eager
 JS per entry is guarded at 625 kB so splitting cannot conceal bundle growth.
 With a local production preview and Chrome debugger running, use
-`APP_URL=<preview URL> CHROME_DEBUG_URL=<debugger URL> node scripts/check-lazy-assets-browser.mjs`
+`APP_URL=<preview URL> CHROME_DEBUG_URL=<debugger URL> node scripts/browser-checks/check-lazy-assets-browser.mjs`
 to check network demand, search retry/Escape behavior and classic atlas loading.
 It blocks external fetches and does not measure native-device performance.
 
@@ -201,7 +201,7 @@ Each new model has fewer than 6,000 triangles. Nearby scenery can remain visible
 when street tiles fall back to the overview terrain; whole-island zoom unloads it.
 Search **Le Morne Brabant**, not just **Le Morne** (which retains the village result).
 
-Checks: `npm test`, `npm run build`, and `scripts/check-scenery-browser.mjs` against
+Checks: `npm test`, `npm run build`, and `scripts/browser-checks/check-scenery-browser.mjs` against
 a local preview with `APP_URL` and `CHROME_DEBUG_URL`. The browser check covers all
 five landmarks, search aliases, distant-scene removal, bounded tile cache, the
 Trees & parks toggle, flat fallback, and whole-island cleanup. It writes inspection
@@ -253,7 +253,7 @@ The helper chunk and 1.74 MB name index load only on search/map interaction.
 Selected geometry loads from one of 32 buckets (largest about 91 kB); at most four
 buckets are retained. The existing decoded street-tile cache remains capped at
 48. Run `npm test`, `npm run build`, then
-`node scripts/check-road-browser.mjs` against a production preview on port 4173
+`node scripts/browser-checks/check-road-browser.mjs` against a production preview on port 4173
 and dedicated Chrome debugger on port 9238. `APP_URL`, `CHROME_DEBUG_URL` and
 `ROAD_SCREENSHOT_PREFIX` override those defaults. The browser check blocks
 external provider fetches; native-device performance and live DEM/traffic
@@ -306,7 +306,7 @@ Open **Layers & Style → Mapbox traffic · centre tile** in street view. The ov
 Validate coverage with a real token in Port Louis, at Phoenix and on a quieter road. Record non-empty directional features, tile coordinates and fetch times in peak and off-peak periods before advertising local coverage. Inspect opposing carriageways and grade-separated junctions; the overlay uses ground-level ribbons, omits tunnels and does not reconstruct bridge-deck heights.
 
 Offline browser regression: run Vite or a production preview, then run
-`APP_URL=<local URL> CHROME_DEBUG_URL=<local Chrome debugger URL> EXPECT_TRAFFIC_TOKEN=0 node scripts/check-traffic-browser.mjs`
+`APP_URL=<local URL> CHROME_DEBUG_URL=<local Chrome debugger URL> EXPECT_TRAFFIC_TOKEN=0 node scripts/browser-checks/check-traffic-browser.mjs`
 for a build without a default token. Omit `EXPECT_TRAFFIC_TOKEN=0` for a
 `VITE_MAPBOX_PUBLIC_TOKEN=pk.fixture` build. Both modes exercise runtime token
 application, replacement, clearing and the traffic lifecycle with fixture tokens.

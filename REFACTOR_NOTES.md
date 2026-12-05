@@ -292,3 +292,41 @@ so `main.js` (25 lines) only creates the context, builds `systems` and starts.
 The shaders test's PCF check now reads `core/init.js`, where the renderer is
 configured. Checked: 194/194; build clean; explorer up front 269,919 → 269,920 B;
 `check-explorer`, `check-hmr`, `check-lazy-assets`, `check-road` pass.
+
+## Phase 4: scripts and tests
+
+- `scripts/*.py` (6) → `scripts/data/`; `scripts/check-*-browser.mjs` (9) →
+  `scripts/browser-checks/` (`git mv`, names unchanged).
+- Paths that depended on the scripts' depth: `build-marine-data.py`
+  `DEFAULT_PLACES` (`parents[1]` → `parents[2]`), `generate_textures.py` `OUT`
+  (one more `.parent`), `check-hmr` repo root (one more `dirname`), the
+  `../src`/`../public` URLs in `check-car-visibility` and `check-road`.
+- Tests mirror `src/`: `tests/classic/` (6 files), `tests/explorer/<area>/`
+  (24 files; `explorer-` prefix dropped, file placed by the module it mainly
+  covers), `tests/scripts/data/` (the two tests that run the Python builders),
+  `tests/pages.test.js` at the root. Every root-relative `'../'` literal got one
+  `../` per extra level; two `path.dirname` chains got one more `dirname` per level.
+- `npm test` is `node --test "tests/**/*.test.js"` (Node expands the glob, so it
+  works the same under `sh` and Windows `cmd`; Node ≥ 21, CI uses 24).
+- New `package.json` scripts: `check:<name>` for each browser check and
+  `data:streets|roads|places|marine|scene|textures` for the builders (pass the
+  builder's own arguments after `--`).
+- Docs that give run commands follow the paths: README, `public/data/README.md`,
+  `public/explorer/marine/README.md`, the usage line in `build-scene-data.py`.
+
+Left unchanged on purpose (generated output): `build-road-index.py` writes
+"Rerun scripts/build-road-index.py --help" into the road index README, and the
+committed `public/explorer/roads/README.md` says the same. Changing the string
+would change the builder's output, so both still name the old path.
+
+Checked: `npm test` 194/194 (same count with the recursive glob; 0 skipped, so
+the two Python-builder tests ran); build clean and byte-identical bundle sizes;
+all browser checks run from `scripts/browser-checks/`: 8 pass,
+`check-car-visibility` fails on its baseline assertion (202 !== 198), which
+also shows its moved `../../src` import resolves. `build-road-index.py
+--help` and `build-marine-data.py --help` run, and `DEFAULT_PLACES` and
+`generate_textures.py`'s `OUT` resolve to existing folders. **Not checked:**
+`build_street_tiles.py`, `build-place-index.py` and `build-scene-data.py` need
+`pyosmium`, which isn't installed here; at baseline they fail the same way
+(`No module named 'osmium'`). `generate_textures.py` needs Pillow/numpy and
+was not run, so that it doesn't overwrite the committed textures.
