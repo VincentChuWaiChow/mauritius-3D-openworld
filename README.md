@@ -42,6 +42,51 @@ on port 5175, edits only a temporary source copy, blocks provider requests and
 cleans up its server/tab/files. `CHROME_DEBUG_URL` and `HMR_TEST_PORT` override
 those test defaults; the normal development server is not modified.
 
+## Project structure
+
+```text
+index.html            explorer page (default)  -> src/explorer/main.js
+classic.html          classic map              -> src/classic/main.js
+src/
+  explorer/           the free-roam explorer
+    main.js           entry: builds the context and the `systems` table, starts the app
+    core/             context, start-up (init), frame loop, geometry and projection helpers
+    camera/           zoom, depth fitting, framing poses, region changes, building focus
+    world/            scene building, primitives, terrain, vegetation, landmarks, marine
+    roads/            street layout, road ribbons, road data, hover and selection
+    traffic/          simulated cars and the optional Mapbox traffic overlay
+    streaming/        street-tile streaming and the tile store
+    render/           Canvas 2D fallback renderer
+    ui/               DOM helpers, labels, search, weather, building panel, input
+    data/routes/      bundled simulated-car routes
+    roads.js, scenery.js, marine-controls.js   lazily loaded chunks
+  classic/            the classic map (flat: context, navigation, terrain-tiles, …)
+  shared/             code both pages use (the WebGL renderer loader)
+tests/                mirrors src/: tests/explorer/<area>/, tests/classic/,
+                      tests/scripts/data/ (Python builders); pages.test.js checks the build
+scripts/
+  data/               Python data builders (street tiles, road/place indexes, marine, textures)
+  browser-checks/     CDP browser checks (check-*-browser.mjs) and the classic golden record
+public/               runtime data and textures (explorer/, data/, textures/)
+docs/                 repository notes (repo-size.md)
+```
+
+Both apps keep their shared state on one `ctx` object, built by
+`createContext()` (`src/explorer/core/context.js`, `src/classic/context.js`),
+and every module function takes `ctx` first. In the explorer, the frame loop,
+street streaming and map taps receive their collaborators in a `systems` table
+built in `main.js`, so tests can observe or replace them.
+
+| Command | What it does |
+| --- | --- |
+| `npm test` | all unit tests (`tests/**/*.test.js`) |
+| `npm run check:<name>` | one browser check, e.g. `check:explorer`, `check:classic`; most need a Chrome debugger and a running preview (see each script's header) |
+| `npm run data:<name> -- <args>` | a Python data builder: `streets`, `roads`, `places`, `marine`, `scene`, `textures` |
+
+`check:classic` compares 53 steps of the classic page with
+`scripts/browser-checks/classic.golden.json`; after an intended change to that
+page, rerun it with `-- --update` and review the diff.
+
 ## Elevation
 
 With **Real DEM terrain (online)** enabled, the overview and street views share a

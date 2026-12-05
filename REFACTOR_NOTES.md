@@ -1,6 +1,7 @@
 # Refactor notes: behaviour-preserving restructure
 
-Branch: `refactor/structure`, cut from `2f97482` (5 Dec 2026). Nothing on this
+Branch: `refactor/structure`, cut from `2f97482` (5 Dec 2026), pushed to
+`claude/eloquent-gauss-ywriql` after each phase (no PR). Nothing on this
 branch changes what the user sees. Every phase is compared against the baseline
 below.
 
@@ -414,3 +415,70 @@ original `main.js`; they remain, unexported, in `tile-math.js`.
 
 Cost: classic up front 265,825 → 270,163 B (property names aren't minified).
 `npm test` 198/198; build clean.
+
+## Phase 6: README and final state
+
+The README has a new "Project structure" section (layout, the `ctx`/`systems`
+convention, the `npm` scripts and how to update the classic golden record).
+
+### Baseline vs final (checked, 5 Dec 2026)
+
+| | Baseline `2f97482` | Final |
+| --- | ---: | ---: |
+| `npm test` | 194/194 | 198/198 (4 new classic tile-math tests) |
+| Build | clean, 434 modules | clean, 467 modules |
+| Up-front JS, explorer | 260,255 B | 269,920 B (+9.7 kB) |
+| Up-front JS, classic | 265,822 B | 270,163 B (+4.3 kB) |
+| Explorer entry chunk | 71,796 B | 81,457 B |
+| Classic entry chunk | 70,027 B | 74,364 B |
+| Lazy chunks (`roads`, `scenery`, `marine-controls`, `WebGLRenderer`, `vector-tile`, `pbf`) | — | byte-identical sizes; still lazy (`pages.test.js` passes) |
+| Largest `src/` file | `src/main.js` 768, `src/explorer/app.js` 820 lines | `src/explorer/scenery.js` 230 lines (unchanged) |
+| Entry files | — | `src/explorer/main.js` 25 lines, `src/classic/main.js` 14 lines, wiring only |
+| Browser checks | 8 of 9 pass; `check-car-visibility` 1 pass in 6 | 9 of 10 pass (incl. new `check-classic`); `check-car-visibility` 0 of 3, same assertion |
+| Git history | — | `2f97482` is an ancestor of `HEAD`; no rewrite, no force-push |
+
+Budgets untouched: 275,000 B per chunk, 625,000 B up front per page. The
+growth is property names on `ctx` that a minifier can't shorten (gzip cost
+about +1 kB per page, checked in Phase 1 for the explorer).
+
+### Bugs and oddities noticed (not fixed)
+
+1. `check-car-visibility` fails most runs **at baseline**, with "Subset-view
+   panning must retain the loaded street tiles" (202 !== 198) or a pixel-count
+   assertion (28 !== 24). It passed 1 of 6 baseline runs and 0 of 9 runs
+   during the refactor. I don't know whether it's the check or the app; it
+   wasn't investigated.
+2. Running the browser checks one after another in a single Chrome is
+   order-dependent: `check-explorer` hangs after `check-car-visibility`.
+3. `scripts/data/build_street_tiles.py`'s docstring says
+   `python build_tiles.py`, a file that doesn't exist.
+4. `build-road-index.py` writes "Rerun scripts/build-road-index.py" into the
+   generated road README (`public/explorer/roads/README.md`); the path is now
+   `scripts/data/`. Left as is because it is generated output.
+5. `tile2lon`/`tile2lat` in the classic code were never called.
+6. `.codex/evals/*.md` (4 files) name `src/explorer/app.js`, which no longer
+   exists.
+7. The classic page logs Three's `THREE.Clock` deprecation warning.
+
+### Not checked
+
+- `build_street_tiles.py`, `build-place-index.py`, `build-scene-data.py`
+  (need `pyosmium`, not installed; they fail the same way at baseline) and
+  `generate_textures.py` (not run, to avoid overwriting committed textures).
+- The test glob under Windows `cmd` (reasoned from how Node expands globs, not
+  run) and on Node 24 as in CI (run on Node 22.23).
+- The GitHub Pages deploy workflow.
+- The classic live map against the real OSM, Terrarium and Overpass services
+  (only blocked and fixture-served requests), real GPUs (SwiftShader only),
+  and a real Mapbox token.
+
+### Open decisions for the owner
+
+1. Keep or retire the classic page (facts in Phase 3). Retiring it would also
+   free `public/data/` and `public/textures/`.
+2. Street tiles: keep, generate in CI, or ship as a Release asset
+   (`docs/repo-size.md`).
+3. `.agents/` and `.codex/`: keep tracked, untrack, or move to their own repository.
+4. History rewrite: not recommended at 11 MiB (`docs/repo-size.md`).
+5. Whether to investigate `check-car-visibility`.
+6. Whether to open a pull request from `claude/eloquent-gauss-ywriql`.
