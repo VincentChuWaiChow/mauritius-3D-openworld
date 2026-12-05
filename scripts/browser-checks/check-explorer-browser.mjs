@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 const debuggerURL=process.env.CHROME_DEBUG_URL||'http://127.0.0.1:9238';
-const tab=(await (await fetch(debuggerURL+'/json/list')).json()).find(x=>x.type==='page');
+// Own tab: the first listed page may be one an earlier check is still closing.
+const tab=await (await fetch(debuggerURL+'/json/new?about:blank',{method:'PUT'})).json();
 const ws=new WebSocket(tab.webSocketDebuggerUrl);
-await new Promise(r=>ws.onopen=r);let id=0,pending=new Map(),errs=[],routingRequests=[];
+await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j;});let id=0,pending=new Map(),errs=[],routingRequests=[];
 ws.onmessage=({data})=>{const m=JSON.parse(data);if(m.id){pending.get(m.id)?.(m.result);pending.delete(m.id);}if(m.method==='Runtime.exceptionThrown')errs.push(m.params.exceptionDetails.exception?.description);
  if(m.method==='Network.requestWillBeSent'&&/^(routing\.openstreetmap\.de|router\.project-osrm\.org)$/.test(new URL(m.params.request.url).hostname))routingRequests.push(m.params.request.url);
 };
@@ -58,4 +59,4 @@ for(const town of ['grand-baie','mahebourg','tamarin']){
  assert.notDeepEqual((await state()).simulatedCars.routed,s.simulatedCars.routed,'Cars advance in '+town);
 }
 assert.deepEqual(routingRequests,[],'Visitors do not query the routing API');
-assert.deepEqual(errs,[]);console.log('Routed simulation PASS in all four towns: no external routing calls, toggle, reduced motion, and local fallback');ws.close();
+assert.deepEqual(errs,[]);console.log('Routed simulation PASS in all four towns: no external routing calls, toggle, reduced motion, and local fallback');ws.close();await fetch(debuggerURL+'/json/close/'+tab.id).catch(()=>{});

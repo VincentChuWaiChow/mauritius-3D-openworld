@@ -72,6 +72,8 @@ async function chooseLocalPose(pose){
  const point=project(pose.center);
  await wait(`(()=>{const s=__MU_TEST__();return s.roamKey&&!s.dem&&Math.hypot(s.target[0]-(${point.x}),s.target[2]-(${point.z}))<.001})()`);
  await sleep(1100);
+ // Software rendering can still be reading the footprint's tiles; snapshot only settled streaming.
+ await wait('!__MU_TEST__().streetPending');
 }
 
 try{

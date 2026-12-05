@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 const debuggerURL=process.env.CHROME_DEBUG_URL||'http://127.0.0.1:9238';
-const tab=(await (await fetch(debuggerURL+'/json/list')).json()).find(x=>x.type==='page');
+// Own tab: the first listed page may be one an earlier check is still closing.
+const tab=await (await fetch(debuggerURL+'/json/new?about:blank',{method:'PUT'})).json();
 const ws=new WebSocket(tab.webSocketDebuggerUrl);
-await new Promise(r=>ws.onopen=r);let id=0,pending=new Map(),errs=[];
+await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j;});let id=0,pending=new Map(),errs=[];
 ws.onmessage=({data})=>{const m=JSON.parse(data);if(m.id){pending.get(m.id)?.(m.result);pending.delete(m.id);}if(m.method==='Runtime.exceptionThrown')errs.push(m.params.exceptionDetails.exception?.description)};
 const send=(method,params={})=>new Promise(r=>{pending.set(++id,r);ws.send(JSON.stringify({id,method,params}));});
 const ev=async expression=>(await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true})).result?.value;
@@ -41,4 +42,4 @@ assert.equal((await state()).sceneryVisible,false);
 await ev("document.querySelector('[data-layer=nature]').click()");await sleep(250);
 assert.equal((await state()).sceneryVisible,true);
 await ev("document.getElementById('overview').click()");await sleep(1500);assert.equal((await state()).scenery.length,0);
-assert.deepEqual(errs,[]);console.log('Scenery search, load, overview disposal, no JS exceptions PASS');ws.close();
+assert.deepEqual(errs,[]);console.log('Scenery search, load, overview disposal, no JS exceptions PASS');ws.close();await fetch(debuggerURL+'/json/close/'+tab.id).catch(()=>{});
