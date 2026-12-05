@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import { DESTINATIONS, DEFAULT_DESTINATION, DEFAULT_PALETTE, FEATURED, renderExperience, setCameraFrame } from '../src/experience.js';
-import { PALETTES } from '../src/palettes.js';
-import { createBuildingBatches, rescaleBuildingBatches, recolorBuildingBatches } from '../src/buildings.js';
+import { DESTINATIONS, DEFAULT_DESTINATION, DEFAULT_PALETTE, FEATURED, renderExperience, setCameraFrame } from '../src/classic/experience.js';
+import { PALETTES } from '../src/classic/palettes.js';
+import { createBuildingBatches, rescaleBuildingBatches, recolorBuildingBatches } from '../src/classic/buildings.js';
 
 test('illustrated experience starts in Port Louis and retains all original destinations', () => {
   assert.equal(DEFAULT_DESTINATION, 'portLouis');

@@ -2,10 +2,10 @@ import * as THREE from "three";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { bundledKey, localBounds, createVectorScene, recolorVectorScene, disposeGroup } from "../src/vector-scene.js";
-import { DESTINATIONS, FEATURED } from "../src/experience.js";
-import { PALETTES } from "../src/palettes.js";
-import { parseOSM } from "../src/data-source.js";
+import { bundledKey, localBounds, createVectorScene, recolorVectorScene, disposeGroup } from "../src/classic/vector-scene.js";
+import { DESTINATIONS, FEATURED } from "../src/classic/experience.js";
+import { PALETTES } from "../src/classic/palettes.js";
+import { parseOSM } from "../src/classic/data-source.js";
 const data = name => JSON.parse(readFileSync(new URL(`../public/data/${name}.json`, import.meta.url)));
 
 test("four featured scenes contain licensed real footprints, roads and bounded coordinates", () => {

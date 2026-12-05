@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   latToTile, lonToTile, tileToLat, tileToLon, decodeTerrarium, TerrainCache,
-} from '../src/terrain.js';
+} from '../src/classic/terrain.js';
 
 function nearly(actual, wanted, tolerance = 1e-6) {
   assert.ok(Math.abs(actual - wanted) <= tolerance, `${actual} should be within ${tolerance} of ${wanted}`);

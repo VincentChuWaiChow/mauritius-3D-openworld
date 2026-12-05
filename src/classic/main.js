@@ -10,7 +10,7 @@ import {
 import { DESTINATIONS, DEFAULT_DESTINATION, DEFAULT_PALETTE, renderExperience, setCameraFrame } from './experience.js';
 import { fetchJSON, parseOSM } from './data-source.js';
 import { bundledKey, localBounds, createVectorScene, recolorVectorScene, disposeGroup as clearGroup } from './vector-scene.js';
-import { createWebGLRenderer } from './webgl-renderer.js';
+import { createWebGLRenderer } from '../shared/webgl-renderer.js';
 import './style.css';
 
 // Island overview uses z11: 5x5 visible raster tiles cover the main island.

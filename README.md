@@ -113,13 +113,13 @@ The bundled extracts were built from the **2026-11-15T21:22:28Z** Geofabrik Maur
 
 | File | Responsibility |
 |---|---|
-| `src/main.js` | Scene lifecycle, local/live loading, camera, markers, UI wiring |
-| `src/vector-scene.js` | Label-free coastline, roads, parks, instanced trees, coverage bounds and disposal |
-| `src/data-source.js` | Deadline/cancellation-safe JSON requests and OSM validation |
-| `src/experience.js`, `src/style.css` | Mauritius Life UI and responsive layouts |
-| `src/buildings.js`, `src/materials.js` | Footprint extrusion, batched geometry and illustrated facades |
-| `src/terrain.js`, `src/map-shaders.js` | Live DEM sampling and raster/sea shaders |
-| `src/palettes.js` | Semantic colour and lighting presets |
+| `src/classic/main.js` | Scene lifecycle, local/live loading, camera, markers, UI wiring |
+| `src/classic/vector-scene.js` | Label-free coastline, roads, parks, instanced trees, coverage bounds and disposal |
+| `src/classic/data-source.js` | Deadline/cancellation-safe JSON requests and OSM validation |
+| `src/classic/experience.js`, `src/classic/style.css` | Mauritius Life UI and responsive layouts |
+| `src/classic/buildings.js`, `src/classic/materials.js` | Footprint extrusion, batched geometry and illustrated facades |
+| `src/classic/terrain.js`, `src/classic/map-shaders.js` | Live DEM sampling and raster/sea shaders |
+| `src/classic/palettes.js` | Semantic colour and lighting presets |
 | `public/data/` | Four bounded town snapshots and main-island coastline, with provenance |
 | `scripts/build-scene-data.py` | Build-only snapshot extraction from a supplied PBF; requires pyosmium |
 

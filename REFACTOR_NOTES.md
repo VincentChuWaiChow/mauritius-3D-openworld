@@ -247,3 +247,39 @@ street tiles" 202 !== 198 ×4). Re-running the **baseline** build (`2f97482`,
 fresh worktree) 3 more times now also failed 3 of 3 (28 !== 24 once,
 202 !== 198 twice), so the baseline is 1 pass in 6. No evidence that the
 refactor changed it; equally, a flaky check can't prove it didn't.
+
+## Phase 3: classic app and shared code
+
+- `src/{buildings,data-source,experience,main,map-shaders,materials,palettes,terrain,vector-scene}.js`
+  and `src/style.css` → `src/classic/` (`git mv`). `classic.html` loads
+  `/src/classic/main.js`.
+- `src/webgl-renderer.js` → `src/shared/webgl-renderer.js`. It is the only module
+  both apps import.
+- Test imports, README's implementation table and `PHOTO_REFERENCES.md` follow
+  the new paths.
+
+**The two `terrain.js` files are not merged.** They are not identical and don't
+do the same job: `src/classic/terrain.js` samples Web Mercator Terrarium tiles
+for the live classic map (`lonToTile`, `tileToLat`, a `TerrainCache` keyed by
+tile); `src/explorer/world/terrain.js` fetches a bounded set of tiles into a
+`TerrainCache` with a different API and builds the explorer's terrain mesh
+(`tileXY`, `buildTerrainGeometry`). Overlap: `decodeTerrarium` is the same
+one-line formula in both, and both name a class `TerrainCache`. Sharing that one
+function isn't worth a cross-app import.
+
+**Is the classic app worth keeping? (facts, not a decision)**
+
+- It is reached only through the README link; `index.html` doesn't link to it.
+- Last code change: `478f552`, 1 Dec 2026. Explorer work continued to 5 Dec.
+- It owns `public/data/` (5.4 MB) and `public/textures/` (948 KB). The explorer
+  uses neither (its textures come from `public/explorer/textures/`).
+- It costs 5 test files, a second Vite input, one browser check section
+  (`check-lazy-assets`) and the `classic.html` budget in `pages.test.js`.
+- `src/classic/main.js` is 768 lines, over the ~300-line target (see open decisions).
+- It is the only part that queries Overpass live (`overpass-api.de`).
+
+Removing it would be a product decision for the owner; nothing was deleted.
+
+Checked: `npm test` 194/194; build clean; every chunk the same size as Phase 2
+(explorer 269,919 B, classic 265,825 B up front); `check-lazy-assets`,
+`check-hmr`, `check-explorer`, `check-layer-layout` pass.

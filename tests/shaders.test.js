@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import { mapFragmentShader, seaFragmentShader } from '../src/map-shaders.js';
+import { mapFragmentShader, seaFragmentShader } from '../src/classic/map-shaders.js';
 
 test('custom fragment shaders use renderer-provided color declarations exactly once', () => {
   for (const shader of [mapFragmentShader, seaFragmentShader]) {
@@ -15,7 +15,7 @@ test('custom fragment shaders use renderer-provided color declarations exactly o
 });
 
 test('both renderer entry points use the supported soft PCF shadow mode',()=>{
-  for(const file of ['../src/main.js','../src/explorer/main.js']){
+  for(const file of ['../src/classic/main.js','../src/explorer/main.js']){
     const source=readFileSync(new URL(file,import.meta.url),'utf8');
     assert.match(source,/renderer\.shadowMap\.type\s*=\s*THREE\.PCFShadowMap/);
     assert.doesNotMatch(source,/THREE\.PCFSoftShadowMap/);

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PALETTES, classifyBuilding, parseHeight, idVariation } from '../src/palettes.js';
+import { PALETTES, classifyBuilding, parseHeight, idVariation } from '../src/classic/palettes.js';
 
 test('all rendering palettes contain semantic colors and consistent building categories', () => {
   for (const p of Object.values(PALETTES)) {

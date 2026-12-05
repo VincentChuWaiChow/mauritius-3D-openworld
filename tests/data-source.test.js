@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fetchJSON, parseOSM } from '../src/data-source.js';
+import { fetchJSON, parseOSM } from '../src/classic/data-source.js';
 
 const response = data => ({ ok: true, json: async () => data });
 

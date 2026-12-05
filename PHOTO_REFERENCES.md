@@ -12,7 +12,7 @@ The material textures in `/public/textures` are **original generated artworks**.
 
 ## Texture mapping
 
-`surface-atlas.png` is a **4×2 atlas** of eight original 256×256 tiles: lagoon, sand, sugarcane, forest, basalt, colored soil, asphalt and grassland. `building-atlas.png` contains eight original façade and rooftop patterns. The material selection code is in `src/map-shaders.js` and `src/materials.js`.
+`surface-atlas.png` is a **4×2 atlas** of eight original 256×256 tiles: lagoon, sand, sugarcane, forest, basalt, colored soil, asphalt and grassland. `building-atlas.png` contains eight original façade and rooftop patterns. The material selection code is in `src/classic/map-shaders.js` and `src/classic/materials.js`.
 
 ### Accuracy and legal treatment
 

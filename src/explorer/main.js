@@ -17,7 +17,7 @@ import {buildWorld} from './world/build-world.js';
 import {animateScenery,updateScenery} from './world/landmark-scenery.js';
 import {failedTexture} from './world/primitives.js';
 import {surfaceTextures} from './world/surface-textures.js';
-import {createWebGLRenderer} from '../webgl-renderer.js';
+import {createWebGLRenderer} from '../shared/webgl-renderer.js';
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 document.documentElement.dataset.started='true';
