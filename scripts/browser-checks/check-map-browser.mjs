@@ -1,0 +1,96 @@
+// The flat map page draws the OSM island, its roads and town labels, and zooms
+// about the cursor; the painted layer lines up with it. With SCREENSHOT_DIR set it
+// also saves the whole-island frames.
+import assert from 'node:assert/strict';
+import {mkdir,writeFile} from 'node:fs/promises';
+const debug=process.env.CHROME_DEBUG_URL||'http://127.0.0.1:9238';
+const app=(process.env.APP_URL||'http://127.0.0.1:4173/mauritius-3D-openworld/')+'map.html';
+const output=process.env.SCREENSHOT_DIR;
+const tab=await(await fetch(debug+'/json/new?about:blank',{method:'PUT'})).json();
+const ws=new WebSocket(tab.webSocketDebuggerUrl);
+await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j;});
+let id=0;const pending=new Map(),errors=[];
+ws.onmessage=({data})=>{
+ const m=JSON.parse(data);
+ if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text);
+ if(m.method==='Runtime.consoleAPICalled'&&m.params.type==='error')errors.push(m.params.args.map(a=>a.value??a.description).join(' '));
+ const call=pending.get(m.id);if(call){pending.delete(m.id);m.error?call.reject(Error(JSON.stringify(m.error))):call.resolve(m.result);}
+};
+ws.onclose=()=>{if(pending.size){console.error('CDP socket closed with '+pending.size+' call(s) pending');process.exit(1);}};
+const send=(method,params={})=>new Promise((resolve,reject)=>{const key=++id;pending.set(key,{resolve,reject});ws.send(JSON.stringify({id:key,method,params}));});
+const ev=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const wait=async expr=>{for(let i=0;i<100;i++){if(await ev(expr))return;await sleep(150);}throw Error('Timed out: '+expr);};
+// A label's map point is its translate() (set even while hidden); CSS margins offset the text.
+const labelAt=name=>ev(`(()=>{const e=[...document.querySelectorAll('.town')].find(e=>e.textContent===${JSON.stringify(name)});const m=e&&e.style.transform.match(/translate\\(([-\\d.]+)px, *([-\\d.]+)px\\)/);return m?{x:+m[1],y:+m[2]}:null})()`);
+// Share of pixels near each map colour, from a PNG screenshot decoded in the page.
+const colours=shot=>ev(`(async()=>{
+ const image=new Image();image.src='data:image/png;base64,${shot}';await image.decode();
+ const c=new OffscreenCanvas(image.width,image.height),g=c.getContext('2d');g.drawImage(image,0,0);
+ const d=g.getImageData(0,0,c.width,c.height).data,want={land:[214,228,173],ocean:[134,196,207],trunk:[222,108,58]},n={land:0,ocean:0,trunk:0};
+ for(let i=0;i<d.length;i+=4)for(const k in want)if(Math.abs(d[i]-want[k][0])+Math.abs(d[i+1]-want[k][1])+Math.abs(d[i+2]-want[k][2])<30)n[k]++;
+ for(const k in n)n[k]/=d.length/4;return n;
+})()`);
+
+try{
+ await send('Runtime.enable');await send('Page.enable');
+ await send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+ await send('Page.navigate',{url:app});
+ await wait("document.documentElement?.dataset.ready==='true'");await sleep(300);
+ assert.equal(await ev("document.querySelector('canvas')?.width>0"),true,'the WebGL canvas is in the page');
+ const shot=(await send('Page.captureScreenshot',{format:'png'})).data;
+ const share=await colours(shot);
+ console.log('whole island',JSON.stringify(share));
+ assert.ok(share.land>.15&&share.land<.6,'the island fills a fair share of the frame');
+ assert.ok(share.ocean>.2,'the ocean surrounds it');
+ // 1 px lines cover only about .05% of the frame.
+ assert.ok(share.trunk>.0002,'trunk roads are drawn');
+ const visible=await ev("[...document.querySelectorAll('.town')].filter(e=>!e.hidden).length");
+ assert.ok(visible>=15,'city and town labels are on screen: '+visible);
+ const before=await labelAt('Port Louis'),moka=await labelAt('Moka');
+ assert.ok(await ev("!![...document.querySelectorAll('.town')].find(e=>e.textContent==='Port Louis'&&!e.hidden)"),'Port Louis is labelled');
+ if(output){await mkdir(output,{recursive:true});await writeFile(output+'/map-1440.png',Buffer.from(shot,'base64'));}
+ // Zoom in at Port Louis. CDP rounds the cursor to whole pixels, so check that the
+ // label's offset from the cursor scales with the zoom, i.e. the cursor's map point holds.
+ const x=Math.round(before.x),y=Math.round(before.y);
+ for(let i=0;i<4;i++){await send('Input.dispatchMouseEvent',{type:'mouseWheel',x,y,deltaX:0,deltaY:-300});await sleep(60);}
+ await sleep(200);
+ const after=await labelAt('Port Louis'),mokaAfter=await labelAt('Moka');
+ const scale=Math.hypot(mokaAfter.x-after.x,mokaAfter.y-after.y)/Math.hypot(moka.x-before.x,moka.y-before.y);
+ console.log('zoom',JSON.stringify({before,after,scale}));
+ assert.ok(scale>10,'four wheel steps zoom in more than tenfold');
+ assert.ok(Math.hypot(after.x-x-(before.x-x)*scale,after.y-y-(before.y-y)*scale)<1,'zoom keeps the point under the cursor fixed');
+ const zoomed=await ev("[...document.querySelectorAll('.town')].filter(e=>!e.hidden).length");
+ assert.ok(zoomed<visible,'zooming in pushes distant towns off screen');
+ await ev("document.getElementById('reset').click()");await sleep(200);
+ assert.equal(await ev("[...document.querySelectorAll('.town')].filter(e=>!e.hidden).length"),visible,'reset shows the whole island again');
+ // Painted layer: drawn on the same plane, so its land must sit where the OSM land was.
+ const vectorShot=(await send('Page.captureScreenshot',{format:'png'})).data;
+ await ev("(()=>{const e=document.getElementById('painted');e.checked=true;e.dispatchEvent(new Event('change'))})()");
+ await wait("document.documentElement.dataset.painted==='on'");await sleep(300);
+ const paintedShot=(await send('Page.captureScreenshot',{format:'png'})).data;
+ const fit=await ev(`(async()=>{
+  const read=async encoded=>{const image=new Image();image.src='data:image/png;base64,'+encoded;await image.decode();
+   const c=new OffscreenCanvas(image.width,image.height),g=c.getContext('2d');g.drawImage(image,0,0);return g.getImageData(0,0,c.width,c.height).data;};
+  const [v,p]=await Promise.all([read('${vectorShot}'),read('${paintedShot}')]);
+  let land=0,landHit=0,sea=0,seaHit=0,flat=0;
+  for(let i=0;i<v.length;i+=4){
+   const isLand=Math.abs(v[i]-214)+Math.abs(v[i+1]-228)+Math.abs(v[i+2]-173)<30,isSea=Math.abs(v[i]-134)+Math.abs(v[i+1]-196)+Math.abs(v[i+2]-207)<30;
+   const paintedLand=p[i+1]>p[i+2]+8&&!(p[i+2]>p[i]+25&&p[i+1]>p[i]);
+   if(isLand){land++;if(paintedLand)landHit++;}if(isSea){sea++;if(paintedLand)seaHit++;}
+   if(Math.abs(p[i]-214)+Math.abs(p[i+1]-228)+Math.abs(p[i+2]-173)<30)flat++;
+  }
+  return {landKept:landHit/land,seaTurnedLand:seaHit/sea,flatLand:flat/(v.length/4)};
+ })()`);
+ console.log('painted layer',JSON.stringify(fit));
+ if(output)await writeFile(output+'/map-1440-painted.png',Buffer.from(paintedShot,'base64'));
+ assert.ok(fit.flatLand<.02,'the flat vector land is hidden under the painted layer');
+ assert.ok(fit.landKept>.97,'painted land covers the OSM land');
+ assert.ok(fit.seaTurnedLand<.01,'painted land stays off the OSM sea');
+ assert.equal(await ev("[...document.querySelectorAll('.town')].filter(e=>!e.hidden).length"),visible,'town labels stay over the painted layer');
+ assert.equal(await ev("getComputedStyle(document.querySelector('.legend')).display"),'none','the road legend hides with the vector roads');
+ assert.deepEqual(errors,[],'no page errors');
+ console.log('map check passed',JSON.stringify({visible,zoomed}));
+}finally{
+ ws.close();await fetch(debug+'/json/close/'+tab.id).catch(()=>{});
+}

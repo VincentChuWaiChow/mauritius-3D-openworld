@@ -47,6 +47,7 @@ those test defaults; the normal development server is not modified.
 ```text
 index.html            explorer page (default)  -> src/explorer/main.js
 classic.html          classic map              -> src/classic/main.js
+map.html              flat island map          -> src/map/main.js
 src/
   explorer/           the free-roam explorer
     main.js           entry: builds the context and the `systems` table, starts the app
@@ -61,14 +62,15 @@ src/
     data/routes/      bundled simulated-car routes
     roads.js, scenery.js, marine-controls.js   lazily loaded chunks
   classic/            the classic map (flat: context, navigation, terrain-tiles, …)
+  map/                the flat island map: pure geometry (build-map.js) and the page
   shared/             code both pages use (the WebGL renderer loader)
 tests/                mirrors src/: tests/explorer/<area>/, tests/classic/,
                       tests/scripts/data/ (Python builders); pages.test.js checks the build
 scripts/
   data/               Python data builders (street tiles, road/place indexes, marine, textures)
   browser-checks/     CDP browser checks (check-*-browser.mjs) and the classic golden record
-public/               runtime data and textures (explorer/, data/, textures/)
-docs/                 repository notes (repo-size.md)
+public/               runtime data and textures (explorer/, data/, textures/, map/)
+docs/                 repository notes (repo-size.md, map/)
 ```
 
 Both apps keep their shared state on one `ctx` object, built by
@@ -125,6 +127,19 @@ surface, rather than pinching both edges toward a nearby wall. Source roads and
 buildings are not moved. Paths and cycleways use narrower illustrated widths. The
 OSM coordinates are unchanged. Bundled roads lack bridge/tunnel/layer metadata, so
 this ground-surface layout does not establish which real crossings are elevated.
+
+## Island map
+
+[map.html](./map.html) redraws the bundled OpenStreetMap data with Three.js under
+an orthographic camera: the land rings from `mauritius-osm.json`, its trunk,
+primary and secondary roads, and the cities and towns from `places.json`. Drag to
+pan; scroll zooms about the cursor. It uses the explorer's projection, north up.
+
+**Painted style** swaps the vector layers for a watercolour illustration made with
+Higgsfield (Seedream 5.5) from a render of this same frame. Its coastline matches
+the OSM land closely (IoU 0.995 at 1152×1536); its hills, colours and reef halo are
+**invented**, not elevation or bathymetry. How it was made, how it was checked and
+how to redo it: [docs/map/README.md](./docs/map/README.md).
 
 ## Classic explorer
 

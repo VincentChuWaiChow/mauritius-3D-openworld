@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#86c4cf" />
+    <meta name="description" content="A flat map of Mauritius: the OpenStreetMap coastline, main roads and towns, redrawn with Three.js." />
+    <title>Mauritius · OpenStreetMap island map</title>
+  </head>
+  <body>
+    <div id="map"><div id="labels"></div></div>
+    <section class="card">
+      <h1>Mauritius</h1>
+      <p>The OpenStreetMap coastline and main roads, redrawn with Three.js. Drag to pan, scroll to zoom.</p>
+      <ul class="legend">
+        <li><i style="background:#de6c3a"></i>Trunk</li>
+        <li><i style="background:#f3bd55"></i>Primary</li>
+        <li><i style="background:#fffaf0;outline:1px solid #0003"></i>Secondary</li>
+      </ul>
+      <label class="toggle"><input id="painted" type="checkbox" /> Painted style</label>
+      <p class="note">Painted style is an AI illustration (Higgsfield, Seedream 5.5) of this exact frame: its coastline matches OpenStreetMap, but its hills and colours are invented.</p>
+      <button id="reset" type="button">Whole island</button>
+      <a href="./">3D explorer</a>
+    </section>
+    <p id="status" role="status">Loading the map…</p>
+    <p class="credit">Data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, ODbL</p>
+    <script type="module" src="/src/map/main.js"></script>
+  </body>
+</html>

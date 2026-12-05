@@ -71,3 +71,9 @@ today's pack minus those paths' packed bytes; repacking can shift this). It chan
 branches and forks. Today's 11 MiB is not large, so this refactor recommends
 **no rewrite**. Shallow clones (`git clone --depth 1`) already avoid old
 history if download size matters, for example in CI.
+
+## Added after this survey
+
+- `public/map/mauritius-painted.jpg` (648 kB): the optional painted layer for
+  `map.html`, deployed with the site and fetched only when switched on.
+- `docs/map/mauritius-threejs-render.png` (64 kB): the README screenshot.
