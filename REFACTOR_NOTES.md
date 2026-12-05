@@ -319,6 +319,7 @@ Left unchanged on purpose (generated output): `build-road-index.py` writes
 "Rerun scripts/build-road-index.py --help" into the road index README, and the
 committed `public/explorer/roads/README.md` says the same. Changing the string
 would change the builder's output, so both still name the old path.
+(Since fixed at the owner's request; see "Bugs and oddities noticed, then fixed".)
 
 Checked: `npm test` 194/194 (same count with the recursive glob; 0 skipped, so
 the two Python-builder tests ran); build clean and byte-identical bundle sizes;
@@ -437,28 +438,47 @@ convention, the `npm` scripts and how to update the classic golden record).
 | Browser checks | 8 of 9 pass; `check-car-visibility` 1 pass in 6 | 9 of 10 pass (incl. new `check-classic`); `check-car-visibility` 0 of 3, same assertion |
 | Git history | — | `2f97482` is an ancestor of `HEAD`; no rewrite, no force-push |
 
+After the bug fixes below (same day): all 10 browser checks pass, run together
+in one shared Chrome; `check-car-visibility` 3 of 3.
+
 Budgets untouched: 275,000 B per chunk, 625,000 B up front per page. The
 growth is property names on `ctx` that a minifier can't shorten (gzip cost
 about +1 kB per page, checked in Phase 1 for the explorer).
 
-### Bugs and oddities noticed (not fixed)
+### Bugs and oddities noticed, then fixed (owner: "fix these bugs")
 
-1. `check-car-visibility` fails most runs **at baseline**, with "Subset-view
-   panning must retain the loaded street tiles" (202 !== 198) or a pixel-count
-   assertion (28 !== 24). It passed 1 of 6 baseline runs and 0 of 9 runs
-   during the refactor. I don't know whether it's the check or the app; it
-   wasn't investigated.
-2. Running the browser checks one after another in a single Chrome is
-   order-dependent: `check-explorer` hangs after `check-car-visibility`.
-3. `scripts/data/build_street_tiles.py`'s docstring says
-   `python build_tiles.py`, a file that doesn't exist.
-4. `build-road-index.py` writes "Rerun scripts/build-road-index.py" into the
-   generated road README (`public/explorer/roads/README.md`); the path is now
-   `scripts/data/`. Left as is because it is generated output.
-5. `tile2lon`/`tile2lat` in the classic code were never called.
-6. `.codex/evals/*.md` (4 files) name `src/explorer/app.js`, which no longer
-   exists.
-7. The classic page logs Three's `THREE.Clock` deprecation warning.
+1. `check-car-visibility` failed most runs, at baseline too (1 pass in 6),
+   with "Subset-view panning must retain the loaded street tiles" (202 !== 198)
+   or "must not refill the tile cache" (28 !== 24). **Cause: the check, not the
+   app.** It took its "before pan" snapshot 1.1 s after the camera arrived,
+   while the 20 footprint tiles were still loading under SwiftShader (cache 24,
+   then 28 four seconds later, with no new requests). After the pan the tile
+   keys were a strict subset and no request was made, which is the behaviour
+   the check wants. **Fix:** `__MU_TEST__()` exposes `streetPending` (a street
+   request is in flight) and the check waits for it to clear before each
+   snapshot. Assertions unchanged. Checked: passed 3 of 3 runs.
+2. Browser checks run one after another in one Chrome were order-dependent.
+   **Cause:** `check-explorer` and `check-scenery` attached to the first page in
+   `/json/list`. `/json/close` only starts closing a tab, so straight after
+   `check-car-visibility` the first page was its dying app tab; the WebSocket
+   never opened and Node exited with code 13 (unsettled top-level await) and no
+   message. Reproduced, then fixed: both checks now open their own tab like the
+   other eight, close it at the end, and reject if the socket errors. Checked
+   by running all ten checks in one shared Chrome.
+3. `scripts/data/build_street_tiles.py`'s docstring said `python build_tiles.py`;
+   it now names `scripts/data/build_street_tiles.py`.
+4. `build-road-index.py` wrote "Rerun scripts/build-road-index.py" into the
+   road README; the generator and `public/explorer/roads/README.md` now say
+   `scripts/data/build-road-index.py` (nothing hashes the README).
+5. Removed the never-called `tile2lon`/`tile2lat` from `src/classic/tile-math.js`.
+6. `.codex/evals/*.md` name `src/explorer/app.js` and other pre-restructure
+   paths. These are dated records of what was run and changed, so they are
+   **not** rewritten; `.codex/evals/README.md` now says paths are as of the time
+   and points here for the map.
+7. The classic page used the deprecated `THREE.Clock`; it now uses
+   `THREE.Timer` (`ctx.timer.update().getDelta()`). One difference: `Timer`'s
+   first delta is the time since construction where `Clock`'s was 0; the loop
+   already clamps to 0.05 s and the only consumer is the ocean animation.
 
 ### Not checked
 
@@ -480,5 +500,4 @@ about +1 kB per page, checked in Phase 1 for the explorer).
    (`docs/repo-size.md`).
 3. `.agents/` and `.codex/`: keep tracked, untrack, or move to their own repository.
 4. History rewrite: not recommended at 11 MiB (`docs/repo-size.md`).
-5. Whether to investigate `check-car-visibility`.
-6. Whether to open a pull request from `claude/eloquent-gauss-ywriql`.
+5. Whether to open a pull request from `claude/eloquent-gauss-ywriql`.

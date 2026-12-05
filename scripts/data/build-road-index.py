@@ -265,7 +265,7 @@ def build(metadata_path, tiles, places_path, out, source_url, source_timestamp=N
         "lengths. Bounds cover all paths. Roads use minimum constituent way ID; bucket = ID modulo 32.\n\n"
         "The tile manifest digest hashes sorted UTF-8 lines of filename, NUL, file SHA-256, newline. "
         "Source URL, source timestamp, and exact metadata/geometry/place hashes live in index.json. "
-        "Rerun scripts/build-road-index.py --help for reproducible CLI options.\n\n"
+        "Rerun scripts/data/build-road-index.py --help for reproducible CLI options.\n\n"
         f"License: ODbL-1.0. {ATTRIBUTION}\n", encoding="utf8")
     print(json.dumps(coverage, sort_keys=True))
     return index

@@ -28,6 +28,6 @@ Geometry is copied from existing clipped tile paths, deduplicating only exact or
 
 Locality is approximate: Near the nearest actual city/town/village in places.json at the way's longest-path midpoint, not an official address or administrative boundary. Component anchors are halfway along the longest original clip path using latitude-aware approximate lengths. Bounds cover all paths. Roads use minimum constituent way ID; bucket = ID modulo 32.
 
-The tile manifest digest hashes sorted UTF-8 lines of filename, NUL, file SHA-256, newline. Source URL, source timestamp, and exact metadata/geometry/place hashes live in index.json. Rerun scripts/build-road-index.py --help for reproducible CLI options.
+The tile manifest digest hashes sorted UTF-8 lines of filename, NUL, file SHA-256, newline. Source URL, source timestamp, and exact metadata/geometry/place hashes live in index.json. Rerun scripts/data/build-road-index.py --help for reproducible CLI options.
 
 License: ODbL-1.0. © OpenStreetMap contributors; https://www.openstreetmap.org/copyright

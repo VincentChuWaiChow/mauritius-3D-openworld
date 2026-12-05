@@ -1,4 +1,4 @@
-"""Generate optional offline street tiles: python build_tiles.py extract.osm.pbf dist/tiles
+"""Generate optional offline street tiles: python3 scripts/data/build_street_tiles.py extract.osm.pbf dist/tiles
 Requires pyosmium. Input must be an OSM extract; attribution and source hash recorded.
 """
 import argparse, collections, hashlib, json, math
