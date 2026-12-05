@@ -55,6 +55,13 @@ test('procedural animation has a bounded foreground clock, not page-age timestam
  assert.ok(h.car.g.position.equals(before),'Negative delta never reverses simulation');
 });
 
+// Weather skips a stationary wide-view frame only while `ground` is the same function.
+test('the frame loop hands weather one ground function, so its redraw throttle holds',()=>{
+ const h=frames(),grounds=[];h.scope.ground=()=>0;h.scope.drawWeather=({ground})=>grounds.push(ground);
+ h.frame(0);h.frame(16);h.frame(32);
+ assert.equal(grounds.length,3);assert.ok(grounds.every(g=>g===h.scope.ground));
+});
+
 test('equivalent foreground elapsed time produces the same car path at different frame rates',()=>{
  const a=frames(),b=frames();a.frame(0);b.frame(0);
  for(let t=16;t<=480;t+=16)a.frame(t);
@@ -147,27 +154,26 @@ function waterfall(){
  const ctx={root,reducedMotion,software:false,dirty:false,
   groups:{},sceneryModule,sceneryLoading:null,sceneryKey:'',demActive:false,overviewMode:false,
   controls:{target:new THREE.Vector3(x,0,z)},camera:{zoom:1},span:50,markDirty(){ctx.dirty=true;}};
- Object.assign(ctx,{updateScenery:()=>updateScenery(ctx),animateScenery:time=>animateScenery(ctx,time)});
- ctx.updateScenery();return ctx;
+ updateScenery(ctx);return ctx;
 }
 
 test('waterfall animation stops immediately when reduced-motion changes at runtime',()=>{
  const s=waterfall(),flow=s.groups.scenery.children.find(g=>g.name==='water-flow');
  assert.ok(flow);const attribute=flow.children[0].geometry.attributes.position;
  const before=attribute.array.slice(),version=attribute.version;
- s.reducedMotion.matches=true;s.dirty=false;s.animateScenery(1000);
+ s.reducedMotion.matches=true;s.dirty=false;animateScenery(s,1000);
  assert.deepEqual(attribute.array,before);assert.equal(attribute.version,version);assert.equal(s.dirty,false);
 });
 
 test('scenery reconciles reduced-motion changes without requiring departure and re-entry',()=>{
  const s=waterfall(),first=s.groups.scenery;let disposed=0;
  first.traverse(mesh=>mesh.geometry?.addEventListener('dispose',()=>disposed++));
- s.reducedMotion.matches=true;s.updateScenery();
+ s.reducedMotion.matches=true;updateScenery(s);
  assert.ok(!s.groups.scenery.children.some(g=>g.name==='water-flow'));
  assert.ok(disposed>0,'Replaced scenery buffers are disposed');
- s.reducedMotion.matches=false;s.updateScenery();
+ s.reducedMotion.matches=false;updateScenery(s);
  assert.ok(s.groups.scenery.children.some(g=>g.name==='water-flow'));
- const restored=s.groups.scenery;s.updateScenery();assert.equal(s.groups.scenery,restored);
+ const restored=s.groups.scenery;updateScenery(s);assert.equal(s.groups.scenery,restored);
 });
 
 test('a failed texture detaches only its current material maps and retains solid colors',()=>{

@@ -40,7 +40,7 @@ export function tick(ctx,systems,time){
  if(ctx.groups.scenery)ctx.groups.scenery.visible=ctx.groups.nature?.visible??true;
  if(ctx.software&&time-ctx.lastRender<50)return;
  animateCars(ctx,ctx.motionTime);animateScenery(ctx,ctx.motionTime);if(ctx.marineControls?.tick(ctx.motionTime*.001,view(ctx)))ctx.markDirty();
- ctx.drawWeather?.({time,camera:ctx.camera,target:ctx.controls.target,wide:view(ctx)>450,ground:p=>groundY(ctx,p),terrain:ctx.demActive?ctx.surface:null});
+ ctx.drawWeather?.({time,camera:ctx.camera,target:ctx.controls.target,wide:view(ctx)>450,ground:ctx.ground,terrain:ctx.demActive?ctx.surface:null});
  if(ctx.dirty||ctx.controls.autoRotate){if(ctx.software)softwareRender(ctx);else ctx.renderer.render(ctx.scene,ctx.camera);updateLabels(ctx);ctx.dirty=false;}ctx.lastRender=time;
 }
 export function onVisibilityChange(ctx,{clearRoadHover,updateTraffic}){ctx.previousFrame=null;ctx.held.clear();clearRoadHover(ctx);updateTraffic(ctx);}

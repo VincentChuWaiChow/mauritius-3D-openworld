@@ -3,6 +3,7 @@ import {normalizeTrafficToken} from '../traffic/traffic-tiles.js';
 import {TerrainCache} from '../world/terrain.js';
 import {THEMES} from '../world/style.js';
 import {TileStore} from '../streaming/tile-store.js';
+import {groundY} from '../world/primitives.js';
 
 export const BASE_CAMERA_FAR=22000;
 
@@ -55,5 +56,7 @@ export function createContext(){
   pointerDown:undefined, // where the current pointer press started
  };
  ctx.markDirty=()=>{ctx.dirty=true;};
+ // One function for the frame loop: weather redraws only when `ground` changes.
+ ctx.ground=point=>groundY(ctx,point);
  return ctx;
 }
