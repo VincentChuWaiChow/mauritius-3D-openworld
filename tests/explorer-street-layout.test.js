@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createStreetLayout,roadStyle} from '../src/explorer/street-layout.js';
-import {ribbon} from '../src/explorer/road-ribbon.js';
+import {createStreetLayout,roadStyle} from '../src/explorer/roads/street-layout.js';
+import {ribbon} from '../src/explorer/roads/road-ribbon.js';
 const p=(x,z)=>({x,z,y:0});
 const rect=(x0,z0,x1,z1)=>[p(x0,z0),p(x1,z0),p(x1,z1),p(x0,z1)];
 const road=(points,kind='residential')=>({id:1,kind,points});

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {OrthographicCamera,Vector3} from 'three';
-import {sites,weatherURL,validateWeather,mountWeather} from '../src/explorer/weather.js';
+import {sites,weatherURL,validateWeather,mountWeather} from '../src/explorer/ui/weather.js';
 const now=1_800_000_000_000;
 const row=()=>({current:{time:now/1000,interval:900,temperature_2m:23,wind_direction_10m:350,wind_speed_10m:19,precipitation:0,cloud_cover:65}});
 test('request and regional results preserve the same seven geographic anchors',()=>{

@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {Group} from 'three';
-import {project} from '../src/explorer/geo.js';
-import {createMarineLayer} from '../src/explorer/marine.js';
+import {project} from '../src/explorer/core/geo.js';
+import {createMarineLayer} from '../src/explorer/world/marine.js';
 
 const rectangle=(x,z,w,h)=>[[x,z],[x+w,z],[x+w,z+h],[x,z+h],[x,z]];
 const outer=rectangle(57.4,-20.3,.03,.03),hole=rectangle(57.408,-20.292,.008,.008);
@@ -170,6 +170,6 @@ test('empty and many-feature datasets keep one mesh per kind, not one resource p
 });
 
 test('module owns no fetch, timer, animation loop or browser lifecycle',()=>{
- const source=readFileSync(new URL('../src/explorer/marine.js',import.meta.url),'utf8');
+ const source=readFileSync(new URL('../src/explorer/world/marine.js',import.meta.url),'utf8');
  assert.doesNotMatch(source,/\b(?:fetch|requestAnimationFrame|setAnimationLoop|setInterval|setTimeout|addEventListener)\s*\(/);
 });

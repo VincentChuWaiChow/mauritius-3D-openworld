@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {LANDMARKS,withLandmarks,nearbyLandmarks} from '../src/explorer/landmarks.js';
-import {searchPlaces} from '../src/explorer/search.js';
-import {project} from '../src/explorer/geo.js';
+import {LANDMARKS,withLandmarks,nearbyLandmarks} from '../src/explorer/world/landmarks.js';
+import {searchPlaces} from '../src/explorer/ui/search.js';
+import {project} from '../src/explorer/core/geo.js';
 const places=withLandmarks(JSON.parse(readFileSync(new URL('../public/explorer/places.json',import.meta.url))).places);
 test('landmark aliases locate dunes without replacing Chamarel village',()=>{
  for(const q of ['7 colors','seven coloured earth','Terres des Sept Couleurs'])assert.equal(searchPlaces(places,q)[0].scenery,'dunes');

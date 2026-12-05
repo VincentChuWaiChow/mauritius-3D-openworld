@@ -1,5 +1,5 @@
-import {createMarineLayer} from './marine.js';
-import {project} from './geo.js';
+import {createMarineLayer} from './world/marine.js';
+import {project} from './core/geo.js';
 
 // Loaded only after layer/search intent. No provider requests or extra frame loop.
 export function mountMarine({scene,software,ground,coastline,toggle,details,status,waveButton,reducedMotion,url,onChange,fetcher=fetch}){

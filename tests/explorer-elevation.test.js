@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {TerrainCache} from '../src/explorer/terrain.js';
+import {TerrainCache} from '../src/explorer/world/terrain.js';
 
 const tileX=676,tileY=570,size=256;
 function fixture(base,zoom=10){

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {searchPlaces,panelAlpha} from '../src/explorer/search.js';
+import {searchPlaces,panelAlpha} from '../src/explorer/ui/search.js';
 const places=JSON.parse(readFileSync(new URL('../public/explorer/places.json',import.meta.url))).places;
 test('search covers places beyond four shortcuts and ignores accents and casing',()=>{
  for(const q of ['Curepipe','Quatre Bornes','Moka','Le Morne'])assert(searchPlaces(places,q).length,q);

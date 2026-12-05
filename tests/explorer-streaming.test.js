@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {TileStore,visibleTileKeys} from '../src/explorer/streaming.js';
+import {TileStore,visibleTileKeys} from '../src/explorer/streaming/tile-store.js';
 test('decoded cache and simultaneous requests stay bounded while navigating',async()=>{
  let active=0,peak=0;
  const store=new TileStore(async key=>{peak=Math.max(peak,++active);await new Promise(r=>setTimeout(r,1));active--;return key;},8);

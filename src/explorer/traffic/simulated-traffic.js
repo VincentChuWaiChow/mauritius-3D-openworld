@@ -1,8 +1,8 @@
-import {project} from './geo.js';
-import portLouis from './port-louis-route.json' with {type:'json'};
-import grandBaie from './grand-baie-route.json' with {type:'json'};
-import mahebourg from './mahebourg-route.json' with {type:'json'};
-import tamarin from './tamarin-route.json' with {type:'json'};
+import {project} from '../core/geo.js';
+import portLouis from '../data/routes/port-louis-route.json' with {type:'json'};
+import grandBaie from '../data/routes/grand-baie-route.json' with {type:'json'};
+import mahebourg from '../data/routes/mahebourg-route.json' with {type:'json'};
+import tamarin from '../data/routes/tamarin-route.json' with {type:'json'};
 
 // Use the same geographic grid as the streamed streets.
 const grid=([lon,lat])=>[(lon-57)*200,(lat+21)*200];

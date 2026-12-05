@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {TerrainSurface} from '../src/explorer/surface.js';
+import {TerrainSurface} from '../src/explorer/world/surface.js';
 import {OrthographicCamera,Vector3} from 'three';
 import {pickRoad} from '../src/explorer/roads.js';
 const mesh={triangles:[[[0,0],[10,0],[0,10]],[[10,0],[10,10],[0,10]]]};

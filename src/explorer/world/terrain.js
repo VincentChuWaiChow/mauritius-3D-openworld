@@ -1,4 +1,4 @@
-import { project, unproject, METERS_PER_WORLD_UNIT } from './geo.js';
+import { project, unproject, METERS_PER_WORLD_UNIT } from '../core/geo.js';
 export const TERRARIUM_TEMPLATE='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
 export function decodeTerrarium(r,g,b){return r*256+g+b/256-32768;}
 const rad=Math.PI/180;

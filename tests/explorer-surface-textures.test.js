@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {RepeatWrapping,SRGBColorSpace,Texture,TextureLoader} from 'three';
-import {surfaceTextures} from '../src/explorer/surface-textures.js';
+import {surfaceTextures} from '../src/explorer/world/surface-textures.js';
 
 function fixture(t) {
   const requests=[],events=[];

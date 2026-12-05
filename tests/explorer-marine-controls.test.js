@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Group} from 'three';
 import {readFileSync} from 'node:fs';
-import {project} from '../src/explorer/geo.js';
-import {searchPlaces} from '../src/explorer/search.js';
+import {project} from '../src/explorer/core/geo.js';
+import {searchPlaces} from '../src/explorer/ui/search.js';
 import {mountMarine} from '../src/explorer/marine-controls.js';
 
 const dataset={version:1,features:[{id:'w1',kind:'reef',name:'Blue Bay Riff',generatedLabel:false,center:[57.71,-20.44],bounds:[57.7,-20.45,57.72,-20.43],sourceUrl:'https://www.openstreetmap.org/way/1',geometry:{type:'Polygon',coordinates:[[[57.7,-20.45],[57.72,-20.45],[57.72,-20.43],[57.7,-20.43],[57.7,-20.45]]]}},{id:'w2',kind:'lagoon',name:'Lagoon near Anse la Raie',generatedLabel:true,center:[57.63,-19.99],bounds:[57.62,-20,57.64,-19.98],sourceUrl:'https://www.openstreetmap.org/way/2',geometry:{type:'Polygon',coordinates:[[[57.62,-20],[57.64,-20],[57.64,-19.98],[57.62,-19.98],[57.62,-20]]]}}]};

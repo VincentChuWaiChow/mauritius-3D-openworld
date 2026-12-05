@@ -2,7 +2,7 @@
  * Owns no loading or frame loop. Positions use the explorer's local WGS84 frame.
  */
 import {BufferGeometry,Color,DoubleSide,Float32BufferAttribute,Group,Mesh,MeshBasicMaterial,ShaderMaterial,ShapeUtils,Vector2} from 'three';
-import {project} from './geo.js';
+import {project} from '../core/geo.js';
 
 const COLORS={reef:'#bd8f91',lagoon:'#58b9b6',foam:'#e1f1e5'};
 const MAX_TRIANGLES=20000,FOAM_ROWS=32,FOAM_COLUMNS=24,OCEAN_RADIUS=30000;

@@ -1,5 +1,5 @@
 import {Matrix4,Vector3} from 'three';
-import {project} from './geo.js';
+import {project} from '../core/geo.js';
 
 export const sites = [
   ['Grand Baie',57.58,-20.01], ['Port Louis',57.50,-20.16],

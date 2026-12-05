@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {ribbon,roadPass} from '../src/explorer/road-ribbon.js';
+import {ribbon,roadPass} from '../src/explorer/roads/road-ribbon.js';
 
 test('roundabout shares both pavement edges through bends and the closing seam',()=>{
   const pts=Array.from({length:17},(_,i)=>({x:10*Math.cos(i*Math.PI/8),z:10*Math.sin(i*Math.PI/8),y:0}));

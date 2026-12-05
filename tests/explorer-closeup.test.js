@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {project,unproject} from '../src/explorer/geo.js';
-import {selectBuildingCluster,cameraSpan} from '../src/explorer/focus.js';
+import {project,unproject} from '../src/explorer/core/geo.js';
+import {selectBuildingCluster,cameraSpan} from '../src/explorer/camera/focus.js';
 const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const dataset=JSON.parse(fs.readFileSync(path.join(root,'public/explorer/mauritius-osm.json'),'utf8'));
 

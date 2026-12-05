@@ -4,9 +4,9 @@ import {readFileSync} from 'node:fs';
 import {createContext,runInContext} from 'node:vm';
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {createStreetLayout,roadStyle} from '../src/explorer/street-layout.js';
-import {nearbyCarRoads,routedFleet} from '../src/explorer/simulated-traffic.js';
-import {project,unproject} from '../src/explorer/geo.js';
+import {createStreetLayout,roadStyle} from '../src/explorer/roads/street-layout.js';
+import {nearbyCarRoads,routedFleet} from '../src/explorer/traffic/simulated-traffic.js';
+import {project,unproject} from '../src/explorer/core/geo.js';
 
 const source=readFileSync(new URL('../src/explorer/app.js',import.meta.url),'utf8');
 // app.js keeps shared state on ctx; the sandbox stands in for it.

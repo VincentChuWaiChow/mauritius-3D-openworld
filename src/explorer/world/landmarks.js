@@ -1,4 +1,4 @@
-import {project} from './geo.js';
+import {project} from '../core/geo.js';
 
 // Locations from the bundled OSM extract. Geometry is an artistic reconstruction,
 // not an OSM boundary, measured cliff profile, or photogrammetric model.

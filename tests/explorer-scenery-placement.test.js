@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {sceneryPlacement,scenerySkirt} from '../src/explorer/scenery-placement.js';
+import {sceneryPlacement,scenerySkirt} from '../src/explorer/world/scenery-placement.js';
 test('mountain relief uses foothills, not summit plus model height',()=>{
  const ground=({x,z})=>5+Math.max(0,40-Math.hypot(x,z));
  const place=sceneryPlacement({placement:'relief',radius:75},{x:0,z:0},ground);

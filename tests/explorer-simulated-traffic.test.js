@@ -2,12 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {Vector3} from 'three';
-import {distanceMeters,project} from '../src/explorer/geo.js';
-import {nearbyCarRoads,routedFleet} from '../src/explorer/simulated-traffic.js';
-import portLouis from '../src/explorer/port-louis-route.json' with {type:'json'};
-import grandBaie from '../src/explorer/grand-baie-route.json' with {type:'json'};
-import mahebourg from '../src/explorer/mahebourg-route.json' with {type:'json'};
-import tamarin from '../src/explorer/tamarin-route.json' with {type:'json'};
+import {distanceMeters,project} from '../src/explorer/core/geo.js';
+import {nearbyCarRoads,routedFleet} from '../src/explorer/traffic/simulated-traffic.js';
+import portLouis from '../src/explorer/data/routes/port-louis-route.json' with {type:'json'};
+import grandBaie from '../src/explorer/data/routes/grand-baie-route.json' with {type:'json'};
+import mahebourg from '../src/explorer/data/routes/mahebourg-route.json' with {type:'json'};
+import tamarin from '../src/explorer/data/routes/tamarin-route.json' with {type:'json'};
 
 function tileKey([lon,lat]){
  return Math.floor((lon-57)*200)+'_'+Math.floor((lat+21)*200);

@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import {normalizeTrafficToken} from '../traffic.js';
-import {TerrainCache} from '../terrain.js';
-import {THEMES} from '../style.js';
-import {TileStore} from '../streaming.js';
+import {normalizeTrafficToken} from '../traffic/traffic-tiles.js';
+import {TerrainCache} from '../world/terrain.js';
+import {THEMES} from '../world/style.js';
+import {TileStore} from '../streaming/tile-store.js';
 
 export const BASE_CAMERA_FAR=22000;
 

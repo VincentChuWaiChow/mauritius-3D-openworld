@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {PbfWriter} from 'pbf';
-import {readTraffic, trafficTile, trafficLines, refreshMs, normalizeTrafficToken} from '../src/explorer/traffic.js';
+import {readTraffic, trafficTile, trafficLines, refreshMs, normalizeTrafficToken} from '../src/explorer/traffic/traffic-tiles.js';
 
 const tile = trafficTile([57.50, -20.16]);
 test('runtime traffic tokens accept trimmed public tokens only',()=>{

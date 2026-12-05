@@ -1,7 +1,7 @@
 // Compare rendered browser frames, not just the scene graph. Run once per renderer.
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
-import {project} from '../src/explorer/geo.js';
+import {project} from '../src/explorer/core/geo.js';
 const debug=process.env.CHROME_DEBUG_URL||'http://127.0.0.1:9238';
 const app=process.env.APP_URL||'http://127.0.0.1:4173/mauritius-3D-openworld/';
 const output=process.env.SCREENSHOT_DIR;

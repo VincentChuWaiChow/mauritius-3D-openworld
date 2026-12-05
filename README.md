@@ -267,10 +267,10 @@ some cars follow bundled OpenStreetMap driving routes calculated by
 
 | Area | Route snapshot |
 | --- | ---: |
-| Port Louis | [3.06 km](src/explorer/port-louis-route.json) |
-| Grand Baie | [643 m](src/explorer/grand-baie-route.json) |
-| Mahébourg | [413 m](src/explorer/mahebourg-route.json) |
-| Tamarin | [751 m](src/explorer/tamarin-route.json) |
+| Port Louis | [3.06 km](src/explorer/data/routes/port-louis-route.json) |
+| Grand Baie | [643 m](src/explorer/data/routes/grand-baie-route.json) |
+| Mahébourg | [413 m](src/explorer/data/routes/mahebourg-route.json) |
+| Tamarin | [751 m](src/explorer/data/routes/tamarin-route.json) |
 
 Routed cars appear only on loaded street tiles. Areas without a bundled route
 retain the original local simulation. The routes and estimated travel times
