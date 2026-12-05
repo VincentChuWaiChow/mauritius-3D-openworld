@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {runInNewContext} from 'node:vm';
 import {ShapeUtils,Vector2} from 'three';
 import {project} from '../src/explorer/core/geo.js';
-import {createStreetLayout,roadStyle} from '../src/explorer/roads/street-layout.js';
+import {createStreetLayout} from '../src/explorer/roads/street-layout.js';
 import {ribbon} from '../src/explorer/roads/road-ribbon.js';
+import {roadsideTrees} from '../src/explorer/world/vegetation.js';
 
 const box=ps=>({x:Math.min(...ps.map(p=>p.x)),X:Math.max(...ps.map(p=>p.x)),z:Math.min(...ps.map(p=>p.z)),Z:Math.max(...ps.map(p=>p.z))});
 const overlap=(a,b)=>a.x<=b.X&&a.X>=b.x&&a.z<=b.Z&&a.Z>=b.z;
@@ -72,15 +72,9 @@ test('Port Louis rendered road triangles and full decorative crowns clear all lo
   if(overlap(face.b,building.b)&&interiorOverlap(face.p,building.p))collisions++;
  }
  assert.equal(collisions,0,'No positive-area road/casing triangle may intrude into a loaded footprint');
- const source=readFileSync(new URL('../src/explorer/app.js',import.meta.url),'utf8');
- const start=source.indexOf(' // Ornamental roadside trees:'),end=source.indexOf(' for(const b of ctx.buildingHits.filter',start);
  const data=JSON.parse(readFileSync(new URL('../public/explorer/mauritius-osm.json',import.meta.url)));
- const planted=[],capture=(kind,_g,x,z,size)=>planted.push({x,z,radius:(kind==='palm'?1.5:.85)*size});
- const scope={region:{roads},streetLayout:layout,roadStyle,fromGeo:project,
-  seeded:n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);},
-  polys:data.land.map(r=>r.slice(0,-1).map(project)),inPolygon:contains,nature:{},
-  palm:(...args)=>capture('palm',...args),tree:(...args)=>capture('tree',...args)};
- runInNewContext(source.slice(start,end),scope);
+ const planted=roadsideTrees({roads},data.land.map(r=>r.slice(0,-1).map(project)),layout)
+  .map(({palm,x,z,size})=>({x,z,radius:(palm?1.5:.85)*size}));
  assert.ok(planted.length>0,'Do not solve collisions by silently removing every decorative tree');
  assert.ok(planted.length<=180);
  for(const tree of planted)for(const poly of [...footprints,...faces.map(f=>f.p)]){

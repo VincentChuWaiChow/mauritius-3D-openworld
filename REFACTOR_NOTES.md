@@ -133,3 +133,117 @@ and `src/explorer/marine-controls.js` by path.
 - Checked: `npm test` 194/194; build clean; browser checks as baseline
   (8 pass; `check-car-visibility` failed on the same `>=24` pixel assertion
   as its first baseline run).
+
+## Phase 2: `app.js` split by responsibility
+
+### 2a. Existing modules moved (`git mv`, commit `4f6ae74`)
+
+| From `src/explorer/` | To |
+| --- | --- |
+| `geo.js` | `core/geo.js` |
+| `focus.js` | `camera/focus.js` |
+| `landmarks.js`, `marine.js`, `scenery-placement.js`, `style.js`, `surface.js`, `surface-textures.js`, `terrain.js` | `world/` |
+| `road-ribbon.js`, `street-layout.js` | `roads/` |
+| `search.js`, `weather.js` | `ui/` |
+| `simulated-traffic.js` | `traffic/` |
+| `traffic.js` | `traffic/traffic-tiles.js` |
+| `streaming.js` | `streaming/tile-store.js` |
+| `*-route.json` (4) | `data/routes/` |
+
+`roads.js`, `scenery.js` and `marine-controls.js` stay in `src/explorer/`
+(owner decision 2). All chunks were byte-identical to Phase 1.
+
+### 2b. `app.js` (820 lines, 68 kB) replaced by modules taking `ctx`
+
+| Module | Holds |
+| --- | --- |
+| `main.js` | entry: `createContext()`, `init()` (renderer, controls, lights, data fetches), the `systems` table, start-up wiring |
+| `core/geometry.js` | `fromGeo`, `vector`, `seeded` |
+| `core/loop.js` | `tick`, `followSun`, `onVisibilityChange` |
+| `core/resize.js`, `core/test-state.js` | `resize`; the `window.__MU_TEST__` state the browser checks read |
+| `camera/view.js` | zoom (`view`, `setView`, `queueZoom`), `fitCameraDepth`, `watchControls`, `closeFocus`, `pose`, `setCameraMode`, `goRegion` |
+| `world/primitives.js` | triangle buckets, `box`/`cone`/`polygon`/`path`, `compile`, materials and textures, `group`, `groundY` |
+| `world/build-world.js` | `buildWorld`, `clearWorld`, `inPolygon`, roofs |
+| `world/vegetation.js` | `tree`, `palm`, `roadsideTrees` |
+| `world/landmark-scenery.js` | `updateScenery`, `animateScenery` (lazy `scenery.js`) |
+| `world/marine-layer.js` | `getMarineControls` (lazy `marine-controls.js`) |
+| `roads/road-data.js` | `loadRoadData` (lazy `roads.js`), the HMR accept for `roads.js` |
+| `roads/road-selection.js` | road hover, picking, selection outline, locator |
+| `traffic/cars.js` | simulated cars: plans, retargeting, per-frame motion |
+| `traffic/live-traffic.js` | Mapbox overlay: token, requests, drawing |
+| `streaming/track-detail.js` | `trackDetail`, `viewportKeys`, `localFrame`, elevation requests |
+| `render/software-renderer.js` | Canvas 2D fallback |
+| `ui/dom.js`, `ui/labels.js`, `ui/building-detail.js`, `ui/search-panel.js`, `ui/interaction.js` | `$`; pins and region card; building panel; search panel; buttons, toggles, keys and pointer input |
+
+The functions were moved verbatim by an AST tool (scratchpad only, not
+committed) from a written plan; imports were generated from each module's free
+identifiers. Dynamic `import()` paths and `import.meta.hot.accept('../roads.js')`
+were fixed by hand, and the HMR accept stays in the module that imports
+`roads.js`. `index.html` and `scripts/check-hmr-browser.mjs` now point at
+`src/explorer/main.js`. Largest explorer file: `world/marine.js` (165 lines,
+unchanged); largest new module: `world/build-world.js` (123 lines).
+
+**Seams added for the converted tests (owner decision 1).** None changes what runs:
+
+- `tick(ctx,systems,time)`, `trackDetail(ctx,systems)`, `onVisibilityChange(ctx,systems)`
+  and `handleMapTap(ctx,systems,e)` take their collaborators from a `systems`
+  table that `main.js` builds from the real functions, so tests can count
+  `buildWorld` calls or stub `viewportKeys`, as the old sandboxes did.
+- `roadsideTrees(region,polys,streetLayout)` returns the tree placements;
+  `buildWorld` draws them in the same order with the same arguments.
+- The `pointerup` listener body is `handleMapTap`; the camera `change`/`start`/`end`
+  listeners are registered by `watchControls(ctx)`; the `visibilitychange` body is
+  `onVisibilityChange`. The pointer-down position moved from a closure variable
+  to `ctx.pointerDown`.
+
+**Why one commit, not one per area.** Until the 29 source-text tests were
+converted, any partial extraction broke them, and the converted tests import the
+final module paths. Intermediate commits would each have needed throwaway test
+edits, so 2b is one commit.
+
+### Test conversion (29 tests in 7 files)
+
+Every test still runs production code; every `assert` line is unchanged except
+the approved closeup regex and the asserts that checked the old text slicing
+(`'Production function boundaries found'` ×3, `assert(start>=0&&end>start)`,
+`'Production … listener found'` ×3 — the camera one now checks that
+`watchControls` registered a `change` listener). Inputs that changed, and why:
+
+| File | Change |
+| --- | --- |
+| `explorer-render-lifecycle` | `view()` stubs became `ctx.span` (camera zoom 1, so the same value). `groundY`, `followSun`/`animateCars` are the real ones (they gave 0 / ran for real before too). Waterfall fixture: the real Chamarel Waterfall position and the real `nearbyLandmarks`, `fromGeo`, `sceneryPlacement`, `materialFor`, instead of a fake site at the origin; at view 50 the 7 Coloured Earth dunes (133 units away) load too. |
+| `explorer-frame-streaming` | `path`, `box`, `compile`, `groundY`, `seeded`, `clearRoadHover` are the real functions instead of no-ops (needs real theme colours and a `textures` stub). The tick test sets `span` after its zoom change so `view` stays 40, as the stub returned. |
+| `explorer-road-integration` | Same scope; the tap uses `ctx.pointerDown`. |
+| `explorer-trees` | Road id 1 → 16: the sandbox forced `seeded()` to 0 (a palm); road 16 is a palm with the real `seeded`. Points are lon/lat via `unproject`. |
+| `explorer-spatial-data` | Uses `roadsideTrees`' result; same 63 crowns as Phase 2a. |
+| `explorer-closeup`, `shaders` | Read `ui/interaction.js` + `camera/view.js`, and `src/explorer/main.js`. |
+
+Mutation check (not committed): making the subset-reuse test in `trackDetail`
+use `some` instead of `every` fails 2 frame-streaming tests; deleting the
+tap-token check fails all 3 road-integration tests.
+
+### Phase 2 numbers (checked)
+
+| | Phase 1 | Phase 2 |
+| --- | ---: | ---: |
+| `npm test` | 194/194 | 194/194 |
+| Build | clean, 434 modules | clean, 456 modules |
+| Explorer entry chunk | 80,075 B | 81,456 B |
+| Up-front JS, `index.html` | 268,534 B | 269,919 B |
+| Up-front JS, `classic.html` | 265,822 B | 265,825 B |
+
+Lazy chunks (`roads`, `scenery`, `marine-controls`, `WebGLRenderer`,
+`vector-tile`, `pbf`) are byte-identical. The shared chunk that held
+`src/webgl-renderer.js` is now named `OrbitControls` (49,098 → 49,102 B): it
+holds the same modules in a different order, so rolldown names it after a
+different first module and minifies a few names differently. The explorer entry grew
+1.4 kB from import bindings and `ctx` arguments across module boundaries.
+
+### Browser checks (checked)
+
+8 of 9 pass as at baseline. `check-car-visibility` failed 4 of 4 runs, on the
+same two assertions as at baseline ("Subset-view panning must retain the loaded
+street tiles" 202 !== 198 ×4). Re-running the **baseline** build (`2f97482`,
+fresh worktree) 3 more times now also failed 3 of 3 (28 !== 24 once,
+202 !== 198 twice), so the baseline is 1 pass in 6. No evidence that the
+refactor changed it; equally, a flaky check can't prove it didn't.

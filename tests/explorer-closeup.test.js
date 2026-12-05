@@ -36,12 +36,12 @@ test('no mapped building means camera falls back to authentic region center',()=
 });
 test('close-up controls and building-selection action are wired into the shipped page',()=>{
  const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
- const js=fs.readFileSync(path.join(root,'src/explorer/app.js'),'utf8');
+ const js=['src/explorer/ui/interaction.js','src/explorer/camera/view.js'].map(file=>fs.readFileSync(path.join(root,file),'utf8')).join('\n');
  for(const id of ['close-view','district-view','focus-building']){
   assert.match(html,new RegExp(`id="${id}"`));
   assert.ok(js.includes(`$('${id}').onclick`),`${id} missing click behavior`);
  }
- assert.match(js,/pose\(closeFocus\(r\),false,animate,'close'\)/);
+ assert.match(js,/pose\(ctx,closeFocus\(ctx,r\),false,animate,'close'\)/);
 });
 
 test('close-up shows mapped building outlines at readable screen sizes',async()=>{

@@ -15,7 +15,7 @@ test('custom fragment shaders use renderer-provided color declarations exactly o
 });
 
 test('both renderer entry points use the supported soft PCF shadow mode',()=>{
-  for(const file of ['../src/main.js','../src/explorer/app.js']){
+  for(const file of ['../src/main.js','../src/explorer/main.js']){
     const source=readFileSync(new URL(file,import.meta.url),'utf8');
     assert.match(source,/renderer\.shadowMap\.type\s*=\s*THREE\.PCFShadowMap/);
     assert.doesNotMatch(source,/THREE\.PCFSoftShadowMap/);

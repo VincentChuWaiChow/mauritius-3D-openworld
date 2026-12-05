@@ -1,50 +1,44 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {createContext,runInContext} from 'node:vm';
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {createStreetLayout,roadStyle} from '../src/explorer/roads/street-layout.js';
-import {nearbyCarRoads,routedFleet} from '../src/explorer/traffic/simulated-traffic.js';
-import {project,unproject} from '../src/explorer/core/geo.js';
+import {project} from '../src/explorer/core/geo.js';
+import {fitCameraDepth} from '../src/explorer/camera/view.js';
+import {tick} from '../src/explorer/core/loop.js';
+import {buildWorld,clearWorld} from '../src/explorer/world/build-world.js';
+import {trackDetail} from '../src/explorer/streaming/track-detail.js';
+import {THEMES} from '../src/explorer/world/style.js';
 
-const source=readFileSync(new URL('../src/explorer/app.js',import.meta.url),'utf8');
-// app.js keeps shared state on ctx; the sandbox stands in for it.
-const asContext=scope=>Object.assign(scope,{ctx:scope,markDirty(){scope.dirty=true;}});
-function production(start,end){
- const a=source.indexOf(start),b=source.indexOf(end,a);
- assert(a>=0&&b>a,'Production function boundaries found');
- return source.slice(a,b);
-}
+// The modules read the page through `document` and schedule frames globally.
+const nodes=new Map();
+globalThis.document={hidden:false,querySelectorAll:()=>[],
+ getElementById:id=>{if(!nodes.has(id))nodes.set(id,{checked:true,hidden:true});return nodes.get(id);}};
+globalThis.requestAnimationFrame=()=>{};
 const emptyRegion={id:'port-louis',roads:[],buildings:[],parks:[]};
 const loadRoads=async keys=>keys.map(key=>{
  const {roads}=JSON.parse(readFileSync(new URL('../public/explorer/tiles/'+key+'.json',import.meta.url),'utf8'));
  return {roads,buildings:[]};
 });
 function streaming(){
- const reads=[],builds=[],root=new THREE.Group(),nodes=new Map();
- let keys=['A','B','C'],height=40,load=async ks=>ks.map(()=>({roads:[],buildings:[]}));
- const scope=asContext(createContext({THREE,createStreetLayout,roadStyle,nearbyCarRoads,routedFleet,AbortController,Set,performance,root,markers:[],cars:[],buildingHits:[],cpuFaces:[],
+ const reads=[],builds=[],root=new THREE.Group();
+ let keys=['A','B','C'],load=async ks=>ks.map(()=>({roads:[],buildings:[]}));
+ nodes.clear();
+ // view(ctx) is span/zoom, so `span` stands for the visible height.
+ const ctx={root,markers:[],cars:[],buildingHits:[],cpuFaces:[],
   groups:{},selectedBuilding:null,renderedStreet:null,localTraffic:null,sceneryKey:'',current:emptyRegion,overviewMode:false,
   roamingRegion:null,streetRequest:null,roamKey:'',roamGeneration:0,demActive:false,demToken:0,surface:null,
   tileIndex:new Set(keys),terrainMeshes:null,roadTapVersion:0,roadPickPaths:[],selectedRoad:null,trafficLines:[],
-  data:{land:[],regions:[],mainRoads:[]},colors:{},marineControls:null,themeId:'little',software:false,dirty:false,lastCheck:0,
-  controls:{target:new THREE.Vector3()},host:{clientWidth:1440,clientHeight:900},view:()=>height,viewportKeys:()=>keys,unproject,
+  data:{land:[],regions:[],mainRoads:[]},colors:{...THEMES.little},textures:()=>null,heightScale:1,marineControls:null,themeId:'little',software:false,dirty:false,lastCheck:0,
+  controls:{target:new THREE.Vector3()},host:{clientWidth:1440,clientHeight:900},camera:{zoom:1},span:40,
+  tileStore:{read:(ks,signal)=>{reads.push({keys:[...ks],signal});return load(ks,signal);}},
+  markDirty(){ctx.dirty=true;}};
+ const systems={viewportKeys:()=>keys,freeLabel(){},setTerrainStatus(){},requestElevation(){},
+  buildWorld:(ctx,region,overview=false)=>{builds.push({region,overview});buildWorld(ctx,region,overview);}};
+ return {scope:ctx,reads,builds,track:()=>trackDetail(ctx,systems),
+  rebuild:region=>systems.buildWorld(ctx,region),clear:()=>clearWorld(ctx),
   fromGeo:point=>{const {x,z}=project(point);return new THREE.Vector3(x,0,z);},
-  vector:(x,y,z)=>new THREE.Vector3(x,y,z),groundY:()=>0,seeded:()=>1,path(){},box(){},
-  clearRoadHover(){},compile(){},freeLabel(){},setTerrainStatus(){},requestElevation(){},
-  document:{querySelectorAll:()=>[]},
-  $:id=>{if(!nodes.has(id))nodes.set(id,{checked:true,hidden:true});return nodes.get(id);},
-  tileStore:{read:(ks,signal)=>{reads.push({keys:[...ks],signal});return load(ks,signal);}}
- }));
- scope.group=name=>{const g=new THREE.Group();g.name=name;root.add(g);scope.groups[name]=g;return g;};
- runInContext(production('function clearWorld(){','function inPolygon('),scope);
- runInContext(production('function buildWorld(','// Geometry is imported'),scope);
- const build=scope.buildWorld;
- scope.buildWorld=(region,overview=false)=>{builds.push({region,overview});build(region,overview);};
- runInContext(production('async function trackDetail(){','function setupSearch(){'),scope);
- return {scope,reads,builds,track:()=>scope.trackDetail(),
-  set keys(v){keys=v;},set view(v){height=v;},set load(v){load=v;}};
+  set keys(v){keys=v;},set view(v){ctx.span=v;},set load(v){load=v;}};
 }
 
 test('covered street subsets reuse actual meshes without accumulating tile coverage',{timeout:2000},async()=>{
@@ -66,7 +60,7 @@ test('a pan in cached Flic-en-Flac streets retargets cars without rebuilding mes
  const coverage=['72_142','72_143','73_142','73_143','73_144','74_142','74_143','74_144','74_145','74_146',
   '75_142','75_143','75_144','75_145','75_146','76_142','76_143','76_144','76_145','76_146'];
  h.keys=coverage;h.view=35;h.load=loadRoads;
- const origin=s.fromGeo([57.3725,-20.2775]),target=s.controls.target;
+ const origin=h.fromGeo([57.3725,-20.2775]),target=s.controls.target;
  target.copy(origin);await h.track();
  const groups=[s.groups.roads,s.groups.buildings,s.groups.traffic],models=[...s.groups.traffic.children];
  const curves=()=>Array.from(s.cars,car=>car.curve);
@@ -92,7 +86,7 @@ test('a pan in cached Flic-en-Flac streets retargets cars without rebuilding mes
 test('retargeting local paths does not change the routed fleet or car budget',async()=>{
  const h=streaming(),s=h.scope;
  h.keys=['99_167','100_167','101_167'];h.view=35;h.load=loadRoads;
- s.controls.target.copy(s.fromGeo([57.5014,-20.1601]));await h.track();
+ s.controls.target.copy(h.fromGeo([57.5014,-20.1601]));await h.track();
  const routed=()=>Array.from(s.cars).filter(car=>car.routeId);
  const models=routed().map(({g,sample})=>[g,sample]);
  const previous=Array.from(s.cars).filter(car=>car.curve).map(car=>car.curve);
@@ -107,12 +101,12 @@ test('LOD changes rebuild, while completed terrain/style rebuilds retain their c
  const h=streaming();await h.track();
  h.view=100;await h.track();
  assert.equal(h.builds.length,2);assert.equal(h.scope.renderedStreet.simple,true);
- h.scope.demActive=true;h.scope.buildWorld(h.scope.roamingRegion);
+ h.scope.demActive=true;h.rebuild(h.scope.roamingRegion);
  const rebuilt=h.scope.groups.buildings;
  h.keys=['B'];await h.track();
  assert.equal(h.builds.length,3);assert.equal(h.scope.groups.buildings,rebuilt);
  assert.equal(h.scope.demActive,true,'Reuse does not reset newly applied terrain');
- h.scope.clearWorld();await h.track();
+ h.clear();await h.track();
  assert.equal(h.builds.length,4,'A cleared scene must not reuse stale keys');
  h.view=40;await h.track();assert.equal(h.builds.length,5);
 });
@@ -161,21 +155,20 @@ test('wide tilted orthographic views fit foreground and distant land without cha
  const camera=new THREE.OrthographicCamera(-100,100,80,-80,.1,22000);
  camera.position.set(0,230*vertical,230*horizontal);camera.lookAt(0,0,0);camera.updateMatrixWorld();
  let span=15500;
- const scope=asContext(createContext({camera,cameraOffset:new THREE.Vector3(),BASE_CAMERA_FAR:22000,
-  controls:{target:new THREE.Vector3()},view:()=>span,dirty:false}));
- runInContext(production('function fitCameraDepth(','function queueZoom('),scope);
+ const scope={camera,cameraOffset:new THREE.Vector3(),controls:{target:new THREE.Vector3()},span,dirty:false,
+  markDirty(){scope.dirty=true;}};
  camera.top=span/2;camera.bottom=-span/2;camera.updateProjectionMatrix();
  const samples=[-1,1].map(sign=>new THREE.Vector3(0,0,sign*.45*span/vertical));
  const original=samples.map(point=>point.clone().project(camera));
  assert.ok(original.some(p=>Math.abs(p.z)>1),'Fixture reproduces clipping before the fit');
- scope.fitCameraDepth();camera.updateMatrixWorld();
+ fitCameraDepth(scope);camera.updateMatrixWorld();
  for(const [i,point] of samples.entries()){
   const p=point.clone().project(camera);
   assert.ok(Math.abs(p.z)<1,'Depth now lies inside the clip volume');
   assert.ok(Math.abs(p.y-original[i].y)<1e-9,'Screen-space framing is unchanged');
  }
  assert.ok(camera.far>22000);
- span=35;scope.fitCameraDepth();
+ span=35;scope.span=span;fitCameraDepth(scope);
  assert.equal(camera.far,22000,'Zooming into town restores the normal depth range');
  assert.ok(camera.position.length()<1100);
 });
@@ -191,17 +184,18 @@ test('tick refreshes camera matrices before every screen-space consumer without 
   const point=new THREE.Vector3(45,4,-30),actual=point.clone().project(camera),expected=point.project(independent);
   assert.ok(actual.distanceTo(expected)*1440<1e-6,name+' uses current matrices');observed.push(name);
  };
- const scope=asContext(createContext({camera,cameraOffset:new THREE.Vector3(),BASE_CAMERA_FAR:22000,controls,requestAnimationFrame(){},document:{hidden:false},previousFrame:0,
-  motionTime:0,reducedMotion:{matches:false},marineControls:null,followSun(){},animateCars(){},
-  animation:null,desiredView:null,held:new Set(),groundY:()=>0,dirty:true,lastCheck:Infinity,
-  groups:{},scene:new THREE.Scene(),software:false,overviewMode:false,lastRender:0,demActive:false,surface:null,view:()=>40,
-  updateRoadHover:()=>check('hover'),updateRoadLocator:()=>check('locator'),
-  animateScenery(){},drawWeather:()=>check('weather'),renderer:{render:()=>check('render')},updateLabels(){}}));
- runInContext(production('function fitCameraDepth(','function queueZoom('),scope);
- runInContext(production('function tick(time){','async function init()'),scope);
- for(const time of [16,32,48])scope.tick(time);
+ // No sun and no traffic group, so the real followSun and animateCars do nothing here.
+ const scope={camera,cameraOffset:new THREE.Vector3(),controls,previousFrame:0,
+  motionTime:0,reducedMotion:{matches:false},marineControls:null,
+  animation:null,desiredView:null,held:new Set(),dirty:true,lastCheck:Infinity,
+  groups:{},scene:new THREE.Scene(),software:false,overviewMode:false,lastRender:0,demActive:false,surface:null,span:40,
+  drawWeather:()=>check('weather'),renderer:{render:()=>check('render')},markDirty(){scope.dirty=true;}};
+ const systems={updateRoadHover:()=>check('hover'),updateRoadLocator:()=>check('locator'),
+  animateScenery(){},updateLabels(){}};
+ for(const time of [16,32,48])tick(scope,systems,time);
  assert.deepEqual(observed,['hover','locator','weather','render','hover','locator','weather','render','hover','locator','weather','render']);
  camera.zoom=1.4;camera.updateProjectionMatrix();camera.position.x+=20;controls.target.x+=20;
- scope.tick(64);assert.equal(observed.length,16);
+ scope.span=40*camera.zoom; // keep view(ctx) at 40, as before
+ tick(scope,systems,64);assert.equal(observed.length,16);
  // Null DOM controls never connected listeners (dispose requires a DOM element).
 });

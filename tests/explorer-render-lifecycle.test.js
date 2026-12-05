@@ -1,17 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-import {createContext,runInContext} from 'node:vm';
 import * as THREE from 'three';
 import * as sceneryModule from '../src/explorer/scenery.js';
+import {project} from '../src/explorer/core/geo.js';
+import {onVisibilityChange,tick} from '../src/explorer/core/loop.js';
+import {clearWorld} from '../src/explorer/world/build-world.js';
+import {animateScenery,updateScenery} from '../src/explorer/world/landmark-scenery.js';
+import {failedTexture} from '../src/explorer/world/primitives.js';
 
-const source=readFileSync(new URL('../src/explorer/app.js',import.meta.url),'utf8');
-// app.js keeps shared state on ctx; the sandbox stands in for it.
-const asContext=scope=>Object.assign(scope,{ctx:scope,markDirty(){scope.dirty=true;}});
-function production(start,end){
- const a=source.indexOf(start),b=source.indexOf(end,a);
- assert(a>=0&&b>a,'Production function boundaries found');return source.slice(a,b);
-}
+// The loop reads document.hidden and schedules frames globally.
+globalThis.document={hidden:false,getElementById:()=>({hidden:false})};
+globalThis.requestAnimationFrame=()=>{};
 function frames(){
  const camera=new THREE.OrthographicCamera(-100,100,80,-80,.1,22000),scene=new THREE.Scene();
  camera.position.set(90,170,130);camera.lookAt(0,0,0);camera.updateMatrixWorld();
@@ -25,24 +24,20 @@ function frames(){
  curve.getPoint=(t,target)=>{samples.push({kind:'point',target});return samplePoint(t,target);};
  curve.getTangent=(t,target)=>{samples.push({kind:'tangent',target});return sampleTangent(t,target);};
  let renders=0;
- const scope=asContext(createContext({THREE,camera,cameraOffset:new THREE.Vector3(),BASE_CAMERA_FAR:22000,scene,sun,reducedMotion,document:{hidden:false},
+ document.hidden=false;
+ // view(ctx) is span/zoom; the camera's zoom stays 1, so `span` is the view height.
+ const ctx={camera,cameraOffset:new THREE.Vector3(),scene,sun,reducedMotion,
   controls:{target:new THREE.Vector3(),autoRotate:false,update(){}},
-  requestAnimationFrame(){},previousFrame:null,motionTime:0,lastCarTime:-Infinity,
+  previousFrame:null,motionTime:0,lastCarTime:-Infinity,
   carPoint:new THREE.Vector3(),carTangent:new THREE.Vector3(),sunShift:new THREE.Vector3(),
-  animation:null,desiredView:null,held:new Set(),groundY:()=>0,dirty:false,lastCheck:Infinity,
+  animation:null,desiredView:null,held:new Set(),dirty:false,lastCheck:Infinity,
   groups:{traffic:{visible:true}},cars:[car],software:false,overviewMode:false,lastRender:0,
-  demActive:false,surface:null,marineControls:null,host:{clientHeight:900},view:()=>40,updateRoadHover(){},updateRoadLocator(){},
-  animateScenery:time=>times.push(time),drawWeather(){},updateLabels(){},
-  renderer:{render:()=>{renders++;}},clearRoadHover(){},updateTraffic(){}}));
- // New helpers are optional here so RED diagnoses original behavior, not missing names.
- if(source.includes('function animateCars('))runInContext(production('function animateCars(','function followSun('),scope);
- if(source.includes('function followSun('))runInContext(production('function followSun(','function tick('),scope);
- runInContext(production('function fitCameraDepth(','function queueZoom('),scope);
- runInContext(production('function tick(time){','async function init()'),scope);
- const body=source.match(/document.addEventListener\('visibilitychange',\(\)=>\{([^}]+)\}\)/)?.[1];
- assert(body,'Production visibility listener found');
- return {scope,car,samples,times,get renders(){return renders;},
-  frame:time=>scope.tick(time),visibility:hidden=>{scope.document.hidden=hidden;runInContext(body,scope);}};
+  demActive:false,surface:null,marineControls:null,host:{clientHeight:900},span:40,drawWeather(){},
+  renderer:{render:()=>{renders++;}},markDirty(){ctx.dirty=true;}};
+ const systems={updateRoadHover(){},updateRoadLocator(){},animateScenery:(_ctx,time)=>times.push(time),updateLabels(){},
+  clearRoadHover(){},updateTraffic(){}};
+ return {scope:ctx,car,samples,times,get renders(){return renders;},
+  frame:time=>tick(ctx,systems,time),visibility:hidden=>{document.hidden=hidden;onVisibilityChange(ctx,systems);}};
 }
 function expectedCar(car,time){
  const t=(time*.001*car.speed+car.offset)%1,p=car.curve.getPoint(t),tangent=car.curve.getTangent(t);
@@ -90,8 +85,8 @@ test('reduced motion freezes decorative simulation and avoids identical stationa
 test('a rebuilt scene initializes replacement cars even while simulation time is frozen',()=>{
  const h=frames(),s=h.scope;h.frame(0);h.frame(16);s.reducedMotion.matches=true;
  Object.assign(s,{root:new THREE.Group(),markers:[],buildingHits:[],cpuFaces:[],selectedBuilding:null,
-  renderedStreet:{},sceneryKey:'waterfall',$:()=>({hidden:false})});
- runInContext(production('function clearWorld(){','function inPolygon('),s);s.clearWorld();
+  renderedStreet:{},sceneryKey:'waterfall'});
+ clearWorld(s);
  const replacement={...h.car,g:new THREE.Group()};s.cars=[replacement];s.groups.traffic={visible:true};
  h.frame(32);
  assert.ok(replacement.g.position.distanceTo(expectedCar(replacement,16).position)<1e-9);
@@ -102,11 +97,11 @@ test('a wider camera makes cars easier to see without advancing paused traffic',
  const before=h.car.g.position.clone();
  assert.equal(h.car.g.scale.x,1);
  h.scope.reducedMotion.matches=true;
- h.scope.view=()=>130;
+ h.scope.span=130;
  h.frame(16);
  assert.ok(h.car.g.scale.x>1&&h.car.g.scale.x<=2.4);
  assert.ok(h.car.g.position.equals(before));
- h.scope.view=()=>20;h.frame(32);
+ h.scope.span=20;h.frame(32);
  assert.equal(h.car.g.scale.x,1);
 });
 
@@ -145,22 +140,15 @@ test('overview-to-street entry fits shadow depth before any focus translation',(
  assert.equal(s.sun.intensity,2);assert.equal(s.sun.shadow.camera.right,4200);
 });
 
+// The real Chamarel Waterfall. At view 50 the nearby 7 Coloured Earth dunes load too.
+const CHAMAREL_WATERFALL=[57.3859833,-20.4430526];
 function waterfall(){
- const root=new THREE.Group(),reducedMotion={matches:false};
- const site={id:'waterfall',center:[0,0],scenery:'waterfall'};
- const scope=asContext(createContext({THREE,root,reducedMotion,matchMedia:()=>reducedMotion,software:false,dirty:false,
+ const root=new THREE.Group(),reducedMotion={matches:false},{x,z}=project(CHAMAREL_WATERFALL);
+ const ctx={root,reducedMotion,software:false,dirty:false,
   groups:{},sceneryModule,sceneryLoading:null,sceneryKey:'',demActive:false,overviewMode:false,
-  nearbyLandmarks:()=>[site],controls:{target:new THREE.Vector3()},view:()=>50,groundY:()=>0,
-  fromGeo:()=>new THREE.Vector3(),sceneryPlacement:()=>p=>p,
-  materialFor:(_,color)=>new THREE.MeshStandardMaterial({color}),collectFaces(){}}));
- scope.group=name=>{const g=new THREE.Group();g.name=name;root.add(g);scope.groups[name]=g;return g;};
- scope.tri=(g,color,a,b,c)=>{
-  g.userData.buckets??=new Map();if(!g.userData.buckets.has(color))g.userData.buckets.set(color,[]);
-  g.userData.buckets.get(color).push(...a,...b,...c);
- };
- runInContext(production('function compile(g){','function textureFor(').split('function failedTexture(')[0],scope);
- runInContext(production('function updateScenery(){','function collectFaces(){'),scope);
- scope.updateScenery();return scope;
+  controls:{target:new THREE.Vector3(x,0,z)},camera:{zoom:1},span:50,markDirty(){ctx.dirty=true;}};
+ Object.assign(ctx,{updateScenery:()=>updateScenery(ctx),animateScenery:time=>animateScenery(ctx,time)});
+ ctx.updateScenery();return ctx;
 }
 
 test('waterfall animation stops immediately when reduced-motion changes at runtime',()=>{
@@ -187,10 +175,7 @@ test('a failed texture detaches only its current material maps and retains solid
  const failedMat=new THREE.MeshStandardMaterial({color:'#c19a62',map:failed});
  const goodMat=new THREE.MeshStandardMaterial({color:'#aabbcc',map:good});
  const geometry=new THREE.BoxGeometry();root.add(new THREE.Mesh(geometry,failedMat),new THREE.Mesh(geometry,goodMat));
- const scope=asContext(createContext({root}));
- if(source.includes('function failedTexture('))runInContext(production('function failedTexture(','function textureFor('),scope);
- else scope.failedTexture=()=>{};
- const version=failedMat.version;scope.failedTexture(failed);
+ const version=failedMat.version;failedTexture({root},failed);
  assert.equal(failedMat.map,null);assert.equal(failedMat.color.getHexString(),'c19a62');
  assert.equal(failedMat.version,version+1);assert.equal(goodMat.map,good);
  geometry.dispose();failedMat.dispose();goodMat.dispose();failed.dispose();good.dispose();

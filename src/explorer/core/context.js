@@ -52,6 +52,7 @@ export function createContext(){
   }),
   // UI.
   searchLocation:null,dismissSearch:()=>{},drawWeather:undefined,
+  pointerDown:undefined, // where the current pointer press started
  };
  ctx.markDirty=()=>{ctx.dirty=true;};
  return ctx;

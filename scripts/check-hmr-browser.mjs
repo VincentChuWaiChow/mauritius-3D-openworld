@@ -78,7 +78,7 @@ try{
  await writeFile(helper,originalHelper);
  await wait("document.querySelector('#place-results strong') && !document.querySelector('#place-results strong').textContent.includes('[HMR verified]')",'helper restore');await sameScene();
  // Unsafe scene-entry edits deliberately retain Vite's automatic page reload.
- const app=join(fixture,'src/explorer/app.js');await writeFile(app,(await readFile(app,'utf8'))+'\n// Main entry reload probe\n');
+ const app=join(fixture,'src/explorer/main.js');await writeFile(app,(await readFile(app,'utf8'))+'\n// Main entry reload probe\n');
  await wait("!window.__hmrDocument && window.__MU_TEST__?.().region",'safe main entry reload');
  assert.equal(await ev("document.querySelectorAll('#world canvas').length"),1);
  assert.deepEqual(errors,[],'No uncaught browser exceptions');
