@@ -70,10 +70,11 @@ async function chooseLocalPose(pose){
  const match=`[...document.querySelectorAll('#place-results button')].find(e=>e.querySelector('strong')?.textContent===${JSON.stringify(pose.name)})`;
  await wait(`!!(${match})`);await ev(`(${match}).click()`);
  const point=project(pose.center);
- await wait(`(()=>{const s=__MU_TEST__();return s.roamKey&&!s.dem&&Math.hypot(s.target[0]-(${point.x}),s.target[2]-(${point.z}))<.001})()`);
- await sleep(1100);
- // Software rendering can still be reading the footprint's tiles; snapshot only settled streaming.
- await wait('!__MU_TEST__().streetPending');
+ // Choosing a place clears roamKey; trackDetail sets it together with the street
+ // request, so roamKey without streetPending means this pose's tiles are loaded
+ // (a failed load clears roamKey again). SwiftShader can take over a second.
+ await wait(`(()=>{const s=__MU_TEST__();return s.roamKey&&!s.streetPending&&!s.dem&&Math.hypot(s.target[0]-(${point.x}),s.target[2]-(${point.z}))<.001})()`);
+ await sleep(1100); // settle time from before streetPending existed
 }
 
 try{
