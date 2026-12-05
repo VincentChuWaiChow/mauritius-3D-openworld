@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "test": "node --test \"tests/**/*.test.js\"",
     "check:car-visibility": "node scripts/browser-checks/check-car-visibility-browser.mjs",
+    "check:classic": "node scripts/browser-checks/check-classic-browser.mjs",
     "check:explorer": "node scripts/browser-checks/check-explorer-browser.mjs",
     "check:hmr": "node scripts/browser-checks/check-hmr-browser.mjs",
     "check:layer-layout": "node scripts/browser-checks/check-layer-layout-browser.mjs",
