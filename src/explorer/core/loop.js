@@ -1,7 +1,10 @@
 // The animation frame loop.
 import {fitCameraDepth,setView,view} from '../camera/view.js';
 import {vector} from './geometry.js';
+import {softwareRender} from '../render/software-renderer.js';
+import {trackDetail} from '../streaming/track-detail.js';
 import {animateCars} from '../traffic/cars.js';
+import {updateScenery} from '../world/landmark-scenery.js';
 import {groundY} from '../world/primitives.js';
 export function followSun(ctx){
  if(!ctx.sun)return;
@@ -14,7 +17,7 @@ export function followSun(ctx){
 }
 // Per-frame systems come in as `systems` (wired in main.js) so tests can replace them.
 export function tick(ctx,systems,time){
- const {updateRoadHover,updateRoadLocator,trackDetail,updateScenery,updateTraffic,animateScenery,softwareRender,updateLabels}=systems;
+ const {updateRoadHover,updateRoadLocator,updateTraffic,animateScenery,updateLabels}=systems;
  requestAnimationFrame(next=>tick(ctx,systems,next));if(document.hidden){ctx.previousFrame=null;return;}const delta=ctx.previousFrame===null?0:Math.min(Math.max((time-ctx.previousFrame)/1000,0),.08);ctx.previousFrame=time;if(!ctx.reducedMotion.matches)ctx.motionTime+=delta*1000;if(ctx.animation){const t=Math.min((time-ctx.animation.start)/750,1),ease=1-(1-t)**3;setView(ctx,ctx.animation.initial*(ctx.animation.end/ctx.animation.initial)**ease);ctx.camera.position.lerpVectors(ctx.animation.from,ctx.animation.to,ease);ctx.controls.target.lerpVectors(ctx.animation.fromTarget,ctx.animation.toTarget,ease);if(t===1)ctx.animation=null;ctx.markDirty();}
  if(ctx.desiredView!==null){
    const before=view(ctx),next=ctx.desiredView*(before/ctx.desiredView)**Math.exp(-15*delta);

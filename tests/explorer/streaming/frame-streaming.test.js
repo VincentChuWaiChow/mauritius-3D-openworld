@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {project} from '../../../src/explorer/core/geo.js';
 import {fitCameraDepth} from '../../../src/explorer/camera/view.js';
+import {fromGeo} from '../../../src/explorer/core/geometry.js';
 import {tick} from '../../../src/explorer/core/loop.js';
 import {buildWorld,clearWorld} from '../../../src/explorer/world/build-world.js';
 import {trackDetail} from '../../../src/explorer/streaming/track-detail.js';
@@ -33,11 +33,11 @@ function streaming(){
   controls:{target:new THREE.Vector3()},host:{clientWidth:1440,clientHeight:900},camera:{zoom:1},span:40,
   tileStore:{read:(ks,signal)=>{reads.push({keys:[...ks],signal});return load(ks,signal);}},
   markDirty(){ctx.dirty=true;}};
- const systems={viewportKeys:()=>keys,freeLabel(){},setTerrainStatus(){},requestElevation(){},
+ const systems={viewportKeys:()=>keys,freeLabel(){},requestElevation(){},
   buildWorld:(ctx,region,overview=false)=>{builds.push({region,overview});buildWorld(ctx,region,overview);}};
  return {scope:ctx,reads,builds,track:()=>trackDetail(ctx,systems),
   rebuild:region=>systems.buildWorld(ctx,region),clear:()=>clearWorld(ctx),
-  fromGeo:point=>{const {x,z}=project(point);return new THREE.Vector3(x,0,z);},
+  fromGeo,
   set keys(v){keys=v;},set view(v){ctx.span=v;},set load(v){load=v;}};
 }
 

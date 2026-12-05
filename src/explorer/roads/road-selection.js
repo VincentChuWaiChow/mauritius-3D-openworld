@@ -81,7 +81,7 @@ export async function selectRoad(ctx,road){
   const a=fromGeo(road.bounds.slice(0,2)),b=fromGeo(road.bounds.slice(2));
   const halfWidth=Math.max(Math.abs(a.x-target.x),Math.abs(b.x-target.x)),halfHeight=Math.max(Math.abs(a.z-target.z),Math.abs(b.z-target.z));
   const desired=Math.min(MAX_VIEW,Math.max(18,Math.max(halfHeight,halfWidth/(ctx.host.clientWidth/ctx.host.clientHeight))*2.7));
-  const animate=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const animate=!ctx.reducedMotion.matches;
   $('road-selection-status').textContent='Selected on the map · '+road.wayIds.length+' mapped '+(road.wayIds.length===1?'segment':'segments');
   $('search-status').textContent='Road selected · '+road.locality;
   pose(ctx,target,false,animate,'close');if(ctx.animation)ctx.animation.end=desired;else setView(ctx,desired);

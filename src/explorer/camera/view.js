@@ -11,7 +11,8 @@ import {marineSource} from '../ui/labels.js';
 import {buildWorld} from '../world/build-world.js';
 import * as THREE from 'three';
 // Orthographic scale is measured in world units across the viewport height.
-export const MIN_VIEW=3, MAX_VIEW=15500;
+const MIN_VIEW=3;
+export const MAX_VIEW=15500;
 export function view(ctx){return ctx.span/ctx.camera.zoom;}
 export function setView(ctx,h){
  ctx.camera.zoom=ctx.span/THREE.MathUtils.clamp(h,MIN_VIEW,MAX_VIEW);

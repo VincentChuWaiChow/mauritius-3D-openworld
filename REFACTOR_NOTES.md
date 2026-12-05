@@ -480,6 +480,40 @@ about +1 kB per page, checked in Phase 1 for the explorer).
    first delta is the time since construction where `Clock`'s was 0; the loop
    already clamps to 0.05 s and the only consumer is the ocean animation.
 
+### `/simplify` review (owner request, after the bug fixes)
+
+Four reviewers (reuse, simplification, efficiency, altitude) went over
+`2f97482...HEAD`. Applied:
+
+- **Regression fixed:** the split made `tick` pass `ground:p=>groundY(ctx,p)`,
+  a new function every frame, so weather's 80 ms redraw throttle (`ground !==
+  lastGround`) never held in the wide view. `ctx.ground` is now created once.
+  New test: the loop hands weather the same function each frame (fails on the
+  old loop). Not measured in a browser.
+- `systems` keeps only what tests replace; `trackDetail`, `updateScenery`,
+  `softwareRender`, `showBuilding` and `setTerrainStatus` are imported directly.
+- `inPolygon` moved to `core/geometry.js` (removes a vegetation/build-world
+  import cycle); `textures` and `$('world')` set up inside `createContext`;
+  `ctx.reducedMotion` used instead of two fresh media queries; `MIN_VIEW` and
+  `materialFor` no longer exported.
+- Classic: `FEATURED` instead of two copied town lists; `lon2tile`/`lat2tile`
+  built on `terrain.js`; `app`/`ocean` are locals; dead `renderer = undefined`
+  dropped.
+- Tests use the real `fromGeo` and call `updateScenery`/`animateScenery`
+  directly.
+- Checks: `check-car-visibility` waits on one predicate (`roamKey` without
+  `streetPending`); `check-explorer`/`check-scenery` close their tab in
+  `finally` and fail loudly if the socket drops mid-run.
+
+Skipped: `clamp` → `THREE.MathUtils.clamp` (would delete tests); converting the
+closeup source-text test (owner chose to keep it in ctx form); deriving the
+road README's path from `__file__` (changes generated output); the per-frame
+`requestAnimationFrame` closure (negligible); a shared CDP module for the
+checks (they are standalone by design).
+
+Checked: `npm test` 199/199; build clean; up-front JS explorer 269,700 B,
+classic 270,539 B; all ten browser checks pass in one shared Chrome.
+
 ### Not checked
 
 - `build_street_tiles.py`, `build-place-index.py`, `build-scene-data.py`

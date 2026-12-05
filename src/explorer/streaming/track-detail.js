@@ -41,7 +41,7 @@ export function localFrame(ctx,mode){pose(ctx,ctx.controls.target.clone(),false,
 // Rebuilds, the viewport query and the elevation/label updates come in as
 // `systems` so tests can count rebuilds and fake the visible tiles.
 export async function trackDetail(ctx,systems){
- const {buildWorld,viewportKeys,freeLabel,requestElevation,setTerrainStatus}=systems;
+ const {buildWorld,viewportKeys,freeLabel,requestElevation}=systems;
  const v=view(ctx), p=ctx.controls.target;
  if(!ctx.tileIndex)return;
  const keys=v<=240?viewportKeys(ctx):null;

@@ -1,6 +1,6 @@
 // Builds (and clears) the scene for a region, an overview or streamed streets.
 import {goRegion} from '../camera/view.js';
-import {fromGeo,seeded,vector} from '../core/geometry.js';
+import {fromGeo,inPolygon,seeded,vector} from '../core/geometry.js';
 import {collectFaces} from '../render/software-renderer.js';
 import {clearRoadHover,drawSelectedRoad} from '../roads/road-selection.js';
 import {createStreetLayout,roadStyle} from '../roads/street-layout.js';
@@ -16,7 +16,6 @@ import {buildTerrainGeometry} from './terrain.js';
 import {palm,roadsideTrees,tree} from './vegetation.js';
 import * as THREE from 'three';
 export function clearWorld(ctx){ctx.renderedStreet=null;ctx.localTraffic=null;ctx.lastCarTime=-Infinity;ctx.sceneryKey='';ctx.markers.forEach(m=>m.el.remove());ctx.markers=[];ctx.cars=[];ctx.buildingHits=[];ctx.selectedBuilding=null;ctx.cpuFaces=[];ctx.root.traverse(o=>{o.geometry?.dispose();if(o.material)o.material.dispose()});ctx.root.clear();ctx.groups={};$('detail').hidden=true;}
-export function inPolygon(p,poly){let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if(((a.z>p.z)!==(b.z>p.z))&&(p.x<(b.x-a.x)*(p.z-a.z)/(b.z-a.z)+a.x))inside=!inside;}return inside;}
 function heightMeters(value){
  if(value==null)return NaN;
  const text=String(value).trim().toLowerCase().replace(',','.');

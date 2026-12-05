@@ -3,7 +3,9 @@ import {normalizeTrafficToken} from '../traffic/traffic-tiles.js';
 import {TerrainCache} from '../world/terrain.js';
 import {THEMES} from '../world/style.js';
 import {TileStore} from '../streaming/tile-store.js';
-import {groundY} from '../world/primitives.js';
+import {$} from '../ui/dom.js';
+import {failedTexture,groundY} from '../world/primitives.js';
+import {surfaceTextures} from '../world/surface-textures.js';
 
 export const BASE_CAMERA_FAR=22000;
 
@@ -12,7 +14,7 @@ export const BASE_CAMERA_FAR=22000;
 // whenever the next frame must be drawn.
 export function createContext(){
  const assets=import.meta.env.BASE_URL+'explorer/';
- const host=document.getElementById('world');
+ const host=$('world');
  const scene=new THREE.Scene();scene.background=new THREE.Color('#82b9c8');
  const camera=new THREE.OrthographicCamera(-150,150,120,-120,.1,BASE_CAMERA_FAR),cameraOffset=new THREE.Vector3();
  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -26,7 +28,6 @@ export function createContext(){
   themeId:'little',colors:{...THEMES.little},cameraMode:'close',selectedBuilding:null,
   // Terrain.
   surface:null,terrainLoad:null,terrainMeshes:null,demActive:false,demToken:0,elevation:new TerrainCache(),
-  textures:undefined,
   // Camera motion and the animation clock.
   held:new Set(),desiredView:null,anchor:null,animation:null,previousFrame:null,motionTime:0,lastCheck:0,
   focusCache:new Map(),
@@ -58,5 +59,6 @@ export function createContext(){
  ctx.markDirty=()=>{ctx.dirty=true;};
  // One function for the frame loop: weather redraws only when `ground` changes.
  ctx.ground=point=>groundY(ctx,point);
+ ctx.textures=surfaceTextures(assets,ctx.markDirty,texture=>failedTexture(ctx,texture));
  return ctx;
 }

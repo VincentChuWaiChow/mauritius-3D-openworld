@@ -1,7 +1,6 @@
 // Decorative trees and palms.
-import {fromGeo,seeded} from '../core/geometry.js';
+import {fromGeo,inPolygon,seeded} from '../core/geometry.js';
 import {roadStyle} from '../roads/street-layout.js';
-import {inPolygon} from './build-world.js';
 import {sceneryVegetationArea} from './landmarks.js';
 import {box,cone,groundY,tri} from './primitives.js';
 export function tree(ctx,g,x,z,size=1,seed=0){if(sceneryVegetationArea({x,z}))return;const floor=groundY(ctx,{x,z});box(g,'#887b51',x,floor+.1,z,.2*size,1.1*size,.2*size);cone(g,['#3f8356','#548e56','#609a5b','#408c65'][seed%4],x,floor+.75*size,z,.85*size,1.5*size,5);cone(g,'#76a966',x,floor+1.5*size,z,.6*size,1.1*size,5);}

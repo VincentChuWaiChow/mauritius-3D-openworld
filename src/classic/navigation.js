@@ -1,7 +1,7 @@
 // Opening places, camera framing and the camera's coverage limits.
 import { configureShadows } from './appearance.js';
 import { fetchJSON, parseOSM } from './data-source.js';
-import { DESTINATIONS, setCameraFrame } from './experience.js';
+import { DESTINATIONS, FEATURED, setCameraFrame } from './experience.js';
 import { installBuildings, loadBuildings } from './live-buildings.js';
 import { reportState, setPanel, setStatus, updateLocationUI } from './page-ui.js';
 import { clearPlaceMarkers, setDestinationMarkers } from './place-markers.js';
@@ -111,7 +111,7 @@ export function resetCamera(ctx, place, size = metersPerTile(place.lat, place.zo
   document.querySelector('#tilt').setAttribute('aria-pressed', 'false');
 }
 export function exploreNearest(ctx, coords = inverseProject(ctx, ctx.controls.target.x, ctx.controls.target.z)) {
-  const town = ['portLouis', 'grandBaie', 'mahebourg', 'tamarin'].map(key => DESTINATIONS[key])
+  const town = FEATURED.map(key => DESTINATIONS[key])
     .sort((a, b) => Math.hypot(a.lat-coords.lat, a.lon-coords.lon) - Math.hypot(b.lat-coords.lat, b.lon-coords.lon))[0];
   goTo(ctx, town);
 }

@@ -25,7 +25,7 @@ export function path(ctx,g,c,pts,width,y,layout=null){
   }
  });
 }
-export function materialFor(ctx,group,color){
+function materialFor(ctx,group,color){
  const name=group.name;
  if(name==='roadSelection')return new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide,toneMapped:false,depthWrite:false});
  let pattern;

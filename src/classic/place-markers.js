@@ -1,6 +1,6 @@
 // Town pins and named-building pins, projected each frame.
 import { projectLocal } from './buildings.js';
-import { DESTINATIONS } from './experience.js';
+import { DESTINATIONS, FEATURED } from './experience.js';
 import { goTo } from './navigation.js';
 import { sampleGround } from './terrain-tiles.js';
 export function clearPlaceMarkers(ctx) {
@@ -10,7 +10,7 @@ export function clearPlaceMarkers(ctx) {
 }
 export function setDestinationMarkers(ctx, place) {
   clearPlaceMarkers(ctx);
-  for (const key of ['portLouis', 'grandBaie', 'mahebourg', 'tamarin']) {
+  for (const key of FEATURED) {
     const town = DESTINATIONS[key];
     const point = projectLocal(town.lat, town.lon, place.lat, place.lon);
     const button = document.createElement('button');

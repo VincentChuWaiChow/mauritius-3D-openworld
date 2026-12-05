@@ -1,16 +1,17 @@
 // Buttons, layer toggles, keyboard shortcuts and map pointer input.
 import {closeFocus,goRegion,pose,queueZoom} from '../camera/view.js';
-import {fromGeo,vector} from '../core/geometry.js';
+import {fromGeo,inPolygon,vector} from '../core/geometry.js';
 import {resize} from '../core/resize.js';
 import {clearRoadHover,clearRoadSelection} from '../roads/road-selection.js';
 import {localFrame,requestElevation} from '../streaming/track-detail.js';
 import {applyTrafficToken,updateTraffic} from '../traffic/live-traffic.js';
 import {normalizeTrafficToken} from '../traffic/traffic-tiles.js';
+import {showBuilding} from './building-detail.js';
 import {$} from './dom.js';
 import {marineSource} from './labels.js';
 import {setupSearch} from './search-panel.js';
 import {mountWeather} from './weather.js';
-import {buildWorld,inPolygon} from '../world/build-world.js';
+import {buildWorld} from '../world/build-world.js';
 import {getMarineControls} from '../world/marine-layer.js';
 import {THEMES} from '../world/style.js';
 export function setupInteraction(ctx,systems){
@@ -65,7 +66,7 @@ export function setupInteraction(ctx,systems){
 // A short tap opens a building, otherwise selects the nearest visible road.
 // Road lookups come in as `systems` so tests can hold the lazy index pending.
 export async function handleMapTap(ctx,systems,e){
- const {loadRoadData,pickVisibleRoad,selectRoad,showBuilding}=systems;
+ const {loadRoadData,pickVisibleRoad,selectRoad}=systems;
   ctx.roadDragging=false;
   const click=ctx.pointerDown&&Math.hypot(e.clientX-ctx.pointerDown[0],e.clientY-ctx.pointerDown[1])<=5;ctx.pointerDown=null;
   if(!click||ctx.overviewMode)return;

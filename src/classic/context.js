@@ -26,8 +26,8 @@ export async function createContext() {
   ctx.textureStrength = 0;
   ctx.terrainCache = new TerrainCache();
   ctx.mapCenter = { lat: ctx.current.lat, lon: ctx.current.lon };
-  ctx.app = document.querySelector('#app');
-  ctx.app.innerHTML = renderExperience(PALETTES);
+  const app = document.querySelector('#app');
+  app.innerHTML = renderExperience(PALETTES);
   ctx.statusEl = document.querySelector('#status');
   ctx.destinationEl = document.querySelector('#destination');
   ctx.heightOutput = document.querySelector('#heightText');
@@ -43,7 +43,6 @@ export async function createContext() {
   ctx.scene = new THREE.Scene();
   ctx.scene.background = new THREE.Color(ctx.palette.sky);
   ctx.scene.fog = new THREE.FogExp2(ctx.palette.fog, 0.000014);
-  ctx.renderer = undefined;
   try {
     ctx.renderer = await createWebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   } catch (error) {
@@ -58,7 +57,7 @@ export async function createContext() {
   ctx.renderer.toneMappingExposure = ctx.palette.exposure;
   ctx.renderer.shadowMap.enabled = true;
   ctx.renderer.shadowMap.type = THREE.PCFShadowMap;
-  ctx.app.appendChild(ctx.renderer.domElement);
+  app.appendChild(ctx.renderer.domElement);
   ctx.camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.5, 600000);
   ctx.frameHeight = 1100;
   ctx.controls = new MapControls(ctx.camera, ctx.renderer.domElement);
@@ -114,7 +113,7 @@ export async function createContext() {
     uChamarel: { value: new THREE.Vector2() },
   };
   ctx.oceanTime = { value: 0 };
-  ctx.ocean = new THREE.Mesh(
+  const ocean = new THREE.Mesh(
     new THREE.PlaneGeometry(900000, 900000),
     new THREE.ShaderMaterial({
       depthWrite: false,
@@ -129,10 +128,10 @@ export async function createContext() {
   );
   // The ocean is a backdrop, never an occluder of the nearly coplanar island.
   // This avoids depth precision cracks on large, flat overview triangles.
-  ctx.ocean.renderOrder = -10;
-  ctx.ocean.rotation.x = -Math.PI / 2;
-  ctx.ocean.position.y = -2;
-  ctx.scene.add(ctx.ocean);
+  ocean.renderOrder = -10;
+  ocean.rotation.x = -Math.PI / 2;
+  ocean.position.y = -2;
+  ctx.scene.add(ocean);
   ctx.buildingMaterial = createTexturedBuildingMaterial(ctx.blankAtlas, ctx.palette);
   ctx.tileLoader = new THREE.TextureLoader();
   ctx.tileLoader.setCrossOrigin('anonymous');
