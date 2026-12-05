@@ -1,0 +1,9351 @@
+[
+ {
+  "step": "start",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -975.849132,
+    1492.47514,
+    -1722.0867
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1530.9779,
+    "maxX": 1530.9779,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Port Louis",
+   "buildings": 6913,
+   "drawCalls": 97
+  },
+  "status": "6,913 real footprints · Flat illustrated terrain",
+  "place": "Port Louis",
+  "chip": "Exploring Port Louis",
+  "description": "Harbour streets, colourful rooftops, and a city between the mountains and the sea.",
+  "destination": "portLouis",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "Flat scene"
+  },
+  "height": "2.5×",
+  "surface": "0%",
+  "retry": true,
+  "nearest": true,
+  "scene": "portLouis",
+  "buildingsData": "6913",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [
+   "portLouis"
+  ],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "BODY",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   ""
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Shopping Centre Astrolabe",
+    false,
+    "translate(595px, 512px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Centre commercial",
+    false,
+    "translate(939px, 513px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Terminal passagers",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "ABC Rental",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "MRA Mauritius Revenue Authority",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St Louis Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St. James Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Rogers House",
+    false,
+    "translate(793px, 352px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "palette-island",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -975.849132,
+    1492.47514,
+    -1722.0867
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1530.9779,
+    "maxX": 1530.9779,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Port Louis",
+   "buildings": 6913,
+   "drawCalls": 97
+  },
+  "status": "6,913 real footprints · Flat illustrated terrain",
+  "place": "Port Louis",
+  "chip": "Exploring Port Louis",
+  "description": "Harbour streets, colourful rooftops, and a city between the mountains and the sea.",
+  "destination": "portLouis",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "Flat scene"
+  },
+  "height": "2.5×",
+  "surface": "0%",
+  "retry": true,
+  "nearest": true,
+  "scene": "portLouis",
+  "buildingsData": "6913",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [
+   "portLouis"
+  ],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "BODY",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   ""
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Shopping Centre Astrolabe",
+    false,
+    "translate(595px, 512px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Centre commercial",
+    false,
+    "translate(939px, 513px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Terminal passagers",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "ABC Rental",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "MRA Mauritius Revenue Authority",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St Louis Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St. James Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Rogers House",
+    false,
+    "translate(793px, 352px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "palette-tropical",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -975.849132,
+    1492.47514,
+    -1722.0867
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1530.9779,
+    "maxX": 1530.9779,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Port Louis",
+   "buildings": 6913,
+   "drawCalls": 97
+  },
+  "status": "6,913 real footprints · Flat illustrated terrain",
+  "place": "Port Louis",
+  "chip": "Exploring Port Louis",
+  "description": "Harbour streets, colourful rooftops, and a city between the mountains and the sea.",
+  "destination": "portLouis",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "Flat scene"
+  },
+  "height": "2.5×",
+  "surface": "0%",
+  "retry": true,
+  "nearest": true,
+  "scene": "portLouis",
+  "buildingsData": "6913",
+  "palettes": [
+   "tropical"
+  ],
+  "destinations": [
+   "portLouis"
+  ],
+  "accent": "#1b705f",
+  "night": false,
+  "legend": [
+   "rgb(108, 222, 212)",
+   "rgb(120, 184, 115)",
+   "rgb(234, 224, 205)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "BODY",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   ""
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Shopping Centre Astrolabe",
+    false,
+    "translate(595px, 512px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Centre commercial",
+    false,
+    "translate(939px, 513px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Terminal passagers",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "ABC Rental",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "MRA Mauritius Revenue Authority",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St Louis Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St. James Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Rogers House",
+    false,
+    "translate(793px, 352px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "palette-sunset",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -975.849132,
+    1492.47514,
+    -1722.0867
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1530.9779,
+    "maxX": 1530.9779,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Port Louis",
+   "buildings": 6913,
+   "drawCalls": 97
+  },
+  "status": "6,913 real footprints · Flat illustrated terrain",
+  "place": "Port Louis",
+  "chip": "Exploring Port Louis",
+  "description": "Harbour streets, colourful rooftops, and a city between the mountains and the sea.",
+  "destination": "portLouis",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "Flat scene"
+  },
+  "height": "2.5×",
+  "surface": "0%",
+  "retry": true,
+  "nearest": true,
+  "scene": "portLouis",
+  "buildingsData": "6913",
+  "palettes": [
+   "sunset"
+  ],
+  "destinations": [
+   "portLouis"
+  ],
+  "accent": "#a04745",
+  "night": false,
+  "legend": [
+   "rgb(131, 201, 188)",
+   "rgb(146, 156, 112)",
+   "rgb(255, 226, 182)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "BODY",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   ""
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Shopping Centre Astrolabe",
+    false,
+    "translate(595px, 512px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Centre commercial",
+    false,
+    "translate(939px, 513px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Terminal passagers",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "ABC Rental",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "MRA Mauritius Revenue Authority",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St Louis Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St. James Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Rogers House",
+    false,
+    "translate(793px, 352px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "palette-midnight",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -975.849132,
+    1492.47514,
+    -1722.0867
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1530.9779,
+    "maxX": 1530.9779,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Port Louis",
+   "buildings": 6913,
+   "drawCalls": 97
+  },
+  "status": "6,913 real footprints · Flat illustrated terrain",
+  "place": "Port Louis",
+  "chip": "Exploring Port Louis",
+  "description": "Harbour streets, colourful rooftops, and a city between the mountains and the sea.",
+  "destination": "portLouis",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "Flat scene"
+  },
+  "height": "2.5×",
+  "surface": "0%",
+  "retry": true,
+  "nearest": true,
+  "scene": "portLouis",
+  "buildingsData": "6913",
+  "palettes": [
+   "midnight"
+  ],
+  "destinations": [
+   "portLouis"
+  ],
+  "accent": "#49d9c6",
+  "night": true,
+  "legend": [
+   "rgb(21, 85, 109)",
+   "rgb(29, 77, 74)",
+   "rgb(100, 143, 164)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "BODY",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   ""
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(228, 243, 232)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(228, 243, 232)",
+    "rgb(17, 42, 53)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(228, 243, 232)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(228, 243, 232)",
+    "rgb(27, 55, 65)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(228, 243, 232)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Shopping Centre Astrolabe",
+    false,
+    "translate(595px, 512px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Centre commercial",
+    false,
+    "translate(939px, 513px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Terminal passagers",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "ABC Rental",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "MRA Mauritius Revenue Authority",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St Louis Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St. James Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Rogers House",
+    false,
+    "translate(793px, 352px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "palette-osm",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -975.849132,
+    1492.47514,
+    -1722.0867
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1530.9779,
+    "maxX": 1530.9779,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Port Louis",
+   "buildings": 6913,
+   "drawCalls": 97
+  },
+  "status": "6,913 real footprints · Flat illustrated terrain",
+  "place": "Port Louis",
+  "chip": "Exploring Port Louis",
+  "description": "Harbour streets, colourful rooftops, and a city between the mountains and the sea.",
+  "destination": "portLouis",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "Flat scene"
+  },
+  "height": "2.5×",
+  "surface": "0%",
+  "retry": true,
+  "nearest": true,
+  "scene": "portLouis",
+  "buildingsData": "6913",
+  "palettes": [
+   "osm"
+  ],
+  "destinations": [
+   "portLouis"
+  ],
+  "accent": "#326d90",
+  "night": false,
+  "legend": [
+   "rgb(170, 211, 223)",
+   "rgb(181, 215, 171)",
+   "rgb(255, 255, 255)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "BODY",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   ""
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Shopping Centre Astrolabe",
+    false,
+    "translate(595px, 512px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Centre commercial",
+    false,
+    "translate(939px, 513px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Terminal passagers",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "ABC Rental",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "MRA Mauritius Revenue Authority",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St Louis Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St. James Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Rogers House",
+    false,
+    "translate(793px, 352px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "island",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    0,
+    73447.8339,
+    11017.1751
+   ],
+   "zoom": 1,
+   "heading": 0,
+   "coverage": {
+    "minX": -26000,
+    "maxX": 26000,
+    "minZ": -30000,
+    "maxZ": 30000
+   },
+   "vectorMode": true,
+   "current": "Mauritius",
+   "buildings": 0,
+   "drawCalls": 2
+  },
+  "status": "Choose a town pin to explore its streets",
+  "place": "Mauritius",
+  "chip": "Exploring Mauritius",
+  "description": "One island. A thousand little discoveries. Find your own corner of Mauritius.",
+  "destination": "mauritius",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "Flat scene"
+  },
+  "height": "2.5×",
+  "surface": "0%",
+  "retry": true,
+  "nearest": false,
+  "scene": "coastline",
+  "buildingsData": "0",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "BODY",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   ""
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin townPin",
+    "Explore Port Louis",
+    false,
+    "translate(624px, 397px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin townPin",
+    "Explore Grand Baie",
+    false,
+    "translate(692px, 264px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin townPin",
+    "Explore Mahébourg",
+    false,
+    "translate(794px, 619px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin townPin",
+    "Explore Tamarin",
+    false,
+    "translate(512px, 545px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "town-pin",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -975.849132,
+    1492.47514,
+    -1722.0867
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1530.9779,
+    "maxX": 1530.9779,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Port Louis",
+   "buildings": 6913,
+   "drawCalls": 97
+  },
+  "status": "6,913 real footprints · Flat illustrated terrain",
+  "place": "Port Louis",
+  "chip": "Exploring Port Louis",
+  "description": "Harbour streets, colourful rooftops, and a city between the mountains and the sea.",
+  "destination": "portLouis",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "Flat scene"
+  },
+  "height": "2.5×",
+  "surface": "0%",
+  "retry": true,
+  "nearest": true,
+  "scene": "portLouis",
+  "buildingsData": "6913",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [
+   "portLouis"
+  ],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "BODY",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   ""
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Shopping Centre Astrolabe",
+    false,
+    "translate(595px, 512px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Centre commercial",
+    false,
+    "translate(939px, 513px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Terminal passagers",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "ABC Rental",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "MRA Mauritius Revenue Authority",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St Louis Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St. James Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Rogers House",
+    false,
+    "translate(793px, 352px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "port-louis",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -975.849132,
+    1492.47514,
+    -1722.0867
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1530.9779,
+    "maxX": 1530.9779,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Port Louis",
+   "buildings": 6913,
+   "drawCalls": 97
+  },
+  "status": "6,913 real footprints · Flat illustrated terrain",
+  "place": "Port Louis",
+  "chip": "Exploring Port Louis",
+  "description": "Harbour streets, colourful rooftops, and a city between the mountains and the sea.",
+  "destination": "portLouis",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "Flat scene"
+  },
+  "height": "2.5×",
+  "surface": "0%",
+  "retry": true,
+  "nearest": true,
+  "scene": "portLouis",
+  "buildingsData": "6913",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [
+   "portLouis"
+  ],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "BODY",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   ""
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Shopping Centre Astrolabe",
+    false,
+    "translate(595px, 512px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Centre commercial",
+    false,
+    "translate(939px, 513px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Terminal passagers",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "ABC Rental",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "MRA Mauritius Revenue Authority",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St Louis Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St. James Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Rogers House",
+    false,
+    "translate(793px, 352px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "place-popover",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -975.849132,
+    1492.47514,
+    -1722.0867
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1530.9779,
+    "maxX": 1530.9779,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Port Louis",
+   "buildings": 6913,
+   "drawCalls": 97
+  },
+  "status": "6,913 real footprints · Flat illustrated terrain",
+  "place": "Port Louis",
+  "chip": "Exploring Port Louis",
+  "description": "Harbour streets, colourful rooftops, and a city between the mountains and the sea.",
+  "destination": "portLouis",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "Flat scene"
+  },
+  "height": "2.5×",
+  "surface": "0%",
+  "retry": true,
+  "nearest": true,
+  "scene": "portLouis",
+  "buildingsData": "6913",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [
+   "portLouis"
+  ],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "BODY",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   false,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Shopping Centre Astrolabe",
+    false,
+    "translate(595px, 512px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Centre commercial",
+    false,
+    "translate(939px, 513px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Terminal passagers",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "ABC Rental",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "MRA Mauritius Revenue Authority",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St Louis Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St. James Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Rogers House",
+    false,
+    "translate(793px, 352px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "height",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -975.849132,
+    1492.47514,
+    -1722.0867
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1530.9779,
+    "maxX": 1530.9779,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Port Louis",
+   "buildings": 6913,
+   "drawCalls": 97
+  },
+  "status": "6,913 real footprints · Flat illustrated terrain",
+  "place": "Port Louis",
+  "chip": "Exploring Port Louis",
+  "description": "Harbour streets, colourful rooftops, and a city between the mountains and the sea.",
+  "destination": "portLouis",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "Flat scene"
+  },
+  "height": "4.0×",
+  "surface": "0%",
+  "retry": true,
+  "nearest": true,
+  "scene": "portLouis",
+  "buildingsData": "6913",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [
+   "portLouis"
+  ],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "BODY",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Shopping Centre Astrolabe",
+    false,
+    "translate(595px, 512px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Centre commercial",
+    false,
+    "translate(939px, 513px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Terminal passagers",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "ABC Rental",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "MRA Mauritius Revenue Authority",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St Louis Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St. James Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Rogers House",
+    false,
+    "translate(793px, 352px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "relief-flat",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -975.849132,
+    1492.47514,
+    -1722.0867
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1530.9779,
+    "maxX": 1530.9779,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Port Louis",
+   "buildings": 6913,
+   "drawCalls": 97
+  },
+  "status": "6,913 real footprints · Flat illustrated terrain",
+  "place": "Port Louis",
+  "chip": "Exploring Port Louis",
+  "description": "Harbour streets, colourful rooftops, and a city between the mountains and the sea.",
+  "destination": "portLouis",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "2.0×"
+  },
+  "height": "4.0×",
+  "surface": "0%",
+  "retry": true,
+  "nearest": true,
+  "scene": "portLouis",
+  "buildingsData": "6913",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [
+   "portLouis"
+  ],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "BODY",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Shopping Centre Astrolabe",
+    false,
+    "translate(595px, 512px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Centre commercial",
+    false,
+    "translate(939px, 513px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Terminal passagers",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "ABC Rental",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "MRA Mauritius Revenue Authority",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St Louis Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St. James Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Rogers House",
+    false,
+    "translate(793px, 352px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "surface",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -975.849132,
+    1492.47514,
+    -1722.0867
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1530.9779,
+    "maxX": 1530.9779,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Port Louis",
+   "buildings": 6913,
+   "drawCalls": 97
+  },
+  "status": "6,913 real footprints · Flat illustrated terrain",
+  "place": "Port Louis",
+  "chip": "Exploring Port Louis",
+  "description": "Harbour streets, colourful rooftops, and a city between the mountains and the sea.",
+  "destination": "portLouis",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "2.0×"
+  },
+  "height": "4.0×",
+  "surface": "60%",
+  "retry": true,
+  "nearest": true,
+  "scene": "portLouis",
+  "buildingsData": "6913",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [
+   "portLouis"
+  ],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "BODY",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Shopping Centre Astrolabe",
+    false,
+    "translate(595px, 512px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Centre commercial",
+    false,
+    "translate(939px, 513px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Terminal passagers",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "ABC Rental",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "MRA Mauritius Revenue Authority",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St Louis Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St. James Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Rogers House",
+    false,
+    "translate(793px, 352px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "buildings-off",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -975.849132,
+    1492.47514,
+    -1722.0867
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1530.9779,
+    "maxX": 1530.9779,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Port Louis",
+   "buildings": 6913,
+   "drawCalls": 10
+  },
+  "status": "6,913 real footprints · Flat illustrated terrain",
+  "place": "Port Louis",
+  "chip": "Exploring Port Louis",
+  "description": "Harbour streets, colourful rooftops, and a city between the mountains and the sea.",
+  "destination": "portLouis",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "2.0×"
+  },
+  "height": "4.0×",
+  "surface": "60%",
+  "retry": true,
+  "nearest": true,
+  "scene": "portLouis",
+  "buildingsData": "6913",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [
+   "portLouis"
+  ],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "BODY",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Shopping Centre Astrolabe",
+    false,
+    "translate(595px, 512px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Centre commercial",
+    false,
+    "translate(939px, 513px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Terminal passagers",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "ABC Rental",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "MRA Mauritius Revenue Authority",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St Louis Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St. James Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Rogers House",
+    false,
+    "translate(793px, 352px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "buildings-on",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -975.849132,
+    1492.47514,
+    -1722.0867
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1530.9779,
+    "maxX": 1530.9779,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Port Louis",
+   "buildings": 6913,
+   "drawCalls": 97
+  },
+  "status": "6,913 real footprints · Flat illustrated terrain",
+  "place": "Port Louis",
+  "chip": "Exploring Port Louis",
+  "description": "Harbour streets, colourful rooftops, and a city between the mountains and the sea.",
+  "destination": "portLouis",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "2.0×"
+  },
+  "height": "4.0×",
+  "surface": "60%",
+  "retry": true,
+  "nearest": true,
+  "scene": "portLouis",
+  "buildingsData": "6913",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [
+   "portLouis"
+  ],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "BODY",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Shopping Centre Astrolabe",
+    false,
+    "translate(595px, 512px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Centre commercial",
+    false,
+    "translate(939px, 513px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Terminal passagers",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "ABC Rental",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "MRA Mauritius Revenue Authority",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St Louis Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St. James Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Rogers House",
+    false,
+    "translate(793px, 352px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "shadows-off",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -975.849132,
+    1492.47514,
+    -1722.0867
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1530.9779,
+    "maxX": 1530.9779,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Port Louis",
+   "buildings": 6913,
+   "drawCalls": 47
+  },
+  "status": "6,913 real footprints · Flat illustrated terrain",
+  "place": "Port Louis",
+  "chip": "Exploring Port Louis",
+  "description": "Harbour streets, colourful rooftops, and a city between the mountains and the sea.",
+  "destination": "portLouis",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "2.0×"
+  },
+  "height": "4.0×",
+  "surface": "60%",
+  "retry": true,
+  "nearest": true,
+  "scene": "portLouis",
+  "buildingsData": "6913",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [
+   "portLouis"
+  ],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "BODY",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Shopping Centre Astrolabe",
+    false,
+    "translate(595px, 512px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Centre commercial",
+    false,
+    "translate(939px, 513px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Terminal passagers",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "ABC Rental",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "MRA Mauritius Revenue Authority",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St Louis Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St. James Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Rogers House",
+    false,
+    "translate(793px, 352px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "markers-off",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -975.849132,
+    1492.47514,
+    -1722.0867
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1530.9779,
+    "maxX": 1530.9779,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Port Louis",
+   "buildings": 6913,
+   "drawCalls": 97
+  },
+  "status": "6,913 real footprints · Flat illustrated terrain",
+  "place": "Port Louis",
+  "chip": "Exploring Port Louis",
+  "description": "Harbour streets, colourful rooftops, and a city between the mountains and the sea.",
+  "destination": "portLouis",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "2.0×"
+  },
+  "height": "4.0×",
+  "surface": "60%",
+  "retry": true,
+  "nearest": true,
+  "scene": "portLouis",
+  "buildingsData": "6913",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [
+   "portLouis"
+  ],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "BODY",
+  "tilt": "false",
+  "markersHidden": true,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Shopping Centre Astrolabe",
+    false,
+    "translate(595px, 512px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Centre commercial",
+    false,
+    "translate(939px, 513px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Terminal passagers",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "ABC Rental",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "MRA Mauritius Revenue Authority",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St Louis Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St. James Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Rogers House",
+    false,
+    "translate(793px, 352px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "zoomIn",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -975.849132,
+    1492.47514,
+    -1722.0867
+   ],
+   "zoom": 1.3,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1530.9779,
+    "maxX": 1530.9779,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Port Louis",
+   "buildings": 6913,
+   "drawCalls": 94
+  },
+  "status": "6,913 real footprints · Flat illustrated terrain",
+  "place": "Port Louis",
+  "chip": "Exploring Port Louis",
+  "description": "Harbour streets, colourful rooftops, and a city between the mountains and the sea.",
+  "destination": "portLouis",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "2.0×"
+  },
+  "height": "4.0×",
+  "surface": "60%",
+  "retry": true,
+  "nearest": true,
+  "scene": "portLouis",
+  "buildingsData": "6913",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [
+   "portLouis"
+  ],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "BODY",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Shopping Centre Astrolabe",
+    false,
+    "translate(581px, 530px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Centre commercial",
+    false,
+    "translate(1028px, 532px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Terminal passagers",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "ABC Rental",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "MRA Mauritius Revenue Authority",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St Louis Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St. James Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Rogers House",
+    false,
+    "translate(838px, 322px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "zoomOut",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -975.849132,
+    1492.47514,
+    -1722.0867
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1530.9779,
+    "maxX": 1530.9779,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Port Louis",
+   "buildings": 6913,
+   "drawCalls": 97
+  },
+  "status": "6,913 real footprints · Flat illustrated terrain",
+  "place": "Port Louis",
+  "chip": "Exploring Port Louis",
+  "description": "Harbour streets, colourful rooftops, and a city between the mountains and the sea.",
+  "destination": "portLouis",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "2.0×"
+  },
+  "height": "4.0×",
+  "surface": "60%",
+  "retry": true,
+  "nearest": true,
+  "scene": "portLouis",
+  "buildingsData": "6913",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [
+   "portLouis"
+  ],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "BODY",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Shopping Centre Astrolabe",
+    false,
+    "translate(595px, 512px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Centre commercial",
+    false,
+    "translate(939px, 513px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Terminal passagers",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "ABC Rental",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "MRA Mauritius Revenue Authority",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St Louis Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St. James Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Rogers House",
+    false,
+    "translate(793px, 352px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "rotate",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -1907.72872,
+    1492.47514,
+    -527.669647
+   ],
+   "zoom": 1,
+   "heading": -1.84064548,
+   "coverage": {
+    "minX": -1530.9779,
+    "maxX": 1530.9779,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Port Louis",
+   "buildings": 6913,
+   "drawCalls": 96
+  },
+  "status": "6,913 real footprints · Flat illustrated terrain",
+  "place": "Port Louis",
+  "chip": "Exploring Port Louis",
+  "description": "Harbour streets, colourful rooftops, and a city between the mountains and the sea.",
+  "destination": "portLouis",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "2.0×"
+  },
+  "height": "4.0×",
+  "surface": "60%",
+  "retry": true,
+  "nearest": true,
+  "scene": "portLouis",
+  "buildingsData": "6913",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [
+   "portLouis"
+  ],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "BODY",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Shopping Centre Astrolabe",
+    false,
+    "translate(486px, 462px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Centre commercial",
+    false,
+    "translate(728px, 610px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Terminal passagers",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "ABC Rental",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "MRA Mauritius Revenue Authority",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St Louis Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St. James Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Rogers House",
+    false,
+    "translate(814px, 433px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "tilt",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    0,
+    2478.98088,
+    2.47898088
+   ],
+   "zoom": 1,
+   "heading": 0,
+   "coverage": {
+    "minX": -1530.9779,
+    "maxX": 1530.9779,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Port Louis",
+   "buildings": 6913,
+   "drawCalls": 92
+  },
+  "status": "6,913 real footprints · Flat illustrated terrain",
+  "place": "Port Louis",
+  "chip": "Exploring Port Louis",
+  "description": "Harbour streets, colourful rooftops, and a city between the mountains and the sea.",
+  "destination": "portLouis",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "2.0×"
+  },
+  "height": "4.0×",
+  "surface": "60%",
+  "retry": true,
+  "nearest": true,
+  "scene": "portLouis",
+  "buildingsData": "6913",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [
+   "portLouis"
+  ],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "BODY",
+  "tilt": "true",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Shopping Centre Astrolabe",
+    false,
+    "translate(594px, 278px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Centre commercial",
+    false,
+    "translate(294px, 446px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Terminal passagers",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "ABC Rental",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "MRA Mauritius Revenue Authority",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St Louis Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St. James Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Rogers House",
+    false,
+    "translate(554px, 607px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "tilt",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -975.84962,
+    1492.47589,
+    -1722.08756
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1530.9779,
+    "maxX": 1530.9779,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Port Louis",
+   "buildings": 6913,
+   "drawCalls": 97
+  },
+  "status": "6,913 real footprints · Flat illustrated terrain",
+  "place": "Port Louis",
+  "chip": "Exploring Port Louis",
+  "description": "Harbour streets, colourful rooftops, and a city between the mountains and the sea.",
+  "destination": "portLouis",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "2.0×"
+  },
+  "height": "4.0×",
+  "surface": "60%",
+  "retry": true,
+  "nearest": true,
+  "scene": "portLouis",
+  "buildingsData": "6913",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [
+   "portLouis"
+  ],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "BODY",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Shopping Centre Astrolabe",
+    false,
+    "translate(595px, 512px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Centre commercial",
+    false,
+    "translate(939px, 513px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Terminal passagers",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "ABC Rental",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "MRA Mauritius Revenue Authority",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St Louis Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St. James Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Rogers House",
+    false,
+    "translate(793px, 352px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "reset",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -975.849132,
+    1492.47514,
+    -1722.0867
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1530.9779,
+    "maxX": 1530.9779,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Port Louis",
+   "buildings": 6913,
+   "drawCalls": 97
+  },
+  "status": "6,913 real footprints · Flat illustrated terrain",
+  "place": "Port Louis",
+  "chip": "Exploring Port Louis",
+  "description": "Harbour streets, colourful rooftops, and a city between the mountains and the sea.",
+  "destination": "portLouis",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "2.0×"
+  },
+  "height": "4.0×",
+  "surface": "60%",
+  "retry": true,
+  "nearest": true,
+  "scene": "portLouis",
+  "buildingsData": "6913",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [
+   "portLouis"
+  ],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "BODY",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Shopping Centre Astrolabe",
+    false,
+    "translate(595px, 512px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Centre commercial",
+    false,
+    "translate(939px, 513px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Terminal passagers",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "ABC Rental",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "MRA Mauritius Revenue Authority",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St Louis Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St. James Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Rogers House",
+    false,
+    "translate(793px, 352px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "layers-open",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -975.849132,
+    1492.47514,
+    -1722.0867
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1530.9779,
+    "maxX": 1530.9779,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Port Louis",
+   "buildings": 6913,
+   "drawCalls": 97
+  },
+  "status": "6,913 real footprints · Flat illustrated terrain",
+  "place": "Port Louis",
+  "chip": "Exploring Port Louis",
+  "description": "Harbour streets, colourful rooftops, and a city between the mountains and the sea.",
+  "destination": "portLouis",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "2.0×"
+  },
+  "height": "4.0×",
+  "surface": "60%",
+  "retry": true,
+  "nearest": true,
+  "scene": "portLouis",
+  "buildingsData": "6913",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [
+   "portLouis"
+  ],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    false,
+    "true"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "layersClose",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "866px",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Shopping Centre Astrolabe",
+    false,
+    "translate(595px, 512px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Centre commercial",
+    false,
+    "translate(939px, 513px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Terminal passagers",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "ABC Rental",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "MRA Mauritius Revenue Authority",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St Louis Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St. James Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Rogers House",
+    false,
+    "translate(793px, 352px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "help-open",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -975.849132,
+    1492.47514,
+    -1722.0867
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1530.9779,
+    "maxX": 1530.9779,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Port Louis",
+   "buildings": 6913,
+   "drawCalls": 97
+  },
+  "status": "6,913 real footprints · Flat illustrated terrain",
+  "place": "Port Louis",
+  "chip": "Exploring Port Louis",
+  "description": "Harbour streets, colourful rooftops, and a city between the mountains and the sea.",
+  "destination": "portLouis",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "2.0×"
+  },
+  "height": "4.0×",
+  "surface": "60%",
+  "retry": true,
+  "nearest": true,
+  "scene": "portLouis",
+  "buildingsData": "6913",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [
+   "portLouis"
+  ],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    false,
+    "true"
+   ]
+  ],
+  "focus": "layersClose",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Shopping Centre Astrolabe",
+    false,
+    "translate(595px, 512px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Centre commercial",
+    false,
+    "translate(939px, 513px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Terminal passagers",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "ABC Rental",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "MRA Mauritius Revenue Authority",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St Louis Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St. James Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Rogers House",
+    false,
+    "translate(793px, 352px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "escape",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -975.849132,
+    1492.47514,
+    -1722.0867
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1530.9779,
+    "maxX": 1530.9779,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Port Louis",
+   "buildings": 6913,
+   "drawCalls": 97
+  },
+  "status": "6,913 real footprints · Flat illustrated terrain",
+  "place": "Port Louis",
+  "chip": "Exploring Port Louis",
+  "description": "Harbour streets, colourful rooftops, and a city between the mountains and the sea.",
+  "destination": "portLouis",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "2.0×"
+  },
+  "height": "4.0×",
+  "surface": "60%",
+  "retry": true,
+  "nearest": true,
+  "scene": "portLouis",
+  "buildingsData": "6913",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [
+   "portLouis"
+  ],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "helpToggle",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Shopping Centre Astrolabe",
+    false,
+    "translate(595px, 512px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Centre commercial",
+    false,
+    "translate(939px, 513px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Terminal passagers",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "ABC Rental",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "MRA Mauritius Revenue Authority",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St Louis Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St. James Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Rogers House",
+    false,
+    "translate(793px, 352px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "layers-close",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -975.849132,
+    1492.47514,
+    -1722.0867
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1530.9779,
+    "maxX": 1530.9779,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Port Louis",
+   "buildings": 6913,
+   "drawCalls": 97
+  },
+  "status": "6,913 real footprints · Flat illustrated terrain",
+  "place": "Port Louis",
+  "chip": "Exploring Port Louis",
+  "description": "Harbour streets, colourful rooftops, and a city between the mountains and the sea.",
+  "destination": "portLouis",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "2.0×"
+  },
+  "height": "4.0×",
+  "surface": "60%",
+  "retry": true,
+  "nearest": true,
+  "scene": "portLouis",
+  "buildingsData": "6913",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [
+   "portLouis"
+  ],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "layersToggle",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Shopping Centre Astrolabe",
+    false,
+    "translate(595px, 512px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Centre commercial",
+    false,
+    "translate(939px, 513px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Terminal passagers",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "ABC Rental",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "MRA Mauritius Revenue Authority",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St Louis Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St. James Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Rogers House",
+    false,
+    "translate(793px, 352px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "midnight-surface",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -975.849132,
+    1492.47514,
+    -1722.0867
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1530.9779,
+    "maxX": 1530.9779,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Port Louis",
+   "buildings": 6913,
+   "drawCalls": 97
+  },
+  "status": "6,913 real footprints · Flat illustrated terrain",
+  "place": "Port Louis",
+  "chip": "Exploring Port Louis",
+  "description": "Harbour streets, colourful rooftops, and a city between the mountains and the sea.",
+  "destination": "portLouis",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "2.0×"
+  },
+  "height": "4.0×",
+  "surface": "30%",
+  "retry": true,
+  "nearest": true,
+  "scene": "portLouis",
+  "buildingsData": "6913",
+  "palettes": [
+   "midnight"
+  ],
+  "destinations": [
+   "portLouis"
+  ],
+  "accent": "#49d9c6",
+  "night": true,
+  "legend": [
+   "rgb(21, 85, 109)",
+   "rgb(29, 77, 74)",
+   "rgb(100, 143, 164)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "layersToggle",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(228, 243, 232)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(228, 243, 232)",
+    "rgb(17, 42, 53)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(228, 243, 232)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(228, 243, 232)",
+    "rgb(27, 55, 65)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(228, 243, 232)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Shopping Centre Astrolabe",
+    false,
+    "translate(595px, 512px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Centre commercial",
+    false,
+    "translate(939px, 513px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Terminal passagers",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "ABC Rental",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "MRA Mauritius Revenue Authority",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St Louis Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St. James Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Rogers House",
+    false,
+    "translate(793px, 352px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "grandBaie",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -976.769498,
+    1493.88276,
+    -1723.71088
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1532.75194,
+    "maxX": 1532.75194,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Grand Baie",
+   "buildings": 427,
+   "drawCalls": 16
+  },
+  "status": "427 real footprints · Flat illustrated terrain",
+  "place": "Grand Baie",
+  "chip": "Exploring Grand Baie",
+  "description": "A sheltered bay, sunlit streets, and the slow rhythm of the north coast.",
+  "destination": "grandBaie",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "Flat scene"
+  },
+  "height": "4.0×",
+  "surface": "30%",
+  "retry": true,
+  "nearest": true,
+  "scene": "grandBaie",
+  "buildingsData": "427",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [
+   "grandBaie"
+  ],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "layersToggle",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Grand Baie Bazar",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Hotel Le Mauricia",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Hotel Le Mauricia",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Grand Baie Conference Centre",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Grand Baie Store",
+    false,
+    "translate(98px, 249px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Grand Bay Cœur de Ville",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "CellTech Grand-Baie",
+    false,
+    "translate(919px, 197px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Al Ikhwan Sunni Center",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "step": "mahebourg",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -974.294243,
+    1490.09708,
+    -1719.34278
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1527.98081,
+    "maxX": 1527.98081,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Mahébourg",
+   "buildings": 1064,
+   "drawCalls": 27
+  },
+  "status": "1,064 real footprints · Flat illustrated terrain",
+  "place": "Mahébourg",
+  "chip": "Exploring Mahébourg",
+  "description": "Old coastal lanes, fishing boats, and a lagoon that stretches to the horizon.",
+  "destination": "mahebourg",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "Flat scene"
+  },
+  "height": "4.0×",
+  "surface": "30%",
+  "retry": true,
+  "nearest": true,
+  "scene": "mahebourg",
+  "buildingsData": "1064",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [
+   "mahebourg"
+  ],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "layersToggle",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Biscuiterie Rault",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Notre Dame des Anges",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Pixiebell | Arodi Chellaya",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "H2",
+    false,
+    "translate(378px, 170px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "La Varaugue Bleue",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Elysee Mode",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Grand Port District Court",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "SBM",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "step": "tamarin",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -974.815186,
+    1490.89381,
+    -1720.26209
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1528.98494,
+    "maxX": 1528.98494,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Tamarin",
+   "buildings": 789,
+   "drawCalls": 22
+  },
+  "status": "789 real footprints · Flat illustrated terrain",
+  "place": "Tamarin",
+  "chip": "Exploring Tamarin",
+  "description": "Salt pans, mountain silhouettes, and warm evenings on the quieter coast.",
+  "destination": "tamarin",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "Flat scene"
+  },
+  "height": "4.0×",
+  "surface": "30%",
+  "retry": true,
+  "nearest": true,
+  "scene": "tamarin",
+  "buildingsData": "789",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [
+   "tamarin"
+  ],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "layersToggle",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Kaku Store",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Tamarin Surf Shop",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Chez Dom",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Tamarin Community Health Centre",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Salineo 1",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Salineo 3",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Leonard Chreshire Mauritius",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "step": "zoom-out-island",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    0,
+    73447.8339,
+    11017.1751
+   ],
+   "zoom": 1,
+   "heading": 0,
+   "coverage": {
+    "minX": -26000,
+    "maxX": 26000,
+    "minZ": -30000,
+    "maxZ": 30000
+   },
+   "vectorMode": true,
+   "current": "Mauritius",
+   "buildings": 0,
+   "drawCalls": 2
+  },
+  "status": "Choose a town pin to explore its streets",
+  "place": "Mauritius",
+  "chip": "Exploring Mauritius",
+  "description": "One island. A thousand little discoveries. Find your own corner of Mauritius.",
+  "destination": "mauritius",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "Flat scene"
+  },
+  "height": "4.0×",
+  "surface": "30%",
+  "retry": true,
+  "nearest": false,
+  "scene": "coastline",
+  "buildingsData": "0",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "layersToggle",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin townPin",
+    "Explore Port Louis",
+    false,
+    "translate(624px, 397px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin townPin",
+    "Explore Grand Baie",
+    false,
+    "translate(692px, 264px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin townPin",
+    "Explore Mahébourg",
+    false,
+    "translate(794px, 619px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin townPin",
+    "Explore Tamarin",
+    false,
+    "translate(512px, 545px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "zoom-in-town",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -975.849132,
+    1492.47514,
+    -1722.0867
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1530.9779,
+    "maxX": 1530.9779,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Port Louis",
+   "buildings": 6913,
+   "drawCalls": 97
+  },
+  "status": "6,913 real footprints · Flat illustrated terrain",
+  "place": "Port Louis",
+  "chip": "Exploring Port Louis",
+  "description": "Harbour streets, colourful rooftops, and a city between the mountains and the sea.",
+  "destination": "portLouis",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "Flat scene"
+  },
+  "height": "4.0×",
+  "surface": "30%",
+  "retry": true,
+  "nearest": true,
+  "scene": "portLouis",
+  "buildingsData": "6913",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [
+   "portLouis"
+  ],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "layersToggle",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Shopping Centre Astrolabe",
+    false,
+    "translate(595px, 512px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Centre commercial",
+    false,
+    "translate(939px, 513px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Terminal passagers",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "ABC Rental",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "MRA Mauritius Revenue Authority",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St Louis Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St. James Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Rogers House",
+    false,
+    "translate(793px, 352px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "explore-nearest",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -975.849132,
+    1492.47514,
+    -1722.0867
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1530.9779,
+    "maxX": 1530.9779,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Port Louis",
+   "buildings": 6913,
+   "drawCalls": 97
+  },
+  "status": "6,913 real footprints · Flat illustrated terrain",
+  "place": "Port Louis",
+  "chip": "Exploring Port Louis",
+  "description": "Harbour streets, colourful rooftops, and a city between the mountains and the sea.",
+  "destination": "portLouis",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "Flat scene"
+  },
+  "height": "4.0×",
+  "surface": "30%",
+  "retry": true,
+  "nearest": true,
+  "scene": "portLouis",
+  "buildingsData": "6913",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [
+   "portLouis"
+  ],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "layersToggle",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Shopping Centre Astrolabe",
+    false,
+    "translate(595px, 512px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Centre commercial",
+    false,
+    "translate(939px, 513px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Terminal passagers",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "ABC Rental",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "MRA Mauritius Revenue Authority",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St Louis Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "St. James Cathedral",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Rogers House",
+    false,
+    "translate(793px, 352px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "brand-home",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    0,
+    73447.8339,
+    11017.1751
+   ],
+   "zoom": 1,
+   "heading": 0,
+   "coverage": {
+    "minX": -26000,
+    "maxX": 26000,
+    "minZ": -30000,
+    "maxZ": 30000
+   },
+   "vectorMode": true,
+   "current": "Mauritius",
+   "buildings": 0,
+   "drawCalls": 2
+  },
+  "status": "Choose a town pin to explore its streets",
+  "place": "Mauritius",
+  "chip": "Exploring Mauritius",
+  "description": "One island. A thousand little discoveries. Find your own corner of Mauritius.",
+  "destination": "mauritius",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "Flat scene"
+  },
+  "height": "4.0×",
+  "surface": "30%",
+  "retry": true,
+  "nearest": false,
+  "scene": "coastline",
+  "buildingsData": "0",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "layersToggle",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin townPin",
+    "Explore Port Louis",
+    false,
+    "translate(624px, 397px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin townPin",
+    "Explore Grand Baie",
+    false,
+    "translate(692px, 264px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin townPin",
+    "Explore Mahébourg",
+    false,
+    "translate(794px, 619px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin townPin",
+    "Explore Tamarin",
+    false,
+    "translate(512px, 545px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "live-town",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -975.136841,
+    1491.38576,
+    -1720.82972
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1600,
+    "maxX": 1600,
+    "minZ": -1600,
+    "maxZ": 1600
+   },
+   "vectorMode": false,
+   "current": "Flic en Flac",
+   "buildings": 0,
+   "drawCalls": 1
+  },
+  "status": "Map tiles unavailable · Elevation unavailable · Live buildings unavailable. Retry or choose a featured town",
+  "place": "Flic en Flac",
+  "chip": "Exploring Flic en Flac",
+  "description": "Take the scenic route. Explore the streets, landscape and little details of this corner of the island.",
+  "destination": "flicEnFlac",
+  "go": false,
+  "relief": {
+   "disabled": false,
+   "text": "2.0×"
+  },
+  "height": "4.0×",
+  "surface": "30%",
+  "retry": false,
+  "nearest": true,
+  "scene": "live",
+  "buildingsData": "0",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "layersToggle",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": []
+ },
+ {
+  "step": "retry",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -975.136841,
+    1491.38576,
+    -1720.82972
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1600,
+    "maxX": 1600,
+    "minZ": -1600,
+    "maxZ": 1600
+   },
+   "vectorMode": false,
+   "current": "Flic en Flac",
+   "buildings": 0,
+   "drawCalls": 1
+  },
+  "status": "Map tiles unavailable · Elevation unavailable · Live buildings unavailable. Retry or choose a featured town",
+  "place": "Flic en Flac",
+  "chip": "Exploring Flic en Flac",
+  "description": "Take the scenic route. Explore the streets, landscape and little details of this corner of the island.",
+  "destination": "flicEnFlac",
+  "go": false,
+  "relief": {
+   "disabled": false,
+   "text": "2.0×"
+  },
+  "height": "4.0×",
+  "surface": "30%",
+  "retry": false,
+  "nearest": true,
+  "scene": "live",
+  "buildingsData": "0",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "layersToggle",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": []
+ },
+ {
+  "step": "relief-live",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -975.136841,
+    1491.38576,
+    -1720.82972
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1600,
+    "maxX": 1600,
+    "minZ": -1600,
+    "maxZ": 1600
+   },
+   "vectorMode": false,
+   "current": "Flic en Flac",
+   "buildings": 0,
+   "drawCalls": 1
+  },
+  "status": "Map tiles unavailable · Elevation unavailable · Live buildings unavailable. Retry or choose a featured town",
+  "place": "Flic en Flac",
+  "chip": "Exploring Flic en Flac",
+  "description": "Take the scenic route. Explore the streets, landscape and little details of this corner of the island.",
+  "destination": "flicEnFlac",
+  "go": false,
+  "relief": {
+   "disabled": false,
+   "text": "1.5×"
+  },
+  "height": "4.0×",
+  "surface": "30%",
+  "retry": false,
+  "nearest": true,
+  "scene": "live",
+  "buildingsData": "0",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "layersToggle",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": []
+ },
+ {
+  "step": "live-overview",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -7828.39785,
+    11972.8438,
+    -13814.8197
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -15000,
+    "maxX": 15000,
+    "minZ": -15000,
+    "maxZ": 15000
+   },
+   "vectorMode": false,
+   "current": "Rodrigues",
+   "buildings": 0,
+   "drawCalls": 1
+  },
+  "status": "Map tiles unavailable · Elevation unavailable · Choose a town for 3D detail",
+  "place": "Rodrigues",
+  "chip": "Exploring Rodrigues",
+  "description": "Take the scenic route. Explore the streets, landscape and little details of this corner of the island.",
+  "destination": "rodrigues",
+  "go": false,
+  "relief": {
+   "disabled": false,
+   "text": "1.5×"
+  },
+  "height": "4.0×",
+  "surface": "30%",
+  "retry": false,
+  "nearest": true,
+  "scene": "live",
+  "buildingsData": "0",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "layersToggle",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": []
+ },
+ {
+  "step": "go",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -7828.39785,
+    11972.8438,
+    -13814.8197
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -15000,
+    "maxX": 15000,
+    "minZ": -15000,
+    "maxZ": 15000
+   },
+   "vectorMode": false,
+   "current": "Rodrigues",
+   "buildings": 0,
+   "drawCalls": 1
+  },
+  "status": "Map tiles unavailable · Elevation unavailable · Choose a town for 3D detail",
+  "place": "Rodrigues",
+  "chip": "Exploring Rodrigues",
+  "description": "Take the scenic route. Explore the streets, landscape and little details of this corner of the island.",
+  "destination": "rodrigues",
+  "go": false,
+  "relief": {
+   "disabled": false,
+   "text": "1.5×"
+  },
+  "height": "4.0×",
+  "surface": "30%",
+  "retry": false,
+  "nearest": true,
+  "scene": "live",
+  "buildingsData": "0",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "layersToggle",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": []
+ },
+ {
+  "step": "live-served",
+  "world": {
+   "target": [
+    0,
+    195.544134,
+    0
+   ],
+   "camera": [
+    -974.01875,
+    1489.67574,
+    -1718.85662
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1600,
+    "maxX": 1600,
+    "minZ": -1600,
+    "maxZ": 1600
+   },
+   "vectorMode": false,
+   "current": "Le Morne",
+   "buildings": 427,
+   "drawCalls": 25
+  },
+  "status": "Live map ready · 427 real footprints",
+  "place": "Le Morne",
+  "chip": "Exploring Le Morne",
+  "description": "Take the scenic route. Explore the streets, landscape and little details of this corner of the island.",
+  "destination": "leMorne",
+  "go": false,
+  "relief": {
+   "disabled": false,
+   "text": "1.5×"
+  },
+  "height": "4.0×",
+  "surface": "30%",
+  "retry": true,
+  "nearest": true,
+  "scene": "live",
+  "buildingsData": "427",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "layersToggle",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Grand Baie Bazar",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Hotel Le Mauricia",
+    false,
+    "translate(342px, 707px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Hotel Le Mauricia",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Grand Baie Conference Centre",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Grand Baie Store",
+    false,
+    "translate(98px, 251px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Grand Bay Cœur de Ville",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "CellTech Grand-Baie",
+    false,
+    "translate(920px, 209px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Al Ikhwan Sunni Center",
+    false,
+    "translate(1003px, 121px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "live-relief",
+  "world": {
+   "target": [
+    0,
+    325.90689,
+    0
+   ],
+   "camera": [
+    -974.01875,
+    1489.67574,
+    -1718.85662
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1600,
+    "maxX": 1600,
+    "minZ": -1600,
+    "maxZ": 1600
+   },
+   "vectorMode": false,
+   "current": "Le Morne",
+   "buildings": 427,
+   "drawCalls": 27
+  },
+  "status": "Live map ready · 427 real footprints",
+  "place": "Le Morne",
+  "chip": "Exploring Le Morne",
+  "description": "Take the scenic route. Explore the streets, landscape and little details of this corner of the island.",
+  "destination": "leMorne",
+  "go": false,
+  "relief": {
+   "disabled": false,
+   "text": "2.5×"
+  },
+  "height": "4.0×",
+  "surface": "30%",
+  "retry": true,
+  "nearest": true,
+  "scene": "live",
+  "buildingsData": "427",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "layersToggle",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Grand Baie Bazar",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Hotel Le Mauricia",
+    false,
+    "translate(342px, 689px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Hotel Le Mauricia",
+    false,
+    "translate(150px, 705px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Grand Baie Conference Centre",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Grand Baie Store",
+    false,
+    "translate(98px, 253px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Grand Bay Cœur de Ville",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "CellTech Grand-Baie",
+    false,
+    "translate(920px, 220px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Al Ikhwan Sunni Center",
+    false,
+    "translate(1003px, 136px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "live-height",
+  "world": {
+   "target": [
+    0,
+    325.90689,
+    0
+   ],
+   "camera": [
+    -974.01875,
+    1489.67574,
+    -1718.85662
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1600,
+    "maxX": 1600,
+    "minZ": -1600,
+    "maxZ": 1600
+   },
+   "vectorMode": false,
+   "current": "Le Morne",
+   "buildings": 427,
+   "drawCalls": 27
+  },
+  "status": "Live map ready · 427 real footprints",
+  "place": "Le Morne",
+  "chip": "Exploring Le Morne",
+  "description": "Take the scenic route. Explore the streets, landscape and little details of this corner of the island.",
+  "destination": "leMorne",
+  "go": false,
+  "relief": {
+   "disabled": false,
+   "text": "2.5×"
+  },
+  "height": "1.5×",
+  "surface": "30%",
+  "retry": true,
+  "nearest": true,
+  "scene": "live",
+  "buildingsData": "427",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "layersToggle",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Grand Baie Bazar",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Hotel Le Mauricia",
+    false,
+    "translate(342px, 689px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Hotel Le Mauricia",
+    false,
+    "translate(150px, 705px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Grand Baie Conference Centre",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Grand Baie Store",
+    false,
+    "translate(98px, 253px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Grand Bay Cœur de Ville",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "CellTech Grand-Baie",
+    false,
+    "translate(920px, 220px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Al Ikhwan Sunni Center",
+    false,
+    "translate(1003px, 136px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "live-shadows-off",
+  "world": {
+   "target": [
+    0,
+    325.90689,
+    0
+   ],
+   "camera": [
+    -974.01875,
+    1489.67574,
+    -1718.85662
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1600,
+    "maxX": 1600,
+    "minZ": -1600,
+    "maxZ": 1600
+   },
+   "vectorMode": false,
+   "current": "Le Morne",
+   "buildings": 427,
+   "drawCalls": 14
+  },
+  "status": "Live map ready · 427 real footprints",
+  "place": "Le Morne",
+  "chip": "Exploring Le Morne",
+  "description": "Take the scenic route. Explore the streets, landscape and little details of this corner of the island.",
+  "destination": "leMorne",
+  "go": false,
+  "relief": {
+   "disabled": false,
+   "text": "2.5×"
+  },
+  "height": "1.5×",
+  "surface": "30%",
+  "retry": true,
+  "nearest": true,
+  "scene": "live",
+  "buildingsData": "427",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "layersToggle",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Grand Baie Bazar",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Hotel Le Mauricia",
+    false,
+    "translate(342px, 689px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Hotel Le Mauricia",
+    false,
+    "translate(150px, 705px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Grand Baie Conference Centre",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Grand Baie Store",
+    false,
+    "translate(98px, 253px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Grand Bay Cœur de Ville",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "CellTech Grand-Baie",
+    false,
+    "translate(920px, 220px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Al Ikhwan Sunni Center",
+    false,
+    "translate(1003px, 136px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "live-shadows-on",
+  "world": {
+   "target": [
+    0,
+    325.90689,
+    0
+   ],
+   "camera": [
+    -974.01875,
+    1489.67574,
+    -1718.85662
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1600,
+    "maxX": 1600,
+    "minZ": -1600,
+    "maxZ": 1600
+   },
+   "vectorMode": false,
+   "current": "Le Morne",
+   "buildings": 427,
+   "drawCalls": 27
+  },
+  "status": "Live map ready · 427 real footprints",
+  "place": "Le Morne",
+  "chip": "Exploring Le Morne",
+  "description": "Take the scenic route. Explore the streets, landscape and little details of this corner of the island.",
+  "destination": "leMorne",
+  "go": false,
+  "relief": {
+   "disabled": false,
+   "text": "2.5×"
+  },
+  "height": "1.5×",
+  "surface": "30%",
+  "retry": true,
+  "nearest": true,
+  "scene": "live",
+  "buildingsData": "427",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "layersToggle",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Grand Baie Bazar",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Hotel Le Mauricia",
+    false,
+    "translate(342px, 689px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Hotel Le Mauricia",
+    false,
+    "translate(150px, 705px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Grand Baie Conference Centre",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Grand Baie Store",
+    false,
+    "translate(98px, 253px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Grand Bay Cœur de Ville",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "CellTech Grand-Baie",
+    false,
+    "translate(920px, 220px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Al Ikhwan Sunni Center",
+    false,
+    "translate(1003px, 136px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "live-buildings-off",
+  "world": {
+   "target": [
+    0,
+    325.90689,
+    0
+   ],
+   "camera": [
+    -974.01875,
+    1489.67574,
+    -1718.85662
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1600,
+    "maxX": 1600,
+    "minZ": -1600,
+    "maxZ": 1600
+   },
+   "vectorMode": false,
+   "current": "Le Morne",
+   "buildings": 427,
+   "drawCalls": 21
+  },
+  "status": "Live map ready · 427 real footprints",
+  "place": "Le Morne",
+  "chip": "Exploring Le Morne",
+  "description": "Take the scenic route. Explore the streets, landscape and little details of this corner of the island.",
+  "destination": "leMorne",
+  "go": false,
+  "relief": {
+   "disabled": false,
+   "text": "2.5×"
+  },
+  "height": "1.5×",
+  "surface": "30%",
+  "retry": true,
+  "nearest": true,
+  "scene": "live",
+  "buildingsData": "427",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "layersToggle",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Grand Baie Bazar",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Hotel Le Mauricia",
+    false,
+    "translate(342px, 689px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Hotel Le Mauricia",
+    false,
+    "translate(150px, 705px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Grand Baie Conference Centre",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Grand Baie Store",
+    false,
+    "translate(98px, 253px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Grand Bay Cœur de Ville",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "CellTech Grand-Baie",
+    false,
+    "translate(920px, 220px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Al Ikhwan Sunni Center",
+    false,
+    "translate(1003px, 136px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "live-buildings-on",
+  "world": {
+   "target": [
+    0,
+    325.90689,
+    0
+   ],
+   "camera": [
+    -974.01875,
+    1489.67574,
+    -1718.85662
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1600,
+    "maxX": 1600,
+    "minZ": -1600,
+    "maxZ": 1600
+   },
+   "vectorMode": false,
+   "current": "Le Morne",
+   "buildings": 427,
+   "drawCalls": 27
+  },
+  "status": "Live map ready · 427 real footprints",
+  "place": "Le Morne",
+  "chip": "Exploring Le Morne",
+  "description": "Take the scenic route. Explore the streets, landscape and little details of this corner of the island.",
+  "destination": "leMorne",
+  "go": false,
+  "relief": {
+   "disabled": false,
+   "text": "2.5×"
+  },
+  "height": "1.5×",
+  "surface": "30%",
+  "retry": true,
+  "nearest": true,
+  "scene": "live",
+  "buildingsData": "427",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "layersToggle",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Grand Baie Bazar",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Hotel Le Mauricia",
+    false,
+    "translate(342px, 689px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Hotel Le Mauricia",
+    false,
+    "translate(150px, 705px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Grand Baie Conference Centre",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Grand Baie Store",
+    false,
+    "translate(98px, 253px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Grand Bay Cœur de Ville",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "CellTech Grand-Baie",
+    false,
+    "translate(920px, 220px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Al Ikhwan Sunni Center",
+    false,
+    "translate(1003px, 136px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "live-palette",
+  "world": {
+   "target": [
+    0,
+    325.90689,
+    0
+   ],
+   "camera": [
+    -974.01875,
+    1489.67574,
+    -1718.85662
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1600,
+    "maxX": 1600,
+    "minZ": -1600,
+    "maxZ": 1600
+   },
+   "vectorMode": false,
+   "current": "Le Morne",
+   "buildings": 427,
+   "drawCalls": 27
+  },
+  "status": "Live map ready · 427 real footprints",
+  "place": "Le Morne",
+  "chip": "Exploring Le Morne",
+  "description": "Take the scenic route. Explore the streets, landscape and little details of this corner of the island.",
+  "destination": "leMorne",
+  "go": false,
+  "relief": {
+   "disabled": false,
+   "text": "2.5×"
+  },
+  "height": "1.5×",
+  "surface": "80%",
+  "retry": true,
+  "nearest": true,
+  "scene": "live",
+  "buildingsData": "427",
+  "palettes": [
+   "sunset"
+  ],
+  "destinations": [],
+  "accent": "#a04745",
+  "night": false,
+  "legend": [
+   "rgb(131, 201, 188)",
+   "rgb(146, 156, 112)",
+   "rgb(255, 226, 182)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "layersToggle",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Grand Baie Bazar",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Hotel Le Mauricia",
+    false,
+    "translate(342px, 689px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Hotel Le Mauricia",
+    false,
+    "translate(150px, 705px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Grand Baie Conference Centre",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Grand Baie Store",
+    false,
+    "translate(98px, 253px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Grand Bay Cœur de Ville",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "CellTech Grand-Baie",
+    false,
+    "translate(920px, 220px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Al Ikhwan Sunni Center",
+    false,
+    "translate(1003px, 136px) translate(-50%, -100%)"
+   ]
+  ]
+ },
+ {
+  "step": "live-centre",
+  "world": {
+   "target": [
+    0,
+    325.90689,
+    0
+   ],
+   "camera": [
+    -974.01875,
+    1815.58263,
+    -1718.85662
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1600,
+    "maxX": 1600,
+    "minZ": -1600,
+    "maxZ": 1600
+   },
+   "vectorMode": false,
+   "current": "Custom -20.4516°, 57.3221°",
+   "buildings": 427,
+   "drawCalls": 23
+  },
+  "status": "Live map ready · 427 real footprints",
+  "place": "Somewhere new",
+  "chip": "Exploring Custom -20.4516°, 57.3221°",
+  "description": "Take the scenic route. Explore the streets, landscape and little details of this corner of the island.",
+  "destination": "",
+  "go": true,
+  "relief": {
+   "disabled": false,
+   "text": "2.5×"
+  },
+  "height": "1.5×",
+  "surface": "80%",
+  "retry": true,
+  "nearest": true,
+  "scene": "live",
+  "buildingsData": "427",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "layersToggle",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Grand Baie Bazar",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Hotel Le Mauricia",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Hotel Le Mauricia",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Grand Baie Conference Centre",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Grand Baie Store",
+    false,
+    "translate(98px, 233px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Grand Bay Cœur de Ville",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "CellTech Grand-Baie",
+    false,
+    "translate(920px, 190px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin",
+    "Al Ikhwan Sunni Center",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "step": "live-overview-served",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -7828.39785,
+    11972.8438,
+    -13814.8197
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -15000,
+    "maxX": 15000,
+    "minZ": -15000,
+    "maxZ": 15000
+   },
+   "vectorMode": false,
+   "current": "Rodrigues",
+   "buildings": 0,
+   "drawCalls": 26
+  },
+  "status": "Live map ready · Elevation unavailable · Choose a town for 3D detail",
+  "place": "Rodrigues",
+  "chip": "Exploring Rodrigues",
+  "description": "Take the scenic route. Explore the streets, landscape and little details of this corner of the island.",
+  "destination": "rodrigues",
+  "go": false,
+  "relief": {
+   "disabled": false,
+   "text": "2.5×"
+  },
+  "height": "1.5×",
+  "surface": "80%",
+  "retry": true,
+  "nearest": true,
+  "scene": "live",
+  "buildingsData": "0",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "layersToggle",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": []
+ },
+ {
+  "step": "centre",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -974.815186,
+    1490.89381,
+    -1720.26209
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1528.98494,
+    "maxX": 1528.98494,
+    "minZ": -1653.75083,
+    "maxZ": 1653.75083
+   },
+   "vectorMode": true,
+   "current": "Custom -20.3256°, 57.3706°",
+   "buildings": 789,
+   "drawCalls": 22
+  },
+  "status": "789 real footprints · Flat illustrated terrain",
+  "place": "Somewhere new",
+  "chip": "Exploring Custom -20.3256°, 57.3706°",
+  "description": "Take the scenic route. Explore the streets, landscape and little details of this corner of the island.",
+  "destination": "",
+  "go": true,
+  "relief": {
+   "disabled": true,
+   "text": "Flat scene"
+  },
+  "height": "2.5×",
+  "surface": "80%",
+  "retry": true,
+  "nearest": true,
+  "scene": "tamarin",
+  "buildingsData": "789",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "layersToggle",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Kaku Store",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Tamarin Surf Shop",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Chez Dom",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Tamarin Community Health Centre",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Salineo 1",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Salineo 3",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Leonard Chreshire Mauritius",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "step": "double-click",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    -974.817033,
+    1490.89664,
+    -1720.26535
+   ],
+   "zoom": 1,
+   "heading": -2.62604365,
+   "coverage": {
+    "minX": -1457.77281,
+    "maxX": 1600.20419,
+    "minZ": -1621.12396,
+    "maxZ": 1686.3777
+   },
+   "vectorMode": true,
+   "current": "Custom -20.3253°, 57.3699°",
+   "buildings": 789,
+   "drawCalls": 22
+  },
+  "status": "789 real footprints · Flat illustrated terrain",
+  "place": "Somewhere new",
+  "chip": "Exploring Custom -20.3253°, 57.3699°",
+  "description": "Take the scenic route. Explore the streets, landscape and little details of this corner of the island.",
+  "destination": "",
+  "go": true,
+  "relief": {
+   "disabled": true,
+   "text": "Flat scene"
+  },
+  "height": "2.5×",
+  "surface": "80%",
+  "retry": true,
+  "nearest": true,
+  "scene": "tamarin",
+  "buildingsData": "789",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "CANVAS",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin",
+    "Kaku Store",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Chez Dom",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Tamarin Community Health Centre",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Salineo 1",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Salineo 3",
+    true,
+    ""
+   ],
+   [
+    "placePin",
+    "Leonard Chreshire Mauritius",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "step": "resize",
+  "world": {
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "camera": [
+    0,
+    73447.8339,
+    11017.1751
+   ],
+   "zoom": 1,
+   "heading": 0,
+   "coverage": {
+    "minX": -26000,
+    "maxX": 26000,
+    "minZ": -30000,
+    "maxZ": 30000
+   },
+   "vectorMode": true,
+   "current": "Mauritius",
+   "buildings": 0,
+   "drawCalls": 2
+  },
+  "status": "Choose a town pin to explore its streets",
+  "place": "Mauritius",
+  "chip": "Exploring Mauritius",
+  "description": "One island. A thousand little discoveries. Find your own corner of Mauritius.",
+  "destination": "mauritius",
+  "go": false,
+  "relief": {
+   "disabled": true,
+   "text": "Flat scene"
+  },
+  "height": "2.5×",
+  "surface": "80%",
+  "retry": true,
+  "nearest": false,
+  "scene": "coastline",
+  "buildingsData": "0",
+  "palettes": [
+   "island"
+  ],
+  "destinations": [],
+  "accent": "#298467",
+  "night": false,
+  "legend": [
+   "rgb(131, 182, 195)",
+   "rgb(117, 148, 91)",
+   "rgb(216, 215, 187)"
+  ],
+  "panels": [
+   [
+    true,
+    "false"
+   ],
+   [
+    true,
+    "false"
+   ]
+  ],
+  "focus": "CANVAS",
+  "tilt": "false",
+  "markersHidden": false,
+  "popover": [
+   true,
+   "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "11px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "15px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "89px",
+    "12px",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "30px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
+  "pins": [
+   [
+    "placePin townPin",
+    "Explore Port Louis",
+    false,
+    "translate(196px, 384px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin townPin",
+    "Explore Grand Baie",
+    false,
+    "translate(254px, 271px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin townPin",
+    "Explore Mahébourg",
+    false,
+    "translate(342px, 575px) translate(-50%, -100%)"
+   ],
+   [
+    "placePin townPin",
+    "Explore Tamarin",
+    false,
+    "translate(101px, 511px) translate(-50%, -100%)"
+   ]
+  ]
+ }
+]

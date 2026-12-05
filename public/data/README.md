@@ -11,4 +11,4 @@ Four town extracts contain real building footprints, road centerlines, mapped gr
 
 These are bounded scenes, not a complete offline island map. Flat terrain, road widths, colors, decorative park trees, windows and untagged building heights are illustrative. Building snapshots can become outdated; not for navigation or surveying.
 
-Rebuild with `python3 scripts/build-scene-data.py /path/to/mauritius.osm.pbf` from the project root. The build-only tool requires pyosmium; the web application has no new dependency. The script reads a supplied file and never downloads or publishes data.
+Rebuild with `python3 scripts/data/build-scene-data.py /path/to/mauritius.osm.pbf` from the project root. The build-only tool requires pyosmium; the web application has no new dependency. The script reads a supplied file and never downloads or publishes data.

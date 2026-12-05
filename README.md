@@ -37,10 +37,55 @@ WebGL render loops and event handlers cannot accumulate. Use the dev URL, not
 changes can restart the dev server.
 
 To verify HMR, start a dedicated Chrome debugger on port 9239 and run
-`node scripts/check-hmr-browser.mjs`. The check starts its own loopback Vite server
+`node scripts/browser-checks/check-hmr-browser.mjs`. The check starts its own loopback Vite server
 on port 5175, edits only a temporary source copy, blocks provider requests and
 cleans up its server/tab/files. `CHROME_DEBUG_URL` and `HMR_TEST_PORT` override
 those test defaults; the normal development server is not modified.
+
+## Project structure
+
+```text
+index.html            explorer page (default)  -> src/explorer/main.js
+classic.html          classic map              -> src/classic/main.js
+src/
+  explorer/           the free-roam explorer
+    main.js           entry: builds the context and the `systems` table, starts the app
+    core/             context, start-up (init), frame loop, geometry and projection helpers
+    camera/           zoom, depth fitting, framing poses, region changes, building focus
+    world/            scene building, primitives, terrain, vegetation, landmarks, marine
+    roads/            street layout, road ribbons, road data, hover and selection
+    traffic/          simulated cars and the optional Mapbox traffic overlay
+    streaming/        street-tile streaming and the tile store
+    render/           Canvas 2D fallback renderer
+    ui/               DOM helpers, labels, search, weather, building panel, input
+    data/routes/      bundled simulated-car routes
+    roads.js, scenery.js, marine-controls.js   lazily loaded chunks
+  classic/            the classic map (flat: context, navigation, terrain-tiles, …)
+  shared/             code both pages use (the WebGL renderer loader)
+tests/                mirrors src/: tests/explorer/<area>/, tests/classic/,
+                      tests/scripts/data/ (Python builders); pages.test.js checks the build
+scripts/
+  data/               Python data builders (street tiles, road/place indexes, marine, textures)
+  browser-checks/     CDP browser checks (check-*-browser.mjs) and the classic golden record
+public/               runtime data and textures (explorer/, data/, textures/)
+docs/                 repository notes (repo-size.md)
+```
+
+Both apps keep their shared state on one `ctx` object, built by
+`createContext()` (`src/explorer/core/context.js`, `src/classic/context.js`),
+and every module function takes `ctx` first. In the explorer, the frame loop,
+street streaming and map taps receive their collaborators in a `systems` table
+built in `main.js`, so tests can observe or replace them.
+
+| Command | What it does |
+| --- | --- |
+| `npm test` | all unit tests (`tests/**/*.test.js`) |
+| `npm run check:<name>` | one browser check, e.g. `check:explorer`, `check:classic`; most need a Chrome debugger and a running preview (see each script's header) |
+| `npm run data:<name> -- <args>` | a Python data builder: `streets`, `roads`, `places`, `marine`, `scene`, `textures` |
+
+`check:classic` compares 53 steps of the classic page with
+`scripts/browser-checks/classic.golden.json`; after an intended change to that
+page, rerun it with `-- --update` and review the diff.
 
 ## Elevation
 
@@ -56,7 +101,7 @@ streaming terrain system; buildings and streets stream independently.
 
 ## Free-roam explorer
 
-The default entry uses `src/explorer/` and `public/explorer/`. To regenerate the street tiles from a Mauritius OSM extract with pyosmium installed, run `python scripts/build_street_tiles.py mauritius.osm.pbf public/explorer/tiles` into an empty output directory. The index records attribution and the input checksum. For a browser interaction check against the production preview, run `node scripts/check-explorer-browser.mjs` with a dedicated headless Chrome debugger on port 9238.
+The default entry uses `src/explorer/` and `public/explorer/`. To regenerate the street tiles from a Mauritius OSM extract with pyosmium installed, run `python scripts/data/build_street_tiles.py mauritius.osm.pbf public/explorer/tiles` into an empty output directory. The index records attribution and the input checksum. For a browser interaction check against the production preview, run `node scripts/browser-checks/check-explorer-browser.mjs` with a dedicated headless Chrome debugger on port 9238.
 
 Street geometry reuses the currently rendered tile footprint while the viewport
 stays inside it at the same detail level; it does not accumulate visited meshes.
@@ -113,15 +158,20 @@ The bundled extracts were built from the **2026-11-15T21:22:28Z** Geofabrik Maur
 
 | File | Responsibility |
 |---|---|
-| `src/main.js` | Scene lifecycle, local/live loading, camera, markers, UI wiring |
-| `src/vector-scene.js` | Label-free coastline, roads, parks, instanced trees, coverage bounds and disposal |
-| `src/data-source.js` | Deadline/cancellation-safe JSON requests and OSM validation |
-| `src/experience.js`, `src/style.css` | Mauritius Life UI and responsive layouts |
-| `src/buildings.js`, `src/materials.js` | Footprint extrusion, batched geometry and illustrated facades |
-| `src/terrain.js`, `src/map-shaders.js` | Live DEM sampling and raster/sea shaders |
-| `src/palettes.js` | Semantic colour and lighting presets |
+| `src/classic/main.js` | Entry: builds the context, wires the controls, opens the first place |
+| `src/classic/context.js` | Shared state, renderer, camera, lights, scene groups, tile and building materials |
+| `src/classic/navigation.js`, `src/classic/tile-math.js` | Opening places (bundled or live), camera framing and limits; tile maths |
+| `src/classic/terrain-tiles.js`, `src/classic/live-buildings.js` | Live raster tiles on DEM terrain; live Overpass buildings |
+| `src/classic/appearance.js`, `src/classic/place-markers.js` | Palettes, shadows, texture atlases; town and building pins |
+| `src/classic/ui-controls.js`, `src/classic/page-ui.js`, `src/classic/loop.js` | Control listeners; status and panels; animation loop |
+| `src/classic/vector-scene.js` | Label-free coastline, roads, parks, instanced trees, coverage bounds and disposal |
+| `src/classic/data-source.js` | Deadline/cancellation-safe JSON requests and OSM validation |
+| `src/classic/experience.js`, `src/classic/style.css` | Mauritius Life UI and responsive layouts |
+| `src/classic/buildings.js`, `src/classic/materials.js` | Footprint extrusion, batched geometry and illustrated facades |
+| `src/classic/terrain.js`, `src/classic/map-shaders.js` | Live DEM sampling and raster/sea shaders |
+| `src/classic/palettes.js` | Semantic colour and lighting presets |
 | `public/data/` | Four bounded town snapshots and main-island coastline, with provenance |
-| `scripts/build-scene-data.py` | Build-only snapshot extraction from a supplied PBF; requires pyosmium |
+| `scripts/data/build-scene-data.py` | Build-only snapshot extraction from a supplied PBF; requires pyosmium |
 
 The snapshot script makes no network requests. It joins coastline segments by OSM node ID and fails rather than bridging an incomplete coast. It does not install tools or publish data. The web app has no new runtime dependency.
 
@@ -147,7 +197,7 @@ Production tests inspect the emitted manifest: optional code must stay outside
 the eager dependency graph, each JS chunk is limited to 500 kB, and combined eager
 JS per entry is guarded at 625 kB so splitting cannot conceal bundle growth.
 With a local production preview and Chrome debugger running, use
-`APP_URL=<preview URL> CHROME_DEBUG_URL=<debugger URL> node scripts/check-lazy-assets-browser.mjs`
+`APP_URL=<preview URL> CHROME_DEBUG_URL=<debugger URL> node scripts/browser-checks/check-lazy-assets-browser.mjs`
 to check network demand, search retry/Escape behavior and classic atlas loading.
 It blocks external fetches and does not measure native-device performance.
 
@@ -201,7 +251,7 @@ Each new model has fewer than 6,000 triangles. Nearby scenery can remain visible
 when street tiles fall back to the overview terrain; whole-island zoom unloads it.
 Search **Le Morne Brabant**, not just **Le Morne** (which retains the village result).
 
-Checks: `npm test`, `npm run build`, and `scripts/check-scenery-browser.mjs` against
+Checks: `npm test`, `npm run build`, and `scripts/browser-checks/check-scenery-browser.mjs` against
 a local preview with `APP_URL` and `CHROME_DEBUG_URL`. The browser check covers all
 five landmarks, search aliases, distant-scene removal, bounded tile cache, the
 Trees & parks toggle, flat fallback, and whole-island cleanup. It writes inspection
@@ -253,7 +303,7 @@ The helper chunk and 1.74 MB name index load only on search/map interaction.
 Selected geometry loads from one of 32 buckets (largest about 91 kB); at most four
 buckets are retained. The existing decoded street-tile cache remains capped at
 48. Run `npm test`, `npm run build`, then
-`node scripts/check-road-browser.mjs` against a production preview on port 4173
+`node scripts/browser-checks/check-road-browser.mjs` against a production preview on port 4173
 and dedicated Chrome debugger on port 9238. `APP_URL`, `CHROME_DEBUG_URL` and
 `ROAD_SCREENSHOT_PREFIX` override those defaults. The browser check blocks
 external provider fetches; native-device performance and live DEM/traffic
@@ -267,10 +317,10 @@ some cars follow bundled OpenStreetMap driving routes calculated by
 
 | Area | Route snapshot |
 | --- | ---: |
-| Port Louis | [3.06 km](src/explorer/port-louis-route.json) |
-| Grand Baie | [643 m](src/explorer/grand-baie-route.json) |
-| Mahébourg | [413 m](src/explorer/mahebourg-route.json) |
-| Tamarin | [751 m](src/explorer/tamarin-route.json) |
+| Port Louis | [3.06 km](src/explorer/data/routes/port-louis-route.json) |
+| Grand Baie | [643 m](src/explorer/data/routes/grand-baie-route.json) |
+| Mahébourg | [413 m](src/explorer/data/routes/mahebourg-route.json) |
+| Tamarin | [751 m](src/explorer/data/routes/tamarin-route.json) |
 
 Routed cars appear only on loaded street tiles. Areas without a bundled route
 retain the original local simulation. The routes and estimated travel times
@@ -306,7 +356,7 @@ Open **Layers & Style → Mapbox traffic · centre tile** in street view. The ov
 Validate coverage with a real token in Port Louis, at Phoenix and on a quieter road. Record non-empty directional features, tile coordinates and fetch times in peak and off-peak periods before advertising local coverage. Inspect opposing carriageways and grade-separated junctions; the overlay uses ground-level ribbons, omits tunnels and does not reconstruct bridge-deck heights.
 
 Offline browser regression: run Vite or a production preview, then run
-`APP_URL=<local URL> CHROME_DEBUG_URL=<local Chrome debugger URL> EXPECT_TRAFFIC_TOKEN=0 node scripts/check-traffic-browser.mjs`
+`APP_URL=<local URL> CHROME_DEBUG_URL=<local Chrome debugger URL> EXPECT_TRAFFIC_TOKEN=0 node scripts/browser-checks/check-traffic-browser.mjs`
 for a build without a default token. Omit `EXPECT_TRAFFIC_TOKEN=0` for a
 `VITE_MAPBOX_PUBLIC_TOKEN=pk.fixture` build. Both modes exercise runtime token
 application, replacement, clearing and the traffic lifecycle with fixture tokens.

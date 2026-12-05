@@ -63,8 +63,8 @@ have been copied**, and no redistribution license for those maps is assumed.
 Python 3 standard library only, from the repository root; no automatic downloads:
 
 ```sh
-rtk python3 scripts/build-marine-data.py public/explorer/marine/source-overpass.json public/explorer/marine/index.json --places public/explorer/places.json
-rtk proxy node --test tests/explorer-marine-data.test.js
+rtk python3 scripts/data/build-marine-data.py public/explorer/marine/source-overpass.json public/explorer/marine/index.json --places public/explorer/places.json
+rtk proxy node --test tests/scripts/data/marine-data.test.js
 ```
 
 The importer preserves closed way/member rings and their holes. Unordered or

@@ -1,4 +1,4 @@
-import {normalize} from './search.js';
+import {normalize} from './ui/search.js';
 
 const words=value=>typeof value==='string'?normalize(value).split(' ').filter(Boolean):[];
 const compare=(a,b)=>a<b?-1:a>b?1:0;
