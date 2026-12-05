@@ -330,3 +330,12 @@ also shows its moved `../../src` import resolves. `build-road-index.py
 `pyosmium`, which isn't installed here; at baseline they fail the same way
 (`No module named 'osmium'`). `generate_textures.py` needs Pillow/numpy and
 was not run, so that it doesn't overwrite the committed textures.
+
+## Phase 5: repository size
+
+Written up in [`docs/repo-size.md`](docs/repo-size.md): largest paths (raw and
+packed history), clone and checkout cost, options for the tiles (keep / generate
+in CI / Release asset) and for `.agents/`+`.codex/` (keep / untrack / separate
+repo), and whether a history rewrite is needed (not recommended at 11 MiB;
+it would only shrink full clones). Nothing was untracked, moved or rewritten;
+the tiles are untouched.
