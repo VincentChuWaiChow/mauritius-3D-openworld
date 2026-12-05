@@ -143,6 +143,6 @@ export async function createContext() {
   ctx.popover = document.querySelector('#placePopover');
   ctx.placeMarkers = [];
   ctx.projectedMarker = new THREE.Vector3();
-  ctx.clock = new THREE.Clock();
+  ctx.timer = new THREE.Timer();
   return ctx;
 }

@@ -3,7 +3,7 @@ import { constrainCamera } from './navigation.js';
 import { updatePlaceMarkers } from './place-markers.js';
 export function animate(ctx) {
   requestAnimationFrame(() => animate(ctx));
-  const delta = Math.min(ctx.clock.getDelta(), 0.05);
+  const delta = Math.min(ctx.timer.update().getDelta(), 0.05);
   if (document.hidden) return;
   if (ctx.controls.enableDamping) ctx.oceanTime.value += delta;
   ctx.controls.update();
