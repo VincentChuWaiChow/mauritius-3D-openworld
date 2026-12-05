@@ -1,7 +1,8 @@
 // Characterisation check for the classic page (classic.html). It drives every
 // control and records what the page shows after each step: the dev-only
 // window.__world state (camera, target, zoom, coverage, mode, buildings, draw
-// calls) and the DOM (status, panels, pins, palette and ARIA state). The record
+// calls), the DOM (status, panels, pins, palette and ARIA state) and the
+// computed style of a few page elements. The record
 // is compared with classic.golden.json; run with --update to rewrite it.
 // External requests are intercepted: first every one fails (the offline path),
 // then OSM raster tiles, Terrarium DEM tiles and Overpass are answered with
@@ -78,6 +79,8 @@ const snapshot=`(()=>{const q=s=>document.querySelector(s),pressed=s=>[...docume
  panels:['layers','help'].map(n=>[q('#'+n+'Panel').hidden,q('#'+n+'Toggle').getAttribute('aria-expanded')]),
  focus:document.activeElement?.id||document.activeElement?.tagName,tilt:q('#tilt').getAttribute('aria-pressed'),
  markersHidden:q('#markersLayer').hidden,popover:[q('#placePopover').hidden,q('#placePopover').textContent],
+ style:['#status','#layersPanel','#placeName','#zoomIn','#markersLayer'].map(sel=>{const c=getComputedStyle(q(sel));
+  return [c.position,c.display,c.fontSize,c.fontFamily,c.color,c.backgroundColor,c.borderRadius,c.top,c.left,c.zIndex];}),
  pins:[...q('#markersLayer').children].map(b=>[b.className,b.getAttribute('aria-label'),b.hidden,b.hidden?'':b.style.transform])};})()`;
 async function step(name){
  record.push({step:name,...round(await ev(snapshot))});

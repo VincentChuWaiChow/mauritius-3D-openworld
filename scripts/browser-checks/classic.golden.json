@@ -71,6 +71,68 @@
    true,
    ""
   ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
   "pins": [
    [
     "placePin",
@@ -193,6 +255,68 @@
   "popover": [
    true,
    ""
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
   ],
   "pins": [
    [
@@ -317,6 +441,68 @@
    true,
    ""
   ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
   "pins": [
    [
     "placePin",
@@ -439,6 +625,68 @@
   "popover": [
    true,
    ""
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
   ],
   "pins": [
    [
@@ -563,6 +811,68 @@
    true,
    ""
   ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(228, 243, 232)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(228, 243, 232)",
+    "rgb(17, 42, 53)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(228, 243, 232)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(228, 243, 232)",
+    "rgb(27, 55, 65)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(228, 243, 232)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
   "pins": [
    [
     "placePin",
@@ -686,6 +996,68 @@
    true,
    ""
   ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
   "pins": [
    [
     "placePin",
@@ -807,6 +1179,68 @@
    true,
    ""
   ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
   "pins": [
    [
     "placePin townPin",
@@ -905,6 +1339,68 @@
   "popover": [
    true,
    ""
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
   ],
   "pins": [
    [
@@ -1029,6 +1525,68 @@
    true,
    ""
   ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
   "pins": [
    [
     "placePin",
@@ -1151,6 +1709,68 @@
   "popover": [
    false,
    "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
   ],
   "pins": [
    [
@@ -1275,6 +1895,68 @@
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
   ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
   "pins": [
    [
     "placePin",
@@ -1397,6 +2079,68 @@
   "popover": [
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
   ],
   "pins": [
    [
@@ -1521,6 +2265,68 @@
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
   ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
   "pins": [
    [
     "placePin",
@@ -1643,6 +2449,68 @@
   "popover": [
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
   ],
   "pins": [
    [
@@ -1767,6 +2635,68 @@
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
   ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
   "pins": [
    [
     "placePin",
@@ -1889,6 +2819,68 @@
   "popover": [
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
   ],
   "pins": [
    [
@@ -2013,6 +3005,68 @@
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
   ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
   "pins": [
    [
     "placePin",
@@ -2135,6 +3189,68 @@
   "popover": [
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
   ],
   "pins": [
    [
@@ -2259,6 +3375,68 @@
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
   ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
   "pins": [
    [
     "placePin",
@@ -2381,6 +3559,68 @@
   "popover": [
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
   ],
   "pins": [
    [
@@ -2505,6 +3745,68 @@
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
   ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
   "pins": [
    [
     "placePin",
@@ -2627,6 +3929,68 @@
   "popover": [
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
   ],
   "pins": [
    [
@@ -2751,6 +4115,68 @@
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
   ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
   "pins": [
    [
     "placePin",
@@ -2873,6 +4299,68 @@
   "popover": [
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "866px",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
   ],
   "pins": [
    [
@@ -2997,6 +4485,68 @@
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
   ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
   "pins": [
    [
     "placePin",
@@ -3119,6 +4669,68 @@
   "popover": [
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
   ],
   "pins": [
    [
@@ -3243,6 +4855,68 @@
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
   ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
   "pins": [
    [
     "placePin",
@@ -3365,6 +5039,68 @@
   "popover": [
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(228, 243, 232)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(228, 243, 232)",
+    "rgb(17, 42, 53)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(228, 243, 232)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(228, 243, 232)",
+    "rgb(27, 55, 65)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(228, 243, 232)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
   ],
   "pins": [
    [
@@ -3489,6 +5225,68 @@
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
   ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
   "pins": [
    [
     "placePin",
@@ -3611,6 +5409,68 @@
   "popover": [
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
   ],
   "pins": [
    [
@@ -3735,6 +5595,68 @@
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
   ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
   "pins": [
    [
     "placePin",
@@ -3850,6 +5772,68 @@
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
   ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
   "pins": [
    [
     "placePin townPin",
@@ -3948,6 +5932,68 @@
   "popover": [
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
   ],
   "pins": [
    [
@@ -4072,6 +6118,68 @@
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
   ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
   "pins": [
    [
     "placePin",
@@ -4193,6 +6301,68 @@
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
   ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
   "pins": [
    [
     "placePin townPin",
@@ -4290,6 +6460,68 @@
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
   ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
   "pins": []
  },
  {
@@ -4361,6 +6593,68 @@
   "popover": [
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
   ],
   "pins": []
  },
@@ -4434,6 +6728,68 @@
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
   ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
   "pins": []
  },
  {
@@ -4505,6 +6861,68 @@
   "popover": [
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
   ],
   "pins": []
  },
@@ -4578,6 +6996,68 @@
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
   ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
   "pins": []
  },
  {
@@ -4649,6 +7129,68 @@
   "popover": [
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
   ],
   "pins": [
    [
@@ -4771,6 +7313,68 @@
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
   ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
   "pins": [
    [
     "placePin",
@@ -4891,6 +7495,68 @@
   "popover": [
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
   ],
   "pins": [
    [
@@ -5013,6 +7679,68 @@
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
   ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
   "pins": [
    [
     "placePin",
@@ -5133,6 +7861,68 @@
   "popover": [
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
   ],
   "pins": [
    [
@@ -5255,6 +8045,68 @@
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
   ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
   "pins": [
    [
     "placePin",
@@ -5375,6 +8227,68 @@
   "popover": [
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
   ],
   "pins": [
    [
@@ -5497,6 +8411,68 @@
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
   ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
   "pins": [
    [
     "placePin",
@@ -5617,6 +8593,68 @@
   "popover": [
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
   ],
   "pins": [
    [
@@ -5739,6 +8777,68 @@
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
   ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
   "pins": []
  },
  {
@@ -5810,6 +8910,68 @@
   "popover": [
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
   ],
   "pins": [
    [
@@ -5926,6 +9088,68 @@
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
   ],
+  "style": [
+   [
+    "static",
+    "block",
+    "12px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "20px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "118px",
+    "auto",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "42px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
+  ],
   "pins": [
    [
     "placePin",
@@ -6034,6 +9258,68 @@
   "popover": [
    true,
    "Shopping Centre Astrolabe · OpenStreetMap place"
+  ],
+  "style": [
+   [
+    "static",
+    "block",
+    "11px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "15px",
+    "7"
+   ],
+   [
+    "fixed",
+    "none",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgb(250, 250, 242)",
+    "18px",
+    "89px",
+    "12px",
+    "15"
+   ],
+   [
+    "static",
+    "inline",
+    "30px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "static",
+    "grid",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(80, 121, 99)",
+    "rgba(0, 0, 0, 0)",
+    "12px",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   [
+    "fixed",
+    "block",
+    "16px",
+    "\"Avenir Next\", Avenir, \"Segoe UI\", sans-serif",
+    "rgb(36, 78, 67)",
+    "rgba(0, 0, 0, 0)",
+    "0px",
+    "0px",
+    "0px",
+    "4"
+   ]
   ],
   "pins": [
    [
