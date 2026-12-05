@@ -73,7 +73,7 @@ test('Port Louis rendered road triangles and full decorative crowns clear all lo
  }
  assert.equal(collisions,0,'No positive-area road/casing triangle may intrude into a loaded footprint');
  const source=readFileSync(new URL('../src/explorer/app.js',import.meta.url),'utf8');
- const start=source.indexOf(' // Ornamental roadside trees:'),end=source.indexOf(' for(const b of buildingHits.filter',start);
+ const start=source.indexOf(' // Ornamental roadside trees:'),end=source.indexOf(' for(const b of ctx.buildingHits.filter',start);
  const data=JSON.parse(readFileSync(new URL('../public/explorer/mauritius-osm.json',import.meta.url)));
  const planted=[],capture=(kind,_g,x,z,size)=>planted.push({x,z,radius:(kind==='palm'?1.5:.85)*size});
  const scope={region:{roads},streetLayout:layout,roadStyle,fromGeo:project,

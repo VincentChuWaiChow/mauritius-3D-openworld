@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 const source=readFileSync(new URL('../src/explorer/app.js',import.meta.url),'utf8');
 test('production decorative tree placement consults full-canopy street clearance',()=>{
- const start=source.indexOf(' // Ornamental roadside trees:'),end=source.indexOf(' for(const b of buildingHits.filter',start);
+ const start=source.indexOf(' // Ornamental roadside trees:'),end=source.indexOf(' for(const b of ctx.buildingHits.filter',start);
  assert(start>=0&&end>start);
  const planted=[],checked=[];
  runInNewContext(source.slice(start,end),{

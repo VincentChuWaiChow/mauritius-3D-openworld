@@ -4,6 +4,8 @@ import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 
 const source=readFileSync(new URL('../src/explorer/app.js',import.meta.url),'utf8');
+// app.js keeps shared state on ctx; the sandbox stands in for it.
+const asContext=scope=>Object.assign(scope,{ctx:scope,markDirty(){scope.dirty=true;}});
 // Exercise the production listener, not a second implementation of the race.
 function taps(){
  let resolve;
@@ -13,6 +15,7 @@ function taps(){
   pointer:{set(){}},raycaster:{setFromCamera(){}},camera:{},root:{updateMatrixWorld(){}},groups:{buildings:{visible:false}},
   loadRoadData:()=>ready,pickVisibleRoad:x=>({road:x}),
   selectRoad:x=>{scope.roadTapVersion++;scope.roadSelectionVersion++;selected.push(x);}};
+ asContext(scope);
  const body=source.match(/addEventListener\('pointerup',async e=>\{([\s\S]*?)\n \}\);/)?.[1];
  assert(body,'Production tap listener found');
  const handler=runInNewContext('(async e=>{'+body+'})',scope);

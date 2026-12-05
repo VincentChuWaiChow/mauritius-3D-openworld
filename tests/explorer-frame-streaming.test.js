@@ -9,6 +9,8 @@ import {nearbyCarRoads,routedFleet} from '../src/explorer/simulated-traffic.js';
 import {project,unproject} from '../src/explorer/geo.js';
 
 const source=readFileSync(new URL('../src/explorer/app.js',import.meta.url),'utf8');
+// app.js keeps shared state on ctx; the sandbox stands in for it.
+const asContext=scope=>Object.assign(scope,{ctx:scope,markDirty(){scope.dirty=true;}});
 function production(start,end){
  const a=source.indexOf(start),b=source.indexOf(end,a);
  assert(a>=0&&b>a,'Production function boundaries found');
@@ -22,7 +24,7 @@ const loadRoads=async keys=>keys.map(key=>{
 function streaming(){
  const reads=[],builds=[],root=new THREE.Group(),nodes=new Map();
  let keys=['A','B','C'],height=40,load=async ks=>ks.map(()=>({roads:[],buildings:[]}));
- const scope=createContext({THREE,createStreetLayout,roadStyle,nearbyCarRoads,routedFleet,AbortController,Set,performance,root,markers:[],cars:[],buildingHits:[],cpuFaces:[],
+ const scope=asContext(createContext({THREE,createStreetLayout,roadStyle,nearbyCarRoads,routedFleet,AbortController,Set,performance,root,markers:[],cars:[],buildingHits:[],cpuFaces:[],
   groups:{},selectedBuilding:null,renderedStreet:null,localTraffic:null,sceneryKey:'',current:emptyRegion,overviewMode:false,
   roamingRegion:null,streetRequest:null,roamKey:'',roamGeneration:0,demActive:false,demToken:0,surface:null,
   tileIndex:new Set(keys),terrainMeshes:null,roadTapVersion:0,roadPickPaths:[],selectedRoad:null,trafficLines:[],
@@ -34,13 +36,13 @@ function streaming(){
   document:{querySelectorAll:()=>[]},
   $:id=>{if(!nodes.has(id))nodes.set(id,{checked:true,hidden:true});return nodes.get(id);},
   tileStore:{read:(ks,signal)=>{reads.push({keys:[...ks],signal});return load(ks,signal);}}
- });
+ }));
  scope.group=name=>{const g=new THREE.Group();g.name=name;root.add(g);scope.groups[name]=g;return g;};
  runInContext(production('function clearWorld(){','function inPolygon('),scope);
  runInContext(production('function buildWorld(','// Geometry is imported'),scope);
  const build=scope.buildWorld;
  scope.buildWorld=(region,overview=false)=>{builds.push({region,overview});build(region,overview);};
- runInContext(production('async function trackDetail(){','let searchLocation='),scope);
+ runInContext(production('async function trackDetail(){','function setupSearch(){'),scope);
  return {scope,reads,builds,track:()=>scope.trackDetail(),
   set keys(v){keys=v;},set view(v){height=v;},set load(v){load=v;}};
 }
@@ -159,8 +161,8 @@ test('wide tilted orthographic views fit foreground and distant land without cha
  const camera=new THREE.OrthographicCamera(-100,100,80,-80,.1,22000);
  camera.position.set(0,230*vertical,230*horizontal);camera.lookAt(0,0,0);camera.updateMatrixWorld();
  let span=15500;
- const scope=createContext({camera,cameraOffset:new THREE.Vector3(),BASE_CAMERA_FAR:22000,
-  controls:{target:new THREE.Vector3()},view:()=>span,dirty:false});
+ const scope=asContext(createContext({camera,cameraOffset:new THREE.Vector3(),BASE_CAMERA_FAR:22000,
+  controls:{target:new THREE.Vector3()},view:()=>span,dirty:false}));
  runInContext(production('function fitCameraDepth(','function queueZoom('),scope);
  camera.top=span/2;camera.bottom=-span/2;camera.updateProjectionMatrix();
  const samples=[-1,1].map(sign=>new THREE.Vector3(0,0,sign*.45*span/vertical));
@@ -189,12 +191,12 @@ test('tick refreshes camera matrices before every screen-space consumer without 
   const point=new THREE.Vector3(45,4,-30),actual=point.clone().project(camera),expected=point.project(independent);
   assert.ok(actual.distanceTo(expected)*1440<1e-6,name+' uses current matrices');observed.push(name);
  };
- const scope=createContext({camera,cameraOffset:new THREE.Vector3(),BASE_CAMERA_FAR:22000,controls,requestAnimationFrame(){},document:{hidden:false},previousFrame:0,
+ const scope=asContext(createContext({camera,cameraOffset:new THREE.Vector3(),BASE_CAMERA_FAR:22000,controls,requestAnimationFrame(){},document:{hidden:false},previousFrame:0,
   motionTime:0,reducedMotion:{matches:false},marineControls:null,followSun(){},animateCars(){},
   animation:null,desiredView:null,held:new Set(),groundY:()=>0,dirty:true,lastCheck:Infinity,
   groups:{},scene:new THREE.Scene(),software:false,overviewMode:false,lastRender:0,demActive:false,surface:null,view:()=>40,
   updateRoadHover:()=>check('hover'),updateRoadLocator:()=>check('locator'),
-  animateScenery(){},drawWeather:()=>check('weather'),renderer:{render:()=>check('render')},updateLabels(){}});
+  animateScenery(){},drawWeather:()=>check('weather'),renderer:{render:()=>check('render')},updateLabels(){}}));
  runInContext(production('function fitCameraDepth(','function queueZoom('),scope);
  runInContext(production('function tick(time){','async function init()'),scope);
  for(const time of [16,32,48])scope.tick(time);

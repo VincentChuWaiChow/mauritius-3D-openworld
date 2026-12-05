@@ -6,6 +6,8 @@ import * as THREE from 'three';
 import * as sceneryModule from '../src/explorer/scenery.js';
 
 const source=readFileSync(new URL('../src/explorer/app.js',import.meta.url),'utf8');
+// app.js keeps shared state on ctx; the sandbox stands in for it.
+const asContext=scope=>Object.assign(scope,{ctx:scope,markDirty(){scope.dirty=true;}});
 function production(start,end){
  const a=source.indexOf(start),b=source.indexOf(end,a);
  assert(a>=0&&b>a,'Production function boundaries found');return source.slice(a,b);
@@ -23,7 +25,7 @@ function frames(){
  curve.getPoint=(t,target)=>{samples.push({kind:'point',target});return samplePoint(t,target);};
  curve.getTangent=(t,target)=>{samples.push({kind:'tangent',target});return sampleTangent(t,target);};
  let renders=0;
- const scope=createContext({THREE,camera,cameraOffset:new THREE.Vector3(),BASE_CAMERA_FAR:22000,scene,sun,reducedMotion,document:{hidden:false},
+ const scope=asContext(createContext({THREE,camera,cameraOffset:new THREE.Vector3(),BASE_CAMERA_FAR:22000,scene,sun,reducedMotion,document:{hidden:false},
   controls:{target:new THREE.Vector3(),autoRotate:false,update(){}},
   requestAnimationFrame(){},previousFrame:null,motionTime:0,lastCarTime:-Infinity,
   carPoint:new THREE.Vector3(),carTangent:new THREE.Vector3(),sunShift:new THREE.Vector3(),
@@ -31,7 +33,7 @@ function frames(){
   groups:{traffic:{visible:true}},cars:[car],software:false,overviewMode:false,lastRender:0,
   demActive:false,surface:null,marineControls:null,host:{clientHeight:900},view:()=>40,updateRoadHover(){},updateRoadLocator(){},
   animateScenery:time=>times.push(time),drawWeather(){},updateLabels(){},
-  renderer:{render:()=>{renders++;}},clearRoadHover(){},updateTraffic(){}});
+  renderer:{render:()=>{renders++;}},clearRoadHover(){},updateTraffic(){}}));
  // New helpers are optional here so RED diagnoses original behavior, not missing names.
  if(source.includes('function animateCars('))runInContext(production('function animateCars(','function followSun('),scope);
  if(source.includes('function followSun('))runInContext(production('function followSun(','function tick('),scope);
@@ -146,11 +148,11 @@ test('overview-to-street entry fits shadow depth before any focus translation',(
 function waterfall(){
  const root=new THREE.Group(),reducedMotion={matches:false};
  const site={id:'waterfall',center:[0,0],scenery:'waterfall'};
- const scope=createContext({THREE,root,reducedMotion,matchMedia:()=>reducedMotion,software:false,dirty:false,
+ const scope=asContext(createContext({THREE,root,reducedMotion,matchMedia:()=>reducedMotion,software:false,dirty:false,
   groups:{},sceneryModule,sceneryLoading:null,sceneryKey:'',demActive:false,overviewMode:false,
   nearbyLandmarks:()=>[site],controls:{target:new THREE.Vector3()},view:()=>50,groundY:()=>0,
   fromGeo:()=>new THREE.Vector3(),sceneryPlacement:()=>p=>p,
-  materialFor:(_,color)=>new THREE.MeshStandardMaterial({color}),collectFaces(){}});
+  materialFor:(_,color)=>new THREE.MeshStandardMaterial({color}),collectFaces(){}}));
  scope.group=name=>{const g=new THREE.Group();g.name=name;root.add(g);scope.groups[name]=g;return g;};
  scope.tri=(g,color,a,b,c)=>{
   g.userData.buckets??=new Map();if(!g.userData.buckets.has(color))g.userData.buckets.set(color,[]);
@@ -185,7 +187,7 @@ test('a failed texture detaches only its current material maps and retains solid
  const failedMat=new THREE.MeshStandardMaterial({color:'#c19a62',map:failed});
  const goodMat=new THREE.MeshStandardMaterial({color:'#aabbcc',map:good});
  const geometry=new THREE.BoxGeometry();root.add(new THREE.Mesh(geometry,failedMat),new THREE.Mesh(geometry,goodMat));
- const scope=createContext({root});
+ const scope=asContext(createContext({root}));
  if(source.includes('function failedTexture('))runInContext(production('function failedTexture(','function textureFor('),scope);
  else scope.failedTexture=()=>{};
  const version=failedMat.version;scope.failedTexture(failed);

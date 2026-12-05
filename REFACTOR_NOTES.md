@@ -96,3 +96,40 @@ the module-level variables as bare globals:
 
 `tests/pages.test.js` names `src/explorer/roads.js`, `src/explorer/scenery.js`
 and `src/explorer/marine-controls.js` by path.
+
+## Owner decisions taken during the refactor (5 Dec 2026)
+
+1. The 29 source-text tests are converted to import the new modules; every
+   assertion keeps its inputs and expected values. Production code gains the
+   seams those tests need (see Phase 2).
+2. `src/explorer/roads.js`, `scenery.js` and `marine-controls.js` stay where they
+   are, so `tests/pages.test.js` is untouched.
+3. `.agents/` and `.codex/` stay tracked; the options are written up for later.
+4. Work is pushed to `claude/eloquent-gauss-ywriql` at the end (no PR).
+5. The closeup test's regex is updated to the `ctx` call form, with the same meaning.
+
+## Phase 1: shared state on `ctx`
+
+- New `src/explorer/core/context.js`: `createContext()` builds every value
+  `app.js` used to keep in module-level `let`/`const` (scene, camera, root,
+  renderer, groups, cars, markers, buildingHits, road/traffic/streaming state, …)
+  with the same initial values, plus `markDirty()`.
+- `app.js` was rewritten mechanically with a scope-aware AST pass (not
+  committed: it lived in the session scratchpad and used Vite's bundled parser).
+  It rewrote 808 references to `ctx.<name>` and turned the 28 `dirty=true`
+  writes into `ctx.markDirty()`. A follow-up pass confirmed that every
+  remaining unresolved identifier is a browser global.
+- Two locals named `ctx` were renamed so they don't shadow the context:
+  `softwareRender`'s 2D context is now `g2d`; `init`'s fallback canvas context is
+  `context2d` (the renderer still exposes it as `renderer.ctx`).
+- `$('labels-check').onchange=()=>dirty=true` returned `true`; its replacement
+  `()=>ctx.markDirty()` returns `undefined`. For an `onchange` property only a
+  `false` return changes anything, so the behaviour is the same.
+- Tests: the vm sandboxes in 5 files now also act as `ctx` (`asContext`), and two
+  boundary markers follow moved text. No assertion changed.
+- **Cost:** the explorer entry chunk grew from 71,796 B to 80,075 B (up-front 260,255 → 268,534 B)
+  (gzip +1 kB), because a minifier can shorten local names but not property names
+  such as `ctx.buildingHits`. Up-front JS is still far below the 625 kB budget.
+- Checked: `npm test` 194/194; build clean; browser checks as baseline
+  (8 pass; `check-car-visibility` failed on the same `>=24` pixel assertion
+  as its first baseline run).
