@@ -113,7 +113,12 @@ The bundled extracts were built from the **2026-11-15T21:22:28Z** Geofabrik Maur
 
 | File | Responsibility |
 |---|---|
-| `src/classic/main.js` | Scene lifecycle, local/live loading, camera, markers, UI wiring |
+| `src/classic/main.js` | Entry: builds the context, wires the controls, opens the first place |
+| `src/classic/context.js` | Shared state, renderer, camera, lights, scene groups, tile and building materials |
+| `src/classic/navigation.js`, `src/classic/tile-math.js` | Opening places (bundled or live), camera framing and limits; tile maths |
+| `src/classic/terrain-tiles.js`, `src/classic/live-buildings.js` | Live raster tiles on DEM terrain; live Overpass buildings |
+| `src/classic/appearance.js`, `src/classic/place-markers.js` | Palettes, shadows, texture atlases; town and building pins |
+| `src/classic/ui-controls.js`, `src/classic/page-ui.js`, `src/classic/loop.js` | Control listeners; status and panels; animation loop |
 | `src/classic/vector-scene.js` | Label-free coastline, roads, parks, instanced trees, coverage bounds and disposal |
 | `src/classic/data-source.js` | Deadline/cancellation-safe JSON requests and OSM validation |
 | `src/classic/experience.js`, `src/classic/style.css` | Mauritius Life UI and responsive layouts |

@@ -339,3 +339,78 @@ in CI / Release asset) and for `.agents/`+`.codex/` (keep / untrack / separate
 repo), and whether a history rewrite is needed (not recommended at 11 MiB;
 it would only shrink full clones). Nothing was untracked, moved or rewritten;
 the tiles are untouched.
+
+## Classic `main.js` split (owner decision: "split, add tests first")
+
+`src/classic/main.js` was 768 lines, the only `src/` file over ~300. The owner
+chose to split it after adding tests.
+
+**Tests first.** The module couldn't be imported in Node (top-level `await`,
+DOM work at load), so its helpers had no unit tests. The first commit
+(`f9f8759`, strengthened in `105301a`) adds a characterisation check,
+`scripts/browser-checks/check-classic-browser.mjs` (`npm run check:classic`).
+It drives the unchanged page through 53 steps and compares each step's
+observable state with `classic.golden.json`:
+
+- `window.__world.state`: camera, target, zoom, heading, coverage, mode,
+  buildings, draw calls
+- DOM state: status, place text, panels and focus, pins with screen positions,
+  popover, palette, legend, ARIA
+- computed styles of five elements
+
+External requests are intercepted. First they all fail (the offline live
+path). Then OSM raster tiles, Terrarium DEM tiles and Overpass are answered
+with fixtures the script generates, so the live tile, terrain, relief,
+shadow-receiver and building code also runs. The golden was recorded from the
+original code, and the check is deterministic (3 identical runs). Mutation
+checks that it failed on:
+
+- town frame factor `.60` → `.61`
+- a dropped legend update
+- dropped `mapCenter` updates
+- a missing stylesheet import
+
+**Split.** Same method as the explorer (scratchpad tools, not committed):
+
+1. Three arrow helpers became function declarations (`setStatus`,
+   `reportState`, `sampleGround`). `createBuildingBatches` now receives
+   `(lat, lon) => sampleGround(ctx, lat, lon)`.
+2. 378 references to 52 module-level bindings became `ctx.<name>`, and 26
+   functions gained a leading `ctx` parameter.
+3. The top-level setup statements became `createContext()`, with the same
+   statements in the same order (`let x = v` → `ctx.x = v`). The listener
+   block became `setupControls(ctx)`, the DEV hook `exposeDevState(ctx)`.
+   `requestAnimationFrame(animate)` is now `requestAnimationFrame(() => animate(ctx))`.
+   `new THREE.Clock()` now runs in `createContext` rather than after listener
+   setup; the constructor has no side effects other than its deprecation warning.
+4. Split by plan into `context.js` (148 lines), `navigation.js`,
+   `terrain-tiles.js`, `ui-controls.js`, `appearance.js`, `place-markers.js`,
+   `live-buildings.js`, `page-ui.js`, `loop.js` and `tile-math.js`.
+   `main.js` is 14 lines and only wires.
+
+The splitter dropped the side-effect `import './style.css'`, and the check at
+that point didn't look at styles. It was found by reading the output, restored
+as `main.js`'s last import (where it was), and the check now probes styles.
+The explorer was not affected: `app.js` had no side-effect imports, and
+`index.html` links its stylesheet.
+
+Verified at each stage:
+
+- The single-file ctx version passed all 53 steps before the split.
+- The split version passes all 53 steps.
+- All 53 per-step screenshots are byte-identical to the original's
+  (headless Chromium, SwiftShader).
+- `check-lazy-assets` and `check-hmr` pass.
+
+New unit tests in `tests/classic/tile-math.test.js` (4) compare `lon2tile`/`lat2tile`
+with `terrain.js`'s fractional tile functions for every destination, and
+`inverseProject` with `projectLocal`. The other new modules can't be imported
+in Node because `materials.js` reads `import.meta.env` at load. The PCF
+regex in `tests/classic/shaders.test.js` now reads `context.js`, where the
+renderer is configured.
+
+Noticed, not changed: `tile2lon` and `tile2lat` were never called in the
+original `main.js`; they remain, unexported, in `tile-math.js`.
+
+Cost: classic up front 265,825 → 270,163 B (property names aren't minified).
+`npm test` 198/198; build clean.
