@@ -6,19 +6,40 @@ body{font:13px system-ui,sans-serif;background:#86c4cf;color:var(--ink)}
 #map canvas{display:block;width:100%;height:100%;cursor:grab}
 #map canvas:active{cursor:grabbing}
 #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.town{position:absolute;left:0;top:0;white-space:nowrap;font-weight:600;font-size:11px;color:var(--ink);text-shadow:0 0 3px var(--cream),0 0 3px var(--cream);line-height:1.2;margin:-.6em 0 0 -2.5px}
-.town::before{content:'';display:inline-block;width:5px;height:5px;margin-right:4px;border-radius:50%;background:var(--ink);vertical-align:middle}
+.town{position:absolute;left:0;top:0;display:flex;align-items:flex-start;gap:4px;font-weight:600;font-size:11px;color:var(--ink);text-shadow:0 0 3px var(--cream),0 0 3px var(--cream);line-height:1.2;margin:-.6em 0 0 -2.5px}
+.town[hidden]{display:none}
+.town::before{content:'';flex:none;width:5px;height:5px;margin-top:calc(.6em - 2.5px);border-radius:50%;background:var(--ink)}
+/* Names may wrap only where the script sets a max-width, near the right edge.
+   Flipped names sit left of their dot. */
+.town.flip{flex-direction:row-reverse;text-align:right;translate:calc(5px - 100%) 0}
 .town.city{font-size:13px;font-weight:700}
-.card{position:absolute;left:16px;top:16px;max-width:300px;padding:12px 14px;border-radius:12px;background:var(--cream);box-shadow:0 4px 18px #0002}
-.card h1{margin:0 0 4px;font-size:20px}
+.card{position:absolute;left:16px;top:16px;width:300px;padding:12px 14px;border-radius:12px;background:var(--cream);box-shadow:0 4px 18px #0002;accent-color:var(--ink)}
+.card h1{margin:0 0 6px;font-size:20px}
 .card p{margin:0 0 8px;line-height:1.4}
-.card button{font:inherit;border:1px solid var(--ink);border-radius:8px;background:none;color:inherit;padding:3px 10px;cursor:pointer}
-.legend{display:flex;gap:10px;margin:0 0 8px;padding:0;list-style:none}
+.card details{margin:0 0 8px}
+.card summary{cursor:pointer;font-weight:600;margin:0 0 4px}
+.card details:not([open]) summary{margin:0}
+/* The road legend and the painted caption swap in one line, so the card keeps its height. */
+.key{height:20px;margin:0 0 6px}
+.legend{display:flex;gap:12px;margin:0;padding:0;list-style:none;line-height:20px}
 .legend[hidden]{display:none}
-.legend i{display:inline-block;width:14px;height:3px;margin-right:4px;vertical-align:middle}
+.legend i{display:inline-block;width:16px;margin-right:5px;vertical-align:middle;border-radius:2px}
+.legend .trunk{height:3px;background:#b8471f}
+.legend .primary{height:2px;background:#b9770e}
+.legend .secondary{height:1px;background:#7d8f6a}
+.card .painted-key{margin:0;font-size:12px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toggle{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-weight:600;cursor:pointer}
+.toggle input{margin:0}
+.actions{display:flex;gap:8px}
+.card button,.actions a{font:inherit;line-height:1.4;border:1px solid var(--ink);border-radius:8px;background:none;color:var(--ink);padding:3px 10px;cursor:pointer;text-decoration:none}
+.card button:hover,.actions a:hover{background:#21483d14}
+.card :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (max-width:600px){
+  .card{left:8px;right:8px;top:8px;width:auto;padding:10px 12px}
+  .card h1{font-size:18px;margin:0 0 4px}
+}
 #status{position:absolute;inset:auto 16px 48px;text-align:center;font-weight:600}
 #status.error{color:#9b2c1f}
 .credit{position:absolute;right:8px;bottom:6px;padding:2px 6px;border-radius:6px;background:#fffef8cc;font-size:11px}
 .credit a{color:inherit}
-.toggle{display:block;margin:0 0 4px;font-weight:600;cursor:pointer}
 .card .note{font-size:11px;opacity:.8}

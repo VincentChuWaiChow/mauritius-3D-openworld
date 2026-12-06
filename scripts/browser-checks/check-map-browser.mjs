@@ -1,5 +1,6 @@
 // The flat map page draws the OSM island, its roads and town labels, zooms about
 // the cursor and pinch-zooms about two fingers; the painted layer lines up with it.
+// On a phone the card folds and no town label ends up under it or off the screen.
 // With SCREENSHOT_DIR set it also saves the whole-island frames.
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
@@ -27,7 +28,7 @@ const labelAt=name=>ev(`(()=>{const e=[...document.querySelectorAll('.town')].fi
 const colours=shot=>ev(`(async()=>{
  const image=new Image();image.src='data:image/png;base64,${shot}';await image.decode();
  const c=new OffscreenCanvas(image.width,image.height),g=c.getContext('2d');g.drawImage(image,0,0);
- const d=g.getImageData(0,0,c.width,c.height).data,want={land:[214,228,173],ocean:[134,196,207],trunk:[222,108,58]},n={land:0,ocean:0,trunk:0};
+ const d=g.getImageData(0,0,c.width,c.height).data,want={land:[214,228,173],ocean:[134,196,207],trunk:[184,71,31]},n={land:0,ocean:0,trunk:0};
  for(let i=0;i<d.length;i+=4)for(const k in want)if(Math.abs(d[i]-want[k][0])+Math.abs(d[i+1]-want[k][1])+Math.abs(d[i+2]-want[k][2])<30)n[k]++;
  for(const k in n)n[k]/=d.length/4;return n;
 })()`);
@@ -43,8 +44,8 @@ try{
  console.log('whole island',JSON.stringify(share));
  assert.ok(share.land>.15&&share.land<.6,'the island fills a fair share of the frame');
  assert.ok(share.ocean>.2,'the ocean surrounds it');
- // 1 px lines cover only about .05% of the frame.
- assert.ok(share.trunk>.0002,'trunk roads are drawn');
+ // Trunk roads are 2.5 px wide but short: about .1% of the frame.
+ assert.ok(share.trunk>.0004,'trunk roads are drawn');
  const visible=await ev("[...document.querySelectorAll('.town')].filter(e=>!e.hidden).length");
  assert.ok(visible>=15,'city and town labels are on screen: '+visible);
  const before=await labelAt('Port Louis'),moka=await labelAt('Moka');
@@ -79,6 +80,7 @@ try{
  await ev("document.getElementById('reset').click()");await sleep(200);
  // Painted layer: drawn on the same plane, so its land must sit where the OSM land was.
  const vectorShot=(await send('Page.captureScreenshot',{format:'png'})).data;
+ const cardHeight="document.querySelector('.card').getBoundingClientRect().height",cardBefore=await ev(cardHeight);
  await ev("(()=>{const e=document.getElementById('painted');e.checked=true;e.dispatchEvent(new Event('change'))})()");
  await wait("document.documentElement.dataset.painted==='on'");await sleep(300);
  const paintedShot=(await send('Page.captureScreenshot',{format:'png'})).data;
@@ -102,6 +104,23 @@ try{
  assert.ok(fit.seaTurnedLand<.01,'painted land stays off the OSM sea');
  assert.equal(await ev("[...document.querySelectorAll('.town')].filter(e=>!e.hidden).length"),visible,'town labels stay over the painted layer');
  assert.equal(await ev("getComputedStyle(document.querySelector('.legend')).display"),'none','the road legend hides with the vector roads');
+ assert.equal(await ev(cardHeight),cardBefore,'the card keeps its height when the painted layer is switched on');
+ // Phone: the card starts folded, and every label is clear of the card and the credit and on screen.
+ await send('Emulation.setDeviceMetricsOverride',{width:375,height:812,deviceScaleFactor:2,mobile:true});
+ await send('Page.navigate',{url:app});
+ await wait("document.documentElement?.dataset.ready==='true'");await sleep(300);
+ const phone=await ev(`(()=>{
+  const boxes=[...document.querySelectorAll('.town')].filter(e=>!e.hidden).map(e=>[e.textContent,e.getBoundingClientRect()]);
+  const card=document.querySelector('.card').getBoundingClientRect(),credit=document.querySelector('.credit').getBoundingClientRect();
+  const hit=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom;
+  return {folded:!document.getElementById('about').open,visible:boxes.length,cardShare:card.width*card.height/(innerWidth*innerHeight),
+   covered:boxes.filter(([,b])=>hit(b,card)||hit(b,credit)).map(([n])=>n),offscreen:boxes.filter(([,b])=>b.left<0||b.top<0||b.right>innerWidth||b.bottom>innerHeight).map(([n])=>n)};
+ })()`);
+ console.log('phone',JSON.stringify(phone));
+ assert.ok(phone.folded&&phone.cardShare<.2,'on a phone the card starts folded');
+ assert.equal(phone.visible,visible,'every town is on the phone screen');
+ assert.deepEqual(phone.covered,[],'no town label is under the card or the credit');
+ assert.deepEqual(phone.offscreen,[],'no town label runs off the screen');
  assert.deepEqual(errors,[],'no page errors');
  console.log('map check passed',JSON.stringify({visible,zoomed}));
 }finally{

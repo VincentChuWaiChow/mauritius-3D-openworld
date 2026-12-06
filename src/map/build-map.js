@@ -49,6 +49,13 @@ export function fitFrustum(box,aspect,margin=.06){
   return {left:cx-halfW,right:cx+halfW,top:cy+halfH,bottom:cy-halfH};
 }
 
+/** View {x,y,half} of a width×height screen that fits `box` into the screen rectangle
+ * `area` ({left,top,width,height}, in px), e.g. the part a card leaves free. */
+export function fitView(box,width,height,area){
+  const f=fitFrustum(box,area.width/area.height),units=(f.top-f.bottom)/area.height;
+  return {x:(f.left+f.right)/2-(area.left+area.width/2-width/2)*units,y:(f.top+f.bottom)/2+(area.top+area.height/2-height/2)*units,half:height/2*units};
+}
+
 /** Scale the view's half-height by `factor` about map point (px,py), clamped to
  * [min,max]; (px,py) keeps its place on screen. */
 export function zoomAbout(view,px,py,factor,min,max){

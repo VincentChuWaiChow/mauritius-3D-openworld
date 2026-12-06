@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import * as THREE from 'three';
-import {PAINTED,edgeFade,fitFrustum,landShapes,mapBounds,paintedPlane,roadPositions,toMap,townLabels,zoomAbout} from '../../src/map/build-map.js';
+import {PAINTED,edgeFade,fitFrustum,fitView,landShapes,mapBounds,paintedPlane,roadPositions,toMap,townLabels,zoomAbout} from '../../src/map/build-map.js';
 const root=path.dirname(path.dirname(path.dirname(fileURLToPath(import.meta.url))));
 const read=file=>JSON.parse(fs.readFileSync(path.join(root,'public/explorer',file),'utf8'));
 const osm=read('mauritius-osm.json'),{places}=read('places.json');
@@ -72,4 +72,16 @@ test('zooming about a point keeps that point fixed and respects the limits',()=>
  assert.equal(zoomed.half,100);assert.deepEqual(screen(zoomed,p).map(n=>+n.toFixed(12)),screen(view,p).map(n=>+n.toFixed(12)));
  assert.equal(zoomAbout(view,...p,.001,20,4000).half,20);assert.equal(zoomAbout(view,...p,1e3,20,4000).half,4000);
  assert.deepEqual(zoomAbout(view,...p,1,20,4000),view);
+});
+test('the island fits into the part of the screen a card leaves free',()=>{
+ const box=mapBounds(osm.land);
+ // Phone with a card across the top, and desktop with a card on the left.
+ for(const [w,h,area] of [[375,812,{left:0,top:200,width:375,height:612}],[1440,900,{left:330,top:0,width:1110,height:900}]]){
+  const v=fitView(box,w,h,area),k=h/(2*v.half),sx=x=>(x-v.x)*k+w/2,sy=y=>(v.y-y)*k+h/2;
+  assert.ok(sx(box.minX)>area.left&&sx(box.maxX)<area.left+area.width&&sy(box.maxY)>area.top&&sy(box.minY)<area.top+area.height,`${w}x${h}`);
+  // Centred in the area, and touching its sides in one direction, less the margin.
+  assert.ok(Math.abs((sx(box.minX)+sx(box.maxX))/2-(area.left+area.width/2))<1e-6&&Math.abs((sy(box.minY)+sy(box.maxY))/2-(area.top+area.height/2))<1e-6);
+  const fill=Math.max((sx(box.maxX)-sx(box.minX))/area.width,(sy(box.minY)-sy(box.maxY))/area.height);
+  assert.ok(Math.abs(fill-1/1.06)<1e-9,String(fill));
+ }
 });

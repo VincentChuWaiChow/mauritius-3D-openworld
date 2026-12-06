@@ -7,7 +7,7 @@
 | Layer | Source | Accuracy |
 | --- | --- | --- |
 | Land, coastline, islets | `public/explorer/mauritius-osm.json` (`land`, 7 rings) | OpenStreetMap, ODbL. Drawn as is. |
-| Trunk, primary, secondary roads | same file (`mainRoads`, 3,528 ways) | OpenStreetMap. 1 px lines, so widths mean nothing. |
+| Trunk, primary, secondary roads | same file (`mainRoads`, 3,528 ways) | OpenStreetMap. Lines 2.5, 1.75 and 1 px wide (70% of that on phones): the width shows the class, not the real road width. |
 | Town labels | `public/explorer/places.json`, kinds `city` and `town` (21) | OpenStreetMap place nodes. |
 | Painted style (`public/map/mauritius-painted.jpg`) | AI image made from the render below | Coastline checked (below). Hills, shading, colours and the turquoise halo are **invented** by the model. They are not elevation, land cover or reef data. |
 
@@ -54,10 +54,12 @@
 - `npm run check:map` (`scripts/browser-checks/check-map-browser.mjs`) at 1440×900,
   so not the 3:4 frame the painting came from:
   - colour shares for land, ocean and trunk roads; 21 town labels;
-  - zooming about the cursor;
+  - zooming about the cursor, and a two-finger pinch;
   - reset;
   - with the painted layer on, 99.97% of the OSM land pixels are painted land, and
-    0.07% of the OSM sea pixels are painted land.
+    0.07% of the OSM sea pixels are painted land, and the card keeps its height;
+  - at 375×812 (phone): the card starts folded, and no town label is under the card
+    or the credit, or off the screen.
 
   Two deliberate breakages were each caught: zooming about the centre instead of the
   cursor, and the plane placed with a 12% margin instead of 6%.
