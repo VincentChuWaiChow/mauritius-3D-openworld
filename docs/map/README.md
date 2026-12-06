@@ -71,6 +71,8 @@ compares the bundled data with live OSM. It was run on 6 Dec 2026 against
 the `maps.mail.ru` Overpass mirror, whose data was current to 02:20 UTC that day.
 `overpass-api.de` reset the connection from this environment. The bundled extract
 is dated 12 Nov 2026.
+The mirror often answers 504; the script retries network errors, 429 and 5xx
+responses up to 3 times (`scripts/data/fetch-retry.mjs`).
 
 | What | Result |
 | --- | --- |
