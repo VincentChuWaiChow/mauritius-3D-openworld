@@ -24,7 +24,8 @@
     "data:places": "python3 scripts/data/build-place-index.py",
     "data:marine": "python3 scripts/data/build-marine-data.py",
     "data:scene": "python3 scripts/data/build-scene-data.py",
-    "data:textures": "python3 scripts/data/generate_textures.py"
+    "data:textures": "python3 scripts/data/generate_textures.py",
+    "data:verify-live": "node scripts/data/verify-live-osm.mjs"
   },
   "dependencies": {
     "@mapbox/vector-tile": "^3.0.0",

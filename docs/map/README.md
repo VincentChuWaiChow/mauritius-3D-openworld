@@ -62,6 +62,27 @@
   Two deliberate breakages were each caught: zooming about the centre instead of the
   cursor, and the plane placed with a 12% margin instead of 6%.
 
+## Checked against live OpenStreetMap
+
+`npm run data:verify-live -- <Overpass interpreter URL>` (`scripts/data/verify-live-osm.mjs`)
+compares the bundled data with live OSM. It was run on 6 Dec 2026 against
+the `maps.mail.ru` Overpass mirror, whose data was current to 02:20 UTC that day.
+`overpass-api.de` reset the connection from this environment. The bundled extract
+is dated 12 Nov 2026.
+
+| What | Result |
+| --- | --- |
+| 21 town labels, matched by OSM id | All present, same name and kind, within 0.1 m. Live OSM has no other city or town in the area. |
+| Coastline, bundled → live | All 7,213 bundled vertices lie on today's coastline (max 0.0 m). The rings are unchanged OSM geometry. |
+| Coastline, live → bundled | 33 small islets are not in the bundle. All are closed rings of at most 6.8 ha; every kept ring is at least 10.4 ha. Examples: Île de la Passe and Île aux Fouquets off Mahébourg, Île Marianne, Îlot Bernaches. The repo has no builder for `mauritius-osm.json`, so the reason is unrecorded; a size cut fits the numbers, but that is an inference. |
+| Main roads, matched by way id | 3,490 of 3,528 unchanged. 38 were reclassified from primary to trunk since the extract, mostly the A14 Ebène–Trianon link and Rose Hill–Trianon Road. 22 ways are new. One way changed length by 3.1 km (B103, Plaine Champagne Road). None were deleted. |
+| Road length by class | Trunk 202.6 km bundled vs 208.7 km live; primary 317.6 vs 312.4 km; secondary 832.3 vs 832.7 km. |
+| Main-island area | 1,860.7 km² from the bundled ring. Wikidata's Mauritius Island (Q2656389) gives 1,874 km² from one cited reference; other published figures, such as 1,865 km², differ too. The gap is 0.7%. |
+
+So the map and the painted layer show OSM as of 12 Nov 2026. Towns and coastline are
+current. The road classes are about 3 weeks out of date, and islets under about
+7 ha are not drawn.
+
 ## Redoing it
 
 Changing `fitFrustum`'s default margin, the land data or the map colours changes the
