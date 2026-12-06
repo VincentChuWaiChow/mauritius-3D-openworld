@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import * as THREE from 'three';
-import {PAINTED,edgeFade,fitFrustum,fitView,landShapes,mapBounds,paintedPlane,roadPositions,toMap,townLabels,zoomAbout} from '../../src/map/build-map.js';
+import {PAINTED,edgeFade,fitFrustum,fitView,landShapes,mapBounds,paintedPlane,placeLabels,roadPositions,toMap,townLabels,zoomAbout} from '../../src/map/build-map.js';
 const root=path.dirname(path.dirname(path.dirname(fileURLToPath(import.meta.url))));
 const read=file=>JSON.parse(fs.readFileSync(path.join(root,'public/explorer',file),'utf8'));
 const osm=read('mauritius-osm.json'),{places}=read('places.json');
@@ -83,5 +83,32 @@ test('the island fits into the part of the screen a card leaves free',()=>{
   assert.ok(Math.abs((sx(box.minX)+sx(box.maxX))/2-(area.left+area.width/2))<1e-6&&Math.abs((sy(box.minY)+sy(box.maxY))/2-(area.top+area.height/2))<1e-6);
   const fill=Math.max((sx(box.maxX)-sx(box.minX))/area.width,(sy(box.minY)-sy(box.maxY))/area.height);
   assert.ok(Math.abs(fill-1/1.06)<1e-9,String(fill));
+ }
+});
+test('labels take the first free side of their dot, wrap at the edge, or hide',()=>{
+ const label=(x,y,width=60,word=30)=>({x,y,width,lineHeight:13,word});
+ const sides=(labels,obstacles=[],wrap)=>placeLabels(labels,obstacles,400,300,wrap).map(p=>p&&(p.maxWidth?[p.side,p.maxWidth]:p.side));
+ assert.deepEqual(sides([label(100,100),label(60,100),label(80,112)]),['right','left','below']);
+ // Above: the row on both sides of the dot is blocked, the space over it is not.
+ assert.deepEqual(sides([label(230,90)],[{left:233,top:94,right:300,bottom:100},{left:160,top:94,right:227,bottom:100}]),['above']);
+ assert.deepEqual(sides([label(380,150)]),['left'],'left of the dot at the right edge');
+ // At the right edge with the left side blocked: wrapped to the edge, or hidden without wrapHeight.
+ const wall=[{left:300,top:140,right:366,bottom:160}],wrap=(l,max)=>13*Math.ceil(l.width/max);
+ assert.deepEqual(sides([label(370,150,60,25)],wall,wrap),[['right',32]]);
+ assert.deepEqual(sides([label(370,150,60,25)],wall),[null]);
+});
+test('placed labels never overlap each other, the obstacles or the screen edge',()=>{
+ let seed=7;const random=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const labels=Array.from({length:60},()=>({x:random()*400,y:random()*300,width:30+random()*90,lineHeight:13,word:30}));
+ const card={left:0,top:0,right:120,bottom:70},overlap=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom;
+ const placed=placeLabels(labels,[card],400,300,(l,max)=>13*Math.ceil(l.width/max));
+ const shown=placed.map((p,i)=>p&&{...p,label:labels[i]}).filter(Boolean);
+ assert.ok(shown.length>10&&shown.length<60,String(shown.length));
+ assert.deepEqual([...new Set(shown.map(p=>p.side))].sort(),['above','below','left','right']);
+ for(const [i,a] of shown.entries()){
+  const {box,label:{x,y}}=a;
+  assert.ok(box.left>=0&&box.top>=0&&box.right<=400&&box.bottom<=300&&!overlap(box,card));
+  assert.ok(box.left<=x&&x<=box.right&&box.top<=y&&y<=box.bottom,'the dot is inside its own box');
+  for(const b of shown.slice(i+1))assert.ok(!overlap(box,b.box));
  }
 });

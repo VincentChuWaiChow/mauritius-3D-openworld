@@ -3,17 +3,19 @@
 import './style.css';
 import * as THREE from 'three';
 import {createWebGLRenderer} from '../shared/webgl-renderer.js';
-import {PAINTED,ROAD_KINDS,edgeFade,fitFrustum,fitView,landShapes,mapBounds,paintedPlane,roadPositions,townLabels,zoomAbout} from './build-map.js';
+import {PAINTED,ROAD_KINDS,edgeFade,fitFrustum,fitView,landShapes,mapBounds,paintedPlane,placeLabels,roadPositions,townLabels,zoomAbout} from './build-map.js';
 
 const base=import.meta.env.BASE_URL,assets=base+'explorer/';
 const COLORS={ocean:'#86c4cf',land:'#d6e4ad',coast:'#4f8a68'};
 // Road colours keep 2.6:1 (secondary) to 3.9:1 (trunk) contrast on the land. Widths are in
 // CSS px, thinner on phones, where the whole island is about a third as wide.
 const ROADS={secondary:{color:'#7d8f6a',width:1},primary:{color:'#b9770e',width:1.75},trunk:{color:'#b8471f',width:2.5}};
-const narrow=matchMedia('(max-width:600px)').matches,short=matchMedia('(max-height:500px)').matches;
+const narrow=matchMedia('(max-width:600px)'),compact=matchMedia('(max-width:600px),(max-height:500px)');
 const host=document.getElementById('map'),labels=document.getElementById('labels'),status=document.getElementById('status'),card=document.querySelector('.card'),credit=document.querySelector('.credit');
-// On a phone, upright or on its side, the card starts folded, so it covers less of the island.
-if(narrow||short)document.getElementById('about').open=false;
+// On a phone, upright or on its side, the card is folded, so it covers less of the island.
+// It follows the screen as it turns or resizes until the reader opens or closes it.
+const about=document.getElementById('about');let aboutChosen=false;
+about.open=!compact.matches;about.querySelector('summary').addEventListener('click',()=>{aboutChosen=true;});
 
 async function start(){
   // The wide-line add-on needs the shader library, which loads with the renderer, never up front.
@@ -33,23 +35,31 @@ async function start(){
     const line=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(shape.getPoints()),new THREE.LineBasicMaterial({color:COLORS.coast}));
     line.position.z=.1;vector.add(line);
   }
+  const roadWidth=()=>narrow.matches?.7:1,roadMaterials=ROAD_KINDS.map(kind=>new LineMaterial({color:ROADS[kind].color,linewidth:ROADS[kind].width*roadWidth()}));
   ROAD_KINDS.forEach((kind,i)=>{
     // WebGL draws plain lines 1 px wide, so the roads are screen-space quads instead.
     const geometry=new LineSegmentsGeometry().setPositions(roadPositions(osm.mainRoads,kind));
-    const roads=new LineSegments2(geometry,new LineMaterial({color:ROADS[kind].color,linewidth:ROADS[kind].width*(narrow?.7:1)}));
+    const roads=new LineSegments2(geometry,roadMaterials[i]);
     roads.position.z=.2+i*.1;vector.add(roads);
   });
-  const towns=townLabels(index.places).map(town=>{
+  // Cities claim label space first, then towns.
+  const towns=townLabels(index.places).sort((a,b)=>(b.kind==='city')-(a.kind==='city')).map(town=>{
     const el=document.createElement('span');el.className='town '+town.kind;labels.append(el);
-    // Widths with the dot: of the whole name on one line, and of its longest word.
-    const fit=text=>{el.textContent=text;return el.offsetWidth;},word=Math.max(...town.name.split(' ').map(fit));
-    return {...town,el,word,width:fit(town.name)};
+    // Sizes with the dot: the whole name on one line, and its longest word. Names may sit as
+    // close as lines of a paragraph: their line boxes can touch but not overlap.
+    const fit=text=>{el.textContent=text;return el.getBoundingClientRect();},word=Math.max(...town.name.split(' ').map(w=>fit(w).width)),{width,height}=fit(town.name);
+    return {...town,el,word,width,lineHeight:height};
   });
+  // Height of a name wrapped to maxWidth, measured in place.
+  const wrapHeight=({town},maxWidth)=>{const el=town.el;el.hidden=false;el.className='town '+town.kind;el.style.maxWidth=maxWidth+'px';return el.getBoundingClientRect().height;};
 
   const home=mapBounds(osm.land),view={x:0,y:0,half:1};
+  // atHome: the view is still the one reset() chose, so a resize may choose again.
+  let atHome=true,lastHeight=host.clientHeight;
   // Centre the island on the screen. If the card would cover it, fit it beside or below
   // the card and above the credit instead, whichever shows it larger.
   function reset(){
+    atHome=true;
     const w=host.clientWidth,h=host.clientHeight,c=card.getBoundingClientRect(),gap=8,bottom=h-credit.getBoundingClientRect().top;
     const whole=fitView(home,w,h,{left:0,top:0,width:w,height:h}),k=h/(2*whole.half);
     if((home.minX-whole.x)*k+w/2>c.right+gap||(whole.y-home.maxY)*k+h/2>c.bottom+gap){Object.assign(view,whole);return;}
@@ -63,25 +73,26 @@ async function start(){
     Object.assign(camera,{left:view.x-view.half*aspect,right:view.x+view.half*aspect,top:view.y+view.half,bottom:view.y-view.half});
     camera.updateProjectionMatrix();renderer.render(scene,camera);
     const scale=h/(2*view.half);
-    for(const town of towns){
-      const sx=(town.at[0]-camera.left)*scale,sy=(camera.top-town.at[1])*scale;
-      // Near the right edge a name wraps to fit. If even one word won't, it goes left of its
-      // dot, wrapped to about half its length so it reaches less far across the island.
-      const room=w-sx-4,fits=town.width<=room,flip=!fits&&town.word>room;
-      town.el.hidden=sx<0||sy<0||sx>w||sy>h;town.el.style.transform=`translate(${sx}px,${sy}px)`;
-      town.el.classList.toggle('flip',flip);town.el.style.maxWidth=fits?'':(flip?Math.max(town.word,town.width/2):room)+'px';
-    }
+    // Each name goes right, left, above or below its dot, or wraps, wherever it overlaps
+    // no higher-priority name, the card or the credit; otherwise it is hidden until zoomed in.
+    const spots=towns.map(town=>({town,x:(town.at[0]-camera.left)*scale,y:(camera.top-town.at[1])*scale,width:town.width,lineHeight:town.lineHeight,word:town.word}));
+    const placed=placeLabels(spots,[card,credit].map(e=>e.getBoundingClientRect()),w,h,wrapHeight);
+    spots.forEach(({town,x,y},i)=>{
+      const spot=placed[i],el=town.el;
+      el.hidden=!spot;el.className='town '+town.kind+(spot&&spot.side!=='right'?' '+spot.side:'');
+      el.style.maxWidth=spot?.maxWidth?spot.maxWidth+'px':'';el.style.transform=`translate(${x}px,${y}px)`;
+    });
   }
   let queued=false;
   const redraw=()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;draw();});}};
 
   const canvas=renderer.domElement;
-  function pan(dx,dy){const units=2*view.half/host.clientHeight;view.x-=dx*units;view.y+=dy*units;}
+  function pan(dx,dy){const units=2*view.half/host.clientHeight;view.x-=dx*units;view.y+=dy*units;if(dx||dy)atHome=false;}
   // Zoom in to about 400 m tall; zoom out to twice the whole island.
   function zoom(clientX,clientY,factor){
     const box=canvas.getBoundingClientRect(),units=2*view.half/box.height,whole=fitFrustum(home,box.width/box.height);
     const px=view.x+(clientX-box.left-box.width/2)*units,py=view.y-(clientY-box.top-box.height/2)*units;
-    Object.assign(view,zoomAbout(view,px,py,factor,20,whole.top-whole.bottom));
+    Object.assign(view,zoomAbout(view,px,py,factor,20,whole.top-whole.bottom));atHome=false;
   }
   // Each pointer is tracked by id: one pans; two pinch-zoom about their midpoint
   // and pan with it. Lifting a finger leaves the other one panning from where it is.
@@ -123,7 +134,15 @@ async function start(){
       painted=null;toggle.checked=false;status.textContent='The painted layer could not be loaded.';status.hidden=false;
     }
   };
-  addEventListener('resize',redraw);
+  // Turning or resizing the screen: the card folds to suit it unless the reader chose, road
+  // widths follow, and the whole-island view is fitted again. A view the reader moved keeps
+  // its centre and scale.
+  addEventListener('resize',()=>{
+    if(!aboutChosen)about.open=!compact.matches;
+    ROAD_KINDS.forEach((kind,i)=>{roadMaterials[i].linewidth=ROADS[kind].width*roadWidth();});
+    if(atHome)reset();else view.half*=host.clientHeight/lastHeight;
+    lastHeight=host.clientHeight;redraw();
+  });
 
   reset();draw();status.hidden=true;
   document.documentElement.dataset.ready='true';

@@ -9,9 +9,13 @@ body{font:13px system-ui,sans-serif;background:#86c4cf;color:var(--ink)}
 .town{position:absolute;left:0;top:0;display:flex;align-items:flex-start;gap:4px;font-weight:600;font-size:11px;color:var(--ink);text-shadow:0 0 3px var(--cream),0 0 3px var(--cream);line-height:1.2;margin:-.6em 0 0 -2.5px}
 .town[hidden]{display:none}
 .town::before{content:'';flex:none;width:5px;height:5px;margin-top:calc(.6em - 2.5px);border-radius:50%;background:var(--ink)}
-/* Names may wrap only where the script sets a max-width, near the right edge.
-   Flipped names sit left of their dot. */
-.town.flip{flex-direction:row-reverse;text-align:right;translate:calc(5px - 100%) 0}
+/* The script picks a side per name (see placeLabels) and sets a max-width to wrap one.
+   transform puts the element at the dot; translate moves it so the dot stays there. */
+.town.left{flex-direction:row-reverse;text-align:right;translate:calc(5px - 100%) 0}
+.town.above,.town.below{margin:0;align-items:center;text-align:center}
+.town.above::before,.town.below::before{margin-top:0}
+.town.above{flex-direction:column-reverse;translate:-50% calc(2.5px - 100%)}
+.town.below{flex-direction:column;translate:-50% -2.5px}
 .town.city{font-size:13px;font-weight:700}
 .card{position:absolute;left:16px;top:16px;width:300px;padding:12px 14px;border-radius:12px;background:var(--cream);box-shadow:0 4px 18px #0002;accent-color:var(--ink)}
 .card h1{margin:0 0 6px;font-size:20px}

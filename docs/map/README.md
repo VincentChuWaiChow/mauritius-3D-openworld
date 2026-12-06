@@ -58,8 +58,11 @@
   - reset;
   - with the painted layer on, 99.97% of the OSM land pixels are painted land, and
     0.07% of the OSM sea pixels are painted land, and the card keeps its height;
-  - at 375×812 (phone): the card starts folded, and no town label is under the card
-    or the credit, or off the screen.
+  - no two town labels overlap; each takes a free side of its dot, wraps at the screen
+    edge, or is hidden until zoomed in (`placeLabels()`);
+  - at 375×812 (phone): the card starts folded, no town label is under the card or the
+    credit or off the screen, and a hidden label shows once zoomed in;
+  - turned to 812×375, every town dot is where a fresh load at that size puts it.
 
   Two deliberate breakages were each caught: zooming about the centre instead of the
   cursor, and the plane placed with a 12% margin instead of 6%.

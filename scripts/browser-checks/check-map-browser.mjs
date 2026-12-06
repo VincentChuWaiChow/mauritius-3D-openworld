@@ -1,6 +1,8 @@
 // The flat map page draws the OSM island, its roads and town labels, zooms about
 // the cursor and pinch-zooms about two fingers; the painted layer lines up with it.
-// On a phone the card folds and no town label ends up under it or off the screen.
+// Town labels never overlap; on a phone the card folds and no label ends up under it
+// or off the screen, also after turning it on its side; labels hidden for space appear
+// when zoomed in.
 // With SCREENSHOT_DIR set it also saves the whole-island frames.
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
@@ -23,7 +25,15 @@ const ev=async expression=>{const r=await send('Runtime.evaluate',{expression,re
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const wait=async expr=>{for(let i=0;i<100;i++){if(await ev(expr))return;await sleep(150);}throw Error('Timed out: '+expr);};
 // A label's map point is its translate() (set even while hidden); CSS margins offset the text.
+// Every town dot's screen position, rounded to 0.1 px.
+const dots=()=>ev("[...document.querySelectorAll('.town')].map(e=>e.style.transform.match(/[-\\d.]+/g).map(n=>Math.round(n*10)/10))");
 const labelAt=name=>ev(`(()=>{const e=[...document.querySelectorAll('.town')].find(e=>e.textContent===${JSON.stringify(name)});const m=e&&e.style.transform.match(/translate\\(([-\\d.]+)px, *([-\\d.]+)px\\)/);return m?{x:+m[1],y:+m[2]}:null})()`);
+// Names of visible labels whose boxes overlap another's (boxes may touch).
+const overlaps=()=>ev(`(()=>{
+ const t=[...document.querySelectorAll('.town')].filter(e=>!e.hidden).map(e=>[e.textContent,e.getBoundingClientRect()]),out=[];
+ for(let i=0;i<t.length;i++)for(let j=i+1;j<t.length;j++){const [a,b]=[t[i][1],t[j][1]];if(a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom)out.push(t[i][0]+' / '+t[j][0]);}
+ return out;
+})()`);
 // Share of pixels near each map colour, from a PNG screenshot decoded in the page.
 const colours=shot=>ev(`(async()=>{
  const image=new Image();image.src='data:image/png;base64,${shot}';await image.decode();
@@ -48,6 +58,7 @@ try{
  assert.ok(share.trunk>.0004,'trunk roads are drawn');
  const visible=await ev("[...document.querySelectorAll('.town')].filter(e=>!e.hidden).length");
  assert.ok(visible>=15,'city and town labels are on screen: '+visible);
+ assert.deepEqual(await overlaps(),[],'no two town labels overlap');
  const before=await labelAt('Port Louis'),moka=await labelAt('Moka');
  assert.ok(await ev("!![...document.querySelectorAll('.town')].find(e=>e.textContent==='Port Louis'&&!e.hidden)"),'Port Louis is labelled');
  if(output){await mkdir(output,{recursive:true});await writeFile(output+'/map-1440.png',Buffer.from(shot,'base64'));}
@@ -109,18 +120,45 @@ try{
  await send('Emulation.setDeviceMetricsOverride',{width:375,height:812,deviceScaleFactor:2,mobile:true});
  await send('Page.navigate',{url:app});
  await wait("document.documentElement?.dataset.ready==='true'");await sleep(300);
- const phone=await ev(`(()=>{
+ const layout=`(()=>{
   const boxes=[...document.querySelectorAll('.town')].filter(e=>!e.hidden).map(e=>[e.textContent,e.getBoundingClientRect()]);
   const card=document.querySelector('.card').getBoundingClientRect(),credit=document.querySelector('.credit').getBoundingClientRect();
   const hit=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom;
   return {folded:!document.getElementById('about').open,visible:boxes.length,cardShare:card.width*card.height/(innerWidth*innerHeight),
-   covered:boxes.filter(([,b])=>hit(b,card)||hit(b,credit)).map(([n])=>n),offscreen:boxes.filter(([,b])=>b.left<0||b.top<0||b.right>innerWidth||b.bottom>innerHeight).map(([n])=>n)};
- })()`);
+   covered:boxes.filter(([,b])=>hit(b,card)||hit(b,credit)).map(([n])=>n),offscreen:boxes.filter(([,b])=>b.left<0||b.top<0||b.right>innerWidth||b.bottom>innerHeight).map(([n])=>n),
+   // Every town's dot, shown or not, from its translate(): all on screen and clear of the card
+   // means the whole island is in view.
+   dotsOut:[...document.querySelectorAll('.town')].filter(e=>{const [x,y]=e.style.transform.match(/[-\d.]+/g).map(Number);return x<0||y<0||x>innerWidth||y>innerHeight||(x>=card.left&&x<=card.right&&y>=card.top&&y<=card.bottom);}).map(e=>e.textContent)};
+ })()`,phone=await ev(layout);
  console.log('phone',JSON.stringify(phone));
  assert.ok(phone.folded&&phone.cardShare<.2,'on a phone the card starts folded');
- assert.equal(phone.visible,visible,'every town is on the phone screen');
+ assert.deepEqual(phone.dotsOut,[],'on a phone the whole island is in view, clear of the card');
+ assert.ok(phone.visible>=15,'most towns are labelled on the phone: '+phone.visible);
+ assert.deepEqual(await overlaps(),[],'no two town labels overlap on the phone');
  assert.deepEqual(phone.covered,[],'no town label is under the card or the credit');
  assert.deepEqual(phone.offscreen,[],'no town label runs off the screen');
+ // Turned on its side, the whole-island view is fitted again beside the folded card.
+ await send('Emulation.setDeviceMetricsOverride',{width:812,height:375,deviceScaleFactor:2,mobile:true});await sleep(300);
+ const sideways=await ev(layout),turned=await dots();
+ console.log('phone sideways',JSON.stringify(sideways));
+ assert.ok(sideways.folded&&sideways.visible>=15,'the card stays folded and most towns are labelled');
+ assert.deepEqual(sideways.dotsOut,[],'sideways, the whole island is fitted on screen again');
+ assert.deepEqual([sideways.covered,sideways.offscreen,await overlaps()],[[],[],[]],'sideways, labels are clear of the card and the credit, on screen and apart');
+ // The same as loading the page sideways.
+ await send('Page.navigate',{url:app});await wait("document.documentElement?.dataset.ready==='true'");await sleep(300);
+ assert.deepEqual(turned,await dots(),'turning the phone fits the island as a fresh load at that size does');
+ await send('Emulation.setDeviceMetricsOverride',{width:375,height:812,deviceScaleFactor:2,mobile:true});await sleep(300);
+ assert.deepEqual(await ev(layout),phone,'turned upright, the layout is as on the upright load');
+ // A label hidden for lack of room appears once zoomed in on its dot.
+ const hidden=await ev("[...document.querySelectorAll('.town')].find(e=>e.hidden)?.textContent??null");
+ if(hidden){
+  const at=await labelAt(hidden);
+  for(let i=0;i<3;i++){await send('Input.dispatchMouseEvent',{type:'mouseWheel',x:Math.round(at.x),y:Math.round(at.y),deltaX:0,deltaY:-300});await sleep(60);}
+  await sleep(200);
+  assert.ok(await ev(`!![...document.querySelectorAll('.town')].find(e=>e.textContent===${JSON.stringify(hidden)}&&!e.hidden)`),hidden+' is labelled once zoomed in');
+  assert.deepEqual(await overlaps(),[],'no labels overlap when zoomed in');
+ }
+ console.log('phone hidden then shown',hidden);
  assert.deepEqual(errors,[],'no page errors');
  console.log('map check passed',JSON.stringify({visible,zoomed}));
 }finally{

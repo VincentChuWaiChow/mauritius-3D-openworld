@@ -56,6 +56,36 @@ export function fitView(box,width,height,area){
   return {x:(f.left+f.right)/2-(area.left+area.width/2-width/2)*units,y:(f.top+f.bottom)/2+(area.top+area.height/2-height/2)*units,half:height/2*units};
 }
 
+/** Place labels without overlaps. `labels`, in priority order, are {x,y,width,lineHeight,word}
+ * in screen px: the dot's centre, the one-line width including the 5 px dot and 4 px gap,
+ * and the width of the longest word with the dot. Each takes the first free spot (right of
+ * its dot, left, above, below), clear of earlier labels and `obstacles` ({left,top,right,bottom})
+ * and inside the width×height screen. Failing those, it wraps beside the dot, with
+ * `wrapHeight(label,maxWidth)` giving the wrapped height. Returns {side,box,maxWidth} per
+ * label, or null to hide it. */
+export function placeLabels(labels,obstacles,width,height,wrapHeight){
+  const taken=[...obstacles];
+  // Boxes may touch, as lines of a paragraph do, but not overlap.
+  const free=b=>b.left>=0&&b.top>=0&&b.right<=width&&b.bottom<=height&&!taken.some(o=>b.left<o.right&&o.left<b.right&&b.top<o.bottom&&o.top<b.bottom);
+  return labels.map(label=>{
+    const {x,y,width:w,lineHeight:lh,word}=label,text=w-9,stack=lh+9,row={top:y-lh/2,bottom:y+lh/2};
+    const tries=[
+      {side:'right',box:{left:x-2.5,right:x-2.5+w,...row}},
+      {side:'left',box:{left:x+2.5-w,right:x+2.5,...row}},
+      {side:'above',box:{left:x-text/2,right:x+text/2,top:y+2.5-stack,bottom:y+2.5}},
+      {side:'below',box:{left:x-text/2,right:x+text/2,top:y-2.5,bottom:y-2.5+stack}},
+    ];
+    // Wrapped, measured only when needed: to the screen edge on the right, or to about half
+    // the name on the left.
+    const room=Math.floor(width-x+2.5),half=Math.ceil(Math.max(word,w/2)),wrapped=[];
+    if(wrapHeight&&word<=room&&room<w)wrapped.push(()=>({side:'right',maxWidth:room,box:{left:x-2.5,right:x-2.5+room,top:row.top,bottom:row.top+wrapHeight(label,room)}}));
+    if(wrapHeight&&half<w)wrapped.push(()=>({side:'left',maxWidth:half,box:{left:x+2.5-half,right:x+2.5,top:row.top,bottom:row.top+wrapHeight(label,half)}}));
+    const pick=tries.find(t=>free(t.box))||wrapped.map(f=>f()).find(t=>free(t.box))||null;
+    if(pick)taken.push(pick.box);
+    return pick;
+  });
+}
+
 /** Scale the view's half-height by `factor` about map point (px,py), clamped to
  * [min,max]; (px,py) keeps its place on screen. */
 export function zoomAbout(view,px,py,factor,min,max){
