@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  input: { explorer: 'index.html', classic: 'classic.html' },
+  input: { explorer: 'index.html', classic: 'classic.html', map: 'map.html' },
   // Resolve the app and addons to the same Three.js source modules so the
   // scene can share core classes with a separately loaded WebGL renderer.
   resolve: {

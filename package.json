@@ -14,6 +14,7 @@
     "check:hmr": "node scripts/browser-checks/check-hmr-browser.mjs",
     "check:layer-layout": "node scripts/browser-checks/check-layer-layout-browser.mjs",
     "check:lazy-assets": "node scripts/browser-checks/check-lazy-assets-browser.mjs",
+    "check:map": "node scripts/browser-checks/check-map-browser.mjs",
     "check:marine": "node scripts/browser-checks/check-marine-browser.mjs",
     "check:road": "node scripts/browser-checks/check-road-browser.mjs",
     "check:scenery": "node scripts/browser-checks/check-scenery-browser.mjs",
@@ -23,7 +24,8 @@
     "data:places": "python3 scripts/data/build-place-index.py",
     "data:marine": "python3 scripts/data/build-marine-data.py",
     "data:scene": "python3 scripts/data/build-scene-data.py",
-    "data:textures": "python3 scripts/data/generate_textures.py"
+    "data:textures": "python3 scripts/data/generate_textures.py",
+    "data:verify-live": "node scripts/data/verify-live-osm.mjs"
   },
   "dependencies": {
     "@mapbox/vector-tile": "^3.0.0",
