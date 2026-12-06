@@ -116,6 +116,23 @@ try{
  assert.equal(await ev("[...document.querySelectorAll('.town')].filter(e=>!e.hidden).length"),visible,'town labels stay over the painted layer');
  assert.equal(await ev("getComputedStyle(document.querySelector('.legend')).display"),'none','the road legend hides with the vector roads');
  assert.equal(await ev(cardHeight),cardBefore,'the card keeps its height when the painted layer is switched on');
+ // Ultrawide: past the painting's frame the sea goes on in its colours and texture, not flat.
+ await send('Emulation.setDeviceMetricsOverride',{width:2560,height:1080,deviceScaleFactor:1,mobile:false});await sleep(400);
+ const wideShot=(await send('Page.captureScreenshot',{format:'png'})).data;
+ const beyond=await ev(`(async()=>{
+  const image=new Image();image.src='data:image/png;base64,${wideShot}';await image.decode();
+  const c=new OffscreenCanvas(image.width,image.height),g=c.getContext('2d');g.drawImage(image,0,0);const d=g.getImageData(0,0,c.width,c.height).data;
+  // Luminance of the outer strips, far past the frame (x 810-1750 at this size), clear of the card and
+  // credit. A flat colour has sd 0; the seeded sea gives 7-11 here.
+  const strip=(x0,x1)=>{let n=0,s=0,s2=0;for(let y=350;y<1000;y++)for(let x=x0;x<x1;x++){const i=(y*c.width+x)*4,l=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2];n++;s+=l;s2+=l*l;}return {mean:+(s/n).toFixed(1),sd:+Math.sqrt(Math.max(0,s2/n-(s/n)**2)).toFixed(1)};};
+  return {left:strip(350,650),right:strip(2200,2500)};
+ })()`);
+ console.log('beyond the painting',JSON.stringify(beyond));
+ if(output)await writeFile(output+'/map-2560-painted.png',Buffer.from(wideShot,'base64'));
+ for(const side of ['left','right']){
+  assert.ok(beyond[side].sd>4,`the sea ${side} of the painting is textured, not flat`);
+  assert.ok(beyond[side].mean>100&&beyond[side].mean<150,`the sea ${side} of the painting keeps its brightness`);
+ }
  // Phone: the card starts folded, and every label is clear of the card and the credit and on screen.
  await send('Emulation.setDeviceMetricsOverride',{width:375,height:812,deviceScaleFactor:2,mobile:true});
  await send('Page.navigate',{url:app});

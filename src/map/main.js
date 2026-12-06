@@ -3,7 +3,7 @@
 import './style.css';
 import * as THREE from 'three';
 import {createWebGLRenderer} from '../shared/webgl-renderer.js';
-import {PAINTED,ROAD_KINDS,edgeFade,fitFrustum,fitView,landShapes,mapBounds,paintedPlane,placeLabels,roadPositions,townLabels,zoomAbout} from './build-map.js';
+import {PAINTED,ROAD_KINDS,fitFrustum,fitView,landShapes,mapBounds,paintedAlpha,paintedPlane,placeLabels,roadPositions,seaTexture,townLabels,zoomAbout} from './build-map.js';
 
 const base=import.meta.env.BASE_URL,assets=base+'explorer/';
 const COLORS={ocean:'#86c4cf',land:'#d6e4ad',coast:'#4f8a68'};
@@ -117,14 +117,29 @@ async function start(){
     zoom(e.clientX,e.clientY,Math.exp(THREE.MathUtils.clamp(e.deltaY*.0025,-1,1)));redraw();
   },{passive:false});
   document.getElementById('reset').onclick=()=>{reset();redraw();};
-  // The painted layer is fetched once, the first time it is switched on.
+  // The painted layer is fetched once, the first time it is switched on. Its edges fade into
+  // a tiled watercolour sea, which reaches past the farthest zoom on any screen.
   let painted=null;
-  const loadPainted=()=>painted??=new THREE.TextureLoader().loadAsync(base+PAINTED.file).then(texture=>{
-    texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=renderer.capabilities.getMaxAnisotropy();
-    const fade=new THREE.DataTexture(edgeFade(64),64,64);fade.magFilter=THREE.LinearFilter;fade.needsUpdate=true;
-    const plane=paintedPlane(home),mesh=new THREE.Mesh(new THREE.PlaneGeometry(plane.width,plane.height),new THREE.MeshBasicMaterial({map:texture,alphaMap:fade,transparent:true}));
-    mesh.position.set(plane.x,plane.y,-1);mesh.visible=false;scene.add(mesh);return mesh;
-  });
+  const data=(array,width,height)=>{const t=new THREE.DataTexture(array,width,height);t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;return t;};
+  // The textures are made while the painting downloads.
+  const loadPainted=()=>painted??=(()=>{
+    const image=new THREE.TextureLoader().loadAsync(base+PAINTED.file),plane=paintedPlane(home),span=40*plane.height;
+    const fade=data(paintedAlpha(osm.land,plane,192,256),192,256),sea=data(seaTexture(512),512,512);
+    sea.colorSpace=THREE.SRGBColorSpace;sea.wrapS=sea.wrapT=THREE.RepeatWrapping;sea.minFilter=THREE.LinearMipmapLinearFilter;sea.generateMipmaps=true;sea.repeat.setScalar(span/PAINTED.seaTile);
+    return image.then(texture=>{
+      texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=renderer.capabilities.getMaxAnisotropy();
+      const art=new THREE.Mesh(new THREE.PlaneGeometry(plane.width,plane.height),new THREE.MeshBasicMaterial({map:texture,alphaMap:fade,transparent:true}));
+      // The sea is laid twice, the second copy turned and 1.618 times larger at half opacity,
+      // so its tiles never line up into a visible grid.
+      const turned=sea.clone();turned.repeat.divideScalar(1.618);turned.center.set(.5,.5);turned.rotation=1;
+      const layer=new THREE.Group(),water=[sea,turned].map((map,i)=>{
+        const mesh=new THREE.Mesh(new THREE.PlaneGeometry(span,span),new THREE.MeshBasicMaterial({map,transparent:i>0,opacity:i?.5:1}));
+        mesh.position.set(plane.x,plane.y,-2+i*.5);mesh.renderOrder=i;return mesh;
+      });
+      art.position.set(plane.x,plane.y,-1);art.renderOrder=2;
+      layer.add(...water,art);layer.visible=false;scene.add(layer);return layer;
+    });
+  })();
   const toggle=document.getElementById('painted'),legend=document.querySelector('.legend'),paintedKey=document.querySelector('.painted-key');
   toggle.onchange=async()=>{
     try{

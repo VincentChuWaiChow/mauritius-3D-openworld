@@ -10,6 +10,7 @@
 | Trunk, primary, secondary roads | same file (`mainRoads`, 3,528 ways) | OpenStreetMap. Lines 2.5, 1.75 and 1 px wide (70% of that on phones): the width shows the class, not the real road width. |
 | Town labels | `public/explorer/places.json`, kinds `city` and `town` (21) | OpenStreetMap place nodes. |
 | Painted style (`public/map/mauritius-painted.jpg`) | AI image made from the render below | Coastline checked (below). Hills, shading, colours and the turquoise halo are **invented** by the model. They are not elevation, land cover or reef data. |
+| Sea past the painting's frame | `seaTexture()` in `src/map/build-map.js`, generated in the page | Decoration: seeded noise in the painting's border colours. Not bathymetry. |
 
 ## How the painted layer was made
 
@@ -43,29 +44,44 @@
 4. **Ship.** The 1760×2352 PNG was saved as a progressive JPEG at quality 78
    (648 kB). The page loads it only when **Painted style** is switched on. It
    sits on a plane over the same frame (`paintedPlane()` in `src/map/build-map.js`).
-   Its edges fade into `#5884a4`, the painting's mean border colour, so the frame
-   doesn't show on wider screens.
+   Its edges fade, over 12% of the frame, into a watercolour sea that fills the rest
+   of the screen, so the frame doesn't show as a column on wide screens:
+   - `seaTexture()`: 512×512 domain-warped value noise that tiles seamlessly, shaded
+     so its 5th, 50th and 95th percentiles are those of the painting's border
+     (`PAINTED.sea`, measured from the image), plus a ±4-level paper grain. It is laid
+     twice, the second copy turned and 1.618× larger at half opacity, so its 8 km
+     tiles don't line up into a grid when zoomed out.
+   - `paintedAlpha()`: the fade's alpha map, 192×256. Within 1% of the frame's width
+     of the OSM land it stays opaque, because the land reaches within 2.7% (west) and
+     3.1% (east) of the frame and a plain fade would wash out the tips.
+   Both are made while the JPEG downloads, about 0.25 s of main-thread work on a
+   desktop (Node: 54 ms for the mask, 160 ms for the sea); it will be slower on phones.
 
 ## Checks
 
 - `tests/map/build-map.test.js`: projection direction and scale, ring handling,
   main-island area (about 1,865 km²), road segment counts, labels, the frustum,
-  the plane, the JPEG's aspect ratio and the edge fade.
+  the plane, the JPEG's aspect ratio, the alpha map (every OSM land point opaque, the
+  open-sea corners clear) and the sea (seamless across the wrap, deterministic, in the
+  painting's brightness range).
 - `npm run check:map` (`scripts/browser-checks/check-map-browser.mjs`) at 1440×900,
   so not the 3:4 frame the painting came from:
   - colour shares for land, ocean and trunk roads; 21 town labels;
   - zooming about the cursor, and a two-finger pinch;
   - reset;
-  - with the painted layer on, 99.97% of the OSM land pixels are painted land, and
-    0.07% of the OSM sea pixels are painted land, and the card keeps its height;
+  - with the painted layer on, 99.998% of the OSM land pixels are painted land, and
+    0.06% of the OSM sea pixels are painted land, and the card keeps its height;
+  - at 2560×1080, strips of sea far past the painting's frame are textured (luminance
+    sd 7–11, a flat colour gives 0) and as bright as the painting's sea;
   - no two town labels overlap; each takes a free side of its dot, wraps at the screen
     edge, or is hidden until zoomed in (`placeLabels()`);
   - at 375×812 (phone): the card starts folded, no town label is under the card or the
     credit or off the screen, and a hidden label shows once zoomed in;
   - turned to 812×375, every town dot is where a fresh load at that size puts it.
 
-  Two deliberate breakages were each caught: zooming about the centre instead of the
-  cursor, and the plane placed with a 12% margin instead of 6%.
+  Deliberate breakages, each caught: zooming about the centre instead of the cursor;
+  the plane placed with a 12% margin instead of 6%; the old resize handler; the old
+  label code; and the sea plane left out (flat colour past the frame).
 
 ## Checked against live OpenStreetMap
 
@@ -96,7 +112,8 @@ Changing `fitFrustum`'s default margin, the land data or the map colours changes
 frame. The painting then no longer lines up, and the browser check fails on
 alignment. Render the bare frame again, generate a new image with the same prompt,
 measure it as above, and replace `public/map/mauritius-painted.jpg`. If the new
-image's aspect ratio differs, update `PAINTED` too.
+image's aspect ratio differs, update `PAINTED` too, and measure its border colours
+again for `PAINTED.sea` and `PAINTED.ocean`.
 
 A generated image is not reproducible from the prompt. A rerun gives a different
 painting, so check each new one.
