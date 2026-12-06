@@ -49,6 +49,13 @@ export function fitFrustum(box,aspect,margin=.06){
   return {left:cx-halfW,right:cx+halfW,top:cy+halfH,bottom:cy-halfH};
 }
 
+/** Scale the view's half-height by `factor` about map point (px,py), clamped to
+ * [min,max]; (px,py) keeps its place on screen. */
+export function zoomAbout(view,px,py,factor,min,max){
+  const half=Math.min(max,Math.max(min,view.half*factor)),k=half/view.half;
+  return {x:px+(view.x-px)*k,y:py+(view.y-py)*k,half};
+}
+
 /** The painted layer was generated from a 1152×1536 render of the whole-island
  * frame, so it covers exactly fitFrustum(mapBounds(land),1152/1536). */
 // `ocean` is the mean colour of the painting's border, measured from the image;

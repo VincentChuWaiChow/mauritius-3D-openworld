@@ -1,6 +1,6 @@
-// The flat map page draws the OSM island, its roads and town labels, and zooms
-// about the cursor; the painted layer lines up with it. With SCREENSHOT_DIR set it
-// also saves the whole-island frames.
+// The flat map page draws the OSM island, its roads and town labels, zooms about
+// the cursor and pinch-zooms about two fingers; the painted layer lines up with it.
+// With SCREENSHOT_DIR set it also saves the whole-island frames.
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 const debug=process.env.CHROME_DEBUG_URL||'http://127.0.0.1:9238';
@@ -64,6 +64,19 @@ try{
  assert.ok(zoomed<visible,'zooming in pushes distant towns off screen');
  await ev("document.getElementById('reset').click()");await sleep(200);
  assert.equal(await ev("[...document.querySelectorAll('.town')].filter(e=>!e.hidden).length"),visible,'reset shows the whole island again');
+ // Two-finger pinch: every map point should follow the fingers, s' = m1 + (s - m0) * spread.
+ await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});
+ const a0=await labelAt('Curepipe'),b0=await labelAt('Vacoas-Phoenix'),cx=Math.round(a0.x),cy=Math.round(a0.y);
+ const fingers=(gap,dy)=>[{x:cx-gap,y:cy+dy,id:1},{x:cx+gap,y:cy+dy,id:2}];
+ await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:fingers(20,0)});
+ for(let i=1;i<=8;i++){await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:fingers(20+i*12,i*4)});await sleep(20);}
+ await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await sleep(200);
+ const spread=(20+8*12)/20,a1=await labelAt('Curepipe'),b1=await labelAt('Vacoas-Phoenix');
+ const miss=(p0,p1)=>Math.hypot(p1.x-(cx+(p0.x-cx)*spread),p1.y-(cy+32+(p0.y-cy)*spread));
+ console.log('pinch',JSON.stringify({spread,curepipe:miss(a0,a1),vacoas:miss(b0,b1)}));
+ assert.ok(miss(a0,a1)<1.5&&miss(b0,b1)<1.5,'a pinch zooms about the fingers and pans with them');
+ await send('Emulation.setTouchEmulationEnabled',{enabled:false});
+ await ev("document.getElementById('reset').click()");await sleep(200);
  // Painted layer: drawn on the same plane, so its land must sit where the OSM land was.
  const vectorShot=(await send('Page.captureScreenshot',{format:'png'})).data;
  await ev("(()=>{const e=document.getElementById('painted');e.checked=true;e.dispatchEvent(new Event('change'))})()");

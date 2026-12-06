@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import * as THREE from 'three';
-import {PAINTED,edgeFade,fitFrustum,landShapes,mapBounds,paintedPlane,roadPositions,toMap,townLabels} from '../../src/map/build-map.js';
+import {PAINTED,edgeFade,fitFrustum,landShapes,mapBounds,paintedPlane,roadPositions,toMap,townLabels,zoomAbout} from '../../src/map/build-map.js';
 const root=path.dirname(path.dirname(path.dirname(fileURLToPath(import.meta.url))));
 const read=file=>JSON.parse(fs.readFileSync(path.join(root,'public/explorer',file),'utf8'));
 const osm=read('mauritius-osm.json'),{places}=read('places.json');
@@ -63,4 +63,13 @@ test('the painted edge fade is clear at the border and opaque inside',()=>{
  assert.ok(at(0,32)<30&&at(63,32)<30&&at(32,0)<30&&at(32,63)<30);
  for(let x=1;x<6;x++)assert.ok(at(x,32)>at(x-1,32),'the fade rises towards the inside');
  assert.equal(at(32,32),255);assert.equal(at(Math.ceil(size*PAINTED.fade),32),255);
+});
+test('zooming about a point keeps that point fixed and respects the limits',()=>{
+ const view={x:100,y:-50,half:400},p=[250,30];
+ // A point's offset from the view centre, in screen half-heights, before and after.
+ const screen=(v,[x,y])=>[(x-v.x)/v.half,(y-v.y)/v.half];
+ const zoomed=zoomAbout(view,...p,.25,20,4000);
+ assert.equal(zoomed.half,100);assert.deepEqual(screen(zoomed,p).map(n=>+n.toFixed(12)),screen(view,p).map(n=>+n.toFixed(12)));
+ assert.equal(zoomAbout(view,...p,.001,20,4000).half,20);assert.equal(zoomAbout(view,...p,1e3,20,4000).half,4000);
+ assert.deepEqual(zoomAbout(view,...p,1,20,4000),view);
 });

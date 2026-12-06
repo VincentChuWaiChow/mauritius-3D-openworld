@@ -3,7 +3,7 @@
 import './style.css';
 import * as THREE from 'three';
 import {createWebGLRenderer} from '../shared/webgl-renderer.js';
-import {PAINTED,ROAD_KINDS,edgeFade,fitFrustum,landShapes,mapBounds,paintedPlane,roadPositions,townLabels} from './build-map.js';
+import {PAINTED,ROAD_KINDS,edgeFade,fitFrustum,landShapes,mapBounds,paintedPlane,roadPositions,townLabels,zoomAbout} from './build-map.js';
 
 const base=import.meta.env.BASE_URL,assets=base+'explorer/';
 const COLORS={ocean:'#86c4cf',land:'#d6e4ad',coast:'#4f8a68',secondary:'#fffaf0',primary:'#f3bd55',trunk:'#de6c3a'};
@@ -54,23 +54,35 @@ async function start(){
   let queued=false;
   const redraw=()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;draw();});}};
 
-  const canvas=renderer.domElement;let drag=null;
-  canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});
+  const canvas=renderer.domElement;
+  function pan(dx,dy){const units=2*view.half/host.clientHeight;view.x-=dx*units;view.y+=dy*units;}
+  // Zoom in to about 400 m tall; zoom out to twice the whole island.
+  function zoom(clientX,clientY,factor){
+    const box=canvas.getBoundingClientRect(),units=2*view.half/box.height,whole=fitFrustum(home,box.width/box.height);
+    const px=view.x+(clientX-box.left-box.width/2)*units,py=view.y-(clientY-box.top-box.height/2)*units;
+    Object.assign(view,zoomAbout(view,px,py,factor,20,whole.top-whole.bottom));
+  }
+  // Each pointer is tracked by id: one pans; two pinch-zoom about their midpoint
+  // and pan with it. Lifting a finger leaves the other one panning from where it is.
+  const pointers=new Map();
+  canvas.addEventListener('pointerdown',e=>{pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.setPointerCapture(e.pointerId);});
   canvas.addEventListener('pointermove',e=>{
-    if(!drag)return;
-    const units=2*view.half/host.clientHeight;
-    view.x-=(e.clientX-drag.x)*units;view.y+=(e.clientY-drag.y)*units;drag={x:e.clientX,y:e.clientY};redraw();
+    const last=pointers.get(e.pointerId);if(!last)return;
+    const before=[...pointers.values()].slice(0,2).map(p=>({...p}));
+    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pointers.size===1)pan(e.clientX-last.x,e.clientY-last.y);
+    else{
+      const after=[...pointers.values()].slice(0,2),mid=([a,b])=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2}),gap=([a,b])=>Math.hypot(a.x-b.x,a.y-b.y)||1;
+      const m0=mid(before),m1=mid(after);
+      zoom(m0.x,m0.y,gap(before)/gap(after));pan(m1.x-m0.x,m1.y-m0.y);
+    }
+    redraw();
   });
-  for(const type of ['pointerup','pointercancel'])canvas.addEventListener(type,()=>{drag=null;});
+  for(const type of ['pointerup','pointercancel'])canvas.addEventListener(type,e=>pointers.delete(e.pointerId));
   canvas.addEventListener('wheel',e=>{
     e.preventDefault();
-    const box=canvas.getBoundingClientRect(),units=2*view.half/box.height;
     // Keep the point under the cursor fixed while zooming.
-    const px=view.x+(e.clientX-box.left-box.width/2)*units,py=view.y-(e.clientY-box.top-box.height/2)*units;
-    const factor=Math.exp(THREE.MathUtils.clamp(e.deltaY*.0025,-1,1)),whole=fitFrustum(home,box.width/box.height);
-    // Zoom in to about 400 m tall; zoom out to twice the whole island.
-    const half=THREE.MathUtils.clamp(view.half*factor,20,whole.top-whole.bottom);
-    view.x=px+(view.x-px)*half/view.half;view.y=py+(view.y-py)*half/view.half;view.half=half;redraw();
+    zoom(e.clientX,e.clientY,Math.exp(THREE.MathUtils.clamp(e.deltaY*.0025,-1,1)));redraw();
   },{passive:false});
   document.getElementById('reset').onclick=()=>{reset();redraw();};
   // The painted layer is fetched once, the first time it is switched on.
