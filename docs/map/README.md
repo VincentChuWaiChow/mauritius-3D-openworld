@@ -10,7 +10,7 @@
 | Trunk, primary, secondary roads | same file (`mainRoads`, 3,528 ways) | OpenStreetMap. Lines 2.5, 1.75 and 1 px wide (70% of that on phones): the width shows the class, not the real road width. |
 | Town labels | `public/explorer/places.json`, kinds `city` and `town` (21) | OpenStreetMap place nodes. |
 | Painted style (`public/map/mauritius-painted.jpg`) | AI image made from the render below | Coastline checked (below). Hills, shading, colours and the turquoise halo are **invented** by the model. They are not elevation, land cover or reef data. |
-| Sea past the painting's frame | `seaTexture()` in `src/map/build-map.js`, generated in the page | Decoration: seeded noise in the painting's border colours. Not bathymetry. |
+| Sea past the painting's frame | `seaTexture()` in `src/map/painted-textures.js`, generated in the page | Decoration: seeded noise in the painting's border colours. Not bathymetry. |
 
 ## How the painted layer was made
 
@@ -54,8 +54,13 @@
    - `paintedAlpha()`: the fade's alpha map, 192×256. Within 1% of the frame's width
      of the OSM land it stays opaque, because the land reaches within 2.7% (west) and
      3.1% (east) of the frame and a plain fade would wash out the tips.
-   Both are made while the JPEG downloads, about 0.25 s of main-thread work on a
-   desktop (Node: 54 ms for the mask, 160 ms for the sea); it will be slower on phones.
+   Both take about 0.25 s on a desktop (Node: 54 ms for the mask, 160 ms for the sea),
+   so a worker (`src/map/painted-worker.js`, 3 kB) makes them while the JPEG
+   downloads; if the worker can't start, the page makes them itself. They are kept if
+   the download fails, so a retry only downloads again. In headless Chromium with
+   software WebGL, switching the layer on still has one main-thread task of about
+   0.3 s, for decoding and uploading the textures; the version before the worker had
+   two (0.32 s and 0.38 s). Not measured on a phone.
 
 ## Checks
 
@@ -71,17 +76,31 @@
   - reset;
   - with the painted layer on, 99.998% of the OSM land pixels are painted land, and
     0.06% of the OSM sea pixels are painted land, and the card keeps its height;
-  - at 2560×1080, strips of sea far past the painting's frame are textured (luminance
-    sd 7–11, a flat colour gives 0) and as bright as the painting's sea;
+  - with the painting's download blocked, the page says so; switched on again, it
+    loads, clears the message, and the textures were made once, by one worker;
+  - at 2560×1080 (the frame's screen x worked out from the view, checked against Port
+    Louis's dot): strips of sea far past the frame are textured (luminance sd 7–11; a
+    flat colour gives 0); across each frame edge no 10 px column steps more than 6.5
+    levels from the next (4–5 here, 8–9 for a hard edge); and the sea past the frame is
+    within 12 levels of the painting's border median (115 against 123);
   - no two town labels overlap; each takes a free side of its dot, wraps at the screen
-    edge, or is hidden until zoomed in (`placeLabels()`);
+    edge, or is hidden until zoomed in (`placeLabels()`). A wrapped name's height is
+    worked out from its word widths (`wrappedLines()`), not laid out on every frame;
+    for all 21 names at every width they could wrap to (539 cases), it is never short
+    of the browser's and 25 times a line over;
   - at 375×812 (phone): the card starts folded, no town label is under the card or the
-    credit or off the screen, and a hidden label shows once zoomed in;
-  - turned to 812×375, every town dot is where a fresh load at that size puts it.
+    credit or off the screen, 18 of 21 towns are labelled, and a hidden label shows once
+    zoomed in;
+  - turned to 812×375, every town dot is where a fresh load at that size puts it, and
+    17 towns are labelled;
+  - zoomed fully out on its side and turned upright, the island is as small as on a fresh
+    upright page zoomed fully out: turning keeps the zoom limits.
 
   Deliberate breakages, each caught: zooming about the centre instead of the cursor;
   the plane placed with a 12% margin instead of 6%; the old resize handler; the old
-  label code; and the sea plane left out (flat colour past the frame).
+  label code; the sea plane left out (flat colour past the frame); a hard frame edge;
+  a sea 25 levels too bright; the resize without zoom limits; the textures made again
+  after a failed download; and the word widths not passed to `placeLabels()`.
 
 ## Checked against live OpenStreetMap
 
