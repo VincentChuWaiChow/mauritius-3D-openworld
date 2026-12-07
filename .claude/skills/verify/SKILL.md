@@ -36,4 +36,4 @@ Start Chrome with `/opt/pw-browsers/chromium-*/chrome-linux64/chrome --headless=
 - CDP rounds mouse coordinates to whole pixels; zoom about a fractional point drifts.
 - `npm run data:verify-live` needs the network and `NODE_USE_ENV_PROXY=1` behind a proxy.
   `overpass-api.de` reset connections here, and the `maps.mail.ru` mirror returns
-  intermittent 504s. The script does not retry.
+  intermittent 504s. The script retries network errors, 429 and 5xx up to 3 times.

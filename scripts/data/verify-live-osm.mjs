@@ -1,12 +1,14 @@
 // Compare the data map.html draws with live OpenStreetMap, through Overpass.
 // Read-only and network-dependent, so not part of npm test. Run from the repo root:
 //   NODE_USE_ENV_PROXY=1 node scripts/data/verify-live-osm.mjs [interpreter URL] [cache dir]
-// The first argument defaults to the main Overpass server; any mirror works.
+// The first argument defaults to the main Overpass server; any mirror works. Failed
+// requests (network errors, 429, 5xx) are retried up to 3 times.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {project} from '../../src/explorer/core/geo.js';
 import {townLabels} from '../../src/map/build-map.js';
+import {fetchWithRetry} from './fetch-retry.mjs';
 const endpoint=process.argv[2]||'https://overpass-api.de/api/interpreter';
 const read=file=>JSON.parse(fs.readFileSync(new URL('../../public/explorer/'+file,import.meta.url)));
 const osm=read('mauritius-osm.json'),{places}=read('places.json');
@@ -16,9 +18,12 @@ const BBOX='-20.56,57.28,-19.95,57.83';
 async function overpass(name,query){
   const file=path.join(cache,name+'.json');
   if(fs.existsSync(file))return JSON.parse(fs.readFileSync(file));
-  const res=await fetch(endpoint,{method:'POST',headers:{'User-Agent':'osm-data-check/1.0','Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(query)});
+  const res=await fetchWithRetry(endpoint,{method:'POST',headers:{'User-Agent':'osm-data-check/1.0','Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(query)},{log:note=>console.error(`${name}: ${note}`)});
   if(!res.ok)throw new Error(name+': HTTP '+res.status);
-  const json=await res.json();fs.writeFileSync(file,JSON.stringify(json));
+  const json=await res.json();
+  // Overpass reports a query that ran out of time or memory in a 200 reply; don't cache partial data.
+  if(/runtime error/.test(json.remark||''))throw new Error(name+': '+json.remark);
+  fs.writeFileSync(file,JSON.stringify(json));
   await new Promise(r=>setTimeout(r,2000)); // be gentle with a shared mirror
   return json;
 }
