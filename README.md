@@ -62,15 +62,34 @@ src/
     data/routes/      bundled simulated-car routes
     roads.js, scenery.js, marine-controls.js   lazily loaded chunks
   classic/            the classic map (flat: context, navigation, terrain-tiles, …)
-  map/                the flat island map: pure geometry (build-map.js) and the page
-  shared/             code both pages use (the WebGL renderer loader)
-tests/                mirrors src/: tests/explorer/<area>/, tests/classic/,
-                      tests/scripts/data/ (Python builders); pages.test.js checks the build
+  map/                the flat island map
+    main.js           entry: page, controls, labels, painted-layer loading
+    build-map.js      pure geometry: bounds, framing, zoom, town labels and their placement
+    projection.js     toMap: the explorer's projection, north up
+    painted-textures.js   painted-layer alpha map and tileable sea (no three.js)
+    painted-worker.js     Web Worker that makes those textures off the main thread
+  shared/             code all three pages use (the WebGL renderer loader)
+tests/                mirrors src/: tests/explorer/<area>/, tests/classic/, tests/map/,
+                      tests/scripts/data/ (data builders and helpers);
+                      pages.test.js checks the build
 scripts/
-  data/               Python data builders (street tiles, road/place indexes, marine, textures)
+  data/               data builders (Python: street tiles, road/place indexes, marine,
+                      scene snapshots, textures) and verify-live-osm.mjs, which checks the
+                      bundled data against live OpenStreetMap
   browser-checks/     CDP browser checks (check-*-browser.mjs) and the classic golden record
-public/               runtime data and textures (explorer/, data/, textures/, map/)
-docs/                 repository notes (repo-size.md, map/)
+public/               runtime data and textures
+  explorer/           island land and places (also read by map.html), terrain mesh,
+                      street tiles, road index, marine layer, textures
+  data/               town snapshots and coastline, with provenance (README.md)
+  textures/           classic-view texture atlases and the material reference sheet
+  map/                the painted island illustration
+docs/                 repository notes: repo-size.md, map/ (how the painted map was made)
+.github/              Pages deploy workflow and README assets
+.claude/skills/       the verify skill: how to build, serve and drive the pages
+.agents/skills/       third-party agent skills (Three.js); see docs/repo-size.md
+.codex/evals/         records of earlier agent tasks
+REFACTOR_NOTES.md     baseline and per-phase checks for the structure refactor
+PHOTO_REFERENCES.md   the material study behind the procedural textures
 ```
 
 Both apps keep their shared state on one `ctx` object, built by
@@ -84,6 +103,7 @@ built in `main.js`, so tests can observe or replace them.
 | `npm test` | all unit tests (`tests/**/*.test.js`) |
 | `npm run check:<name>` | one browser check, e.g. `check:explorer`, `check:classic`; most need a Chrome debugger and a running preview (see each script's header) |
 | `npm run data:<name> -- <args>` | a Python data builder: `streets`, `roads`, `places`, `marine`, `scene`, `textures` |
+| `npm run data:verify-live -- [Overpass URL]` | checks the bundled map data against live OpenStreetMap (default endpoint: overpass-api.de); needs the network (see [docs/map/README.md](./docs/map/README.md)) |
 
 `check:classic` compares 53 steps of the classic page with
 `scripts/browser-checks/classic.golden.json`; after an intended change to that
@@ -209,7 +229,7 @@ view currently uses all ten). Classic-view texture atlases load only when
 they are fetched on demand, not converted into JavaScript chunks.
 
 Production tests inspect the emitted manifest: optional code must stay outside
-the eager dependency graph, each JS chunk is limited to 500 kB, and combined eager
+the eager dependency graph, each JS chunk is limited to 275 kB, and combined eager
 JS per entry is guarded at 625 kB so splitting cannot conceal bundle growth.
 With a local production preview and Chrome debugger running, use
 `APP_URL=<preview URL> CHROME_DEBUG_URL=<debugger URL> node scripts/browser-checks/check-lazy-assets-browser.mjs`
