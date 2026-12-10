@@ -1,3 +1,4 @@
+import {stableId} from '../core/geometry.js';
 /** Deterministic styling inspired by the user's reference screenshots.
  * This module NEVER claims roof/façade details are surveyed facts.
  */
@@ -6,7 +7,7 @@ export const THEMES = {
   tropical:{name:'Tropical',land:'#8cba86',inland:'#76a97b',ridge:'#54796b',highland:'#395e58',shore:'#ecd4a6',roads:'#989e96',sidewalk:'#c9d2b5',park:'#65a875',water:'#54b4c5',walls:['#f2e5c7','#c5d9ca','#eee0ce','#c6c9b7'],roofs:['#c97865','#d6c19a','#6e9f9d','#a79d83','#dcc9ad','#d7aa79']},
   dusk:{name:'Evening',land:'#8b9b87',inland:'#778f7e',ridge:'#59736a',highland:'#4c605d',shore:'#d2b99c',roads:'#898b89',sidewalk:'#bdbaaf',park:'#769580',water:'#648fa4',walls:['#e0ccba','#bfbaad','#d5c8b9','#aebdab'],roofs:['#a86456','#bd9875','#7a8988','#878980','#d6b999','#b58a67']}
 };
-export function selectLook(building){const id=Number(building.id)||0;const seed=(Math.imul(id,1664525)+1013904223)>>>0;return {
+export function selectLook(building){const id=stableId(building.id);const seed=(Math.imul(id,1664525)+1013904223)>>>0;return {
  wall:id%4,roof:id%6,pitched:(seed%11<4),windowStyle:Math.floor(seed/11)%3,
  equipment:seed%17<3
 };}

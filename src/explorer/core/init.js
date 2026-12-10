@@ -38,5 +38,7 @@ export async function init(ctx,systems){try{
  document.addEventListener('visibilitychange',()=>onVisibilityChange(ctx,systems));
  ctx.scene.add(new THREE.HemisphereLight('#fffbe6','#7d8f6a',1.9));ctx.sun=new THREE.DirectionalLight('#fff7d7',2.0);ctx.sun.position.set(-100,250,140);ctx.sun.castShadow=true;ctx.sun.shadow.mapSize.set(2048,2048);ctx.sun.shadow.camera.left=-280;ctx.sun.shadow.camera.right=280;ctx.sun.shadow.camera.top=280;ctx.sun.shadow.camera.bottom=-280;ctx.sun.shadow.camera.near=1;ctx.sun.shadow.camera.far=1700;ctx.sun.shadow.bias=-.0003;ctx.scene.add(ctx.sun);ctx.scene.add(ctx.sun.target);
  try{const terrainResponse=await fetch(ctx.assets+'terrain-mesh.json');ctx.terrainMeshes=terrainResponse.ok?await terrainResponse.json():null;}catch(error){ctx.terrainMeshes=null;}
- ctx.tileIndex=new Set((await (await fetch(ctx.assets+'tiles/index.json')).json()).keys);setupInteraction(ctx,systems);goRegion(ctx,'port-louis',false);$('world-status').textContent='Building close-up · Port Louis';$('loading').hidden=true;requestAnimationFrame(time=>tick(ctx,systems,time));
+ const streetIndex=await (await fetch(ctx.assets+'tiles/index.json')).json();
+ ctx.tileIndex=new Set(streetIndex.keys);ctx.streetTileOverrides=streetIndex.overrides??{};
+ setupInteraction(ctx,systems);goRegion(ctx,'port-louis',false);$('world-status').textContent='Building close-up · Port Louis';$('loading').hidden=true;requestAnimationFrame(time=>tick(ctx,systems,time));
  }catch(e){$('loading').hidden=true;$('error').hidden=false;$('error-message').textContent=e.message;console.error(e);}}

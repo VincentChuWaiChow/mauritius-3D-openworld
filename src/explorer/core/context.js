@@ -3,6 +3,7 @@ import {normalizeTrafficToken} from '../traffic/traffic-tiles.js';
 import {TerrainCache} from '../world/terrain.js';
 import {THEMES} from '../world/style.js';
 import {TileStore} from '../streaming/tile-store.js';
+import {loadStreetTile} from '../streaming/street-data.js';
 import {$} from '../ui/dom.js';
 import {failedTexture,groundY} from '../world/primitives.js';
 import {surfaceTextures} from '../world/surface-textures.js';
@@ -47,11 +48,8 @@ export function createContext(){
   trafficToken:normalizeTrafficToken(import.meta.env.VITE_MAPBOX_PUBLIC_TOKEN),
   trafficRequest:undefined,trafficKey:'',nextTrafficRead:0,trafficLines:[],trafficStatus:'',
   // Street streaming.
-  roamingRegion:null,tileIndex:undefined,streetRequest:null,roamKey:'',roamGeneration:0,
-  tileStore:new TileStore(async(key,signal)=>{
-   const r=await fetch(assets+'tiles/'+key+'.json',{signal});
-   if(!r.ok)throw Error('Tile unavailable');return r.json();
-  }),
+  roamingRegion:null,tileIndex:undefined,streetTileOverrides:{},streetRequest:null,roamKey:'',roamGeneration:0,
+  tileStore:new TileStore((key,signal)=>loadStreetTile(assets,key,ctx.streetTileOverrides,signal)),
   // UI.
   searchLocation:null,dismissSearch:()=>{},drawWeather:undefined,
   pointerDown:undefined, // where the current pointer press started

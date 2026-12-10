@@ -14,15 +14,9 @@ import {box,compile,groundY,group,path,polygon,quad,tri} from './primitives.js';
 import {selectLook,windowSlots} from './style.js';
 import {buildTerrainGeometry} from './terrain.js';
 import {palm,roadsideTrees,tree} from './vegetation.js';
+import {buildingDimensions,buildingRoof,featurePolygons,renderableBuildings} from './building-geometry.js';
 import * as THREE from 'three';
 export function clearWorld(ctx){ctx.renderedStreet=null;ctx.localTraffic=null;ctx.lastCarTime=-Infinity;ctx.sceneryKey='';ctx.markers.forEach(m=>m.el.remove());ctx.markers=[];ctx.cars=[];ctx.buildingHits=[];ctx.selectedBuilding=null;ctx.cpuFaces=[];ctx.root.traverse(o=>{o.geometry?.dispose();if(o.material)o.material.dispose()});ctx.root.clear();ctx.groups={};$('detail').hidden=true;}
-function heightMeters(value){
- if(value==null)return NaN;
- const text=String(value).trim().toLowerCase().replace(',','.');
- const m=text.match(/^([0-9]+(?:\.[0-9]+)?)\s*(m|metre|meter|metres|meters|ft|feet|')?$/);
- if(!m)return NaN;
- return Number(m[1])*(m[2]==='ft'||m[2]==='feet'||m[2]==="'"?.3048:1);
-}
 function buildRoof(ctx,g,points,roof,wall,y,height,look){
  polygon(ctx,g,roof,points,y+height);
  if(points.length!==4||height>1.9||!look.pitched)return;
@@ -37,7 +31,12 @@ function buildRoof(ctx,g,points,roof,wall,y,height,look){
  tri(g,wall,v(a,y+height),v(b,y+height),r(ridgeA));
  tri(g,wall,v(c,y+height),v(d,y+height),r(ridgeB));
 }
-export function buildWorld(ctx,region,isOverview=false){clearWorld(ctx);if(region.id!=='free')ctx.current=region;ctx.overviewMode=isOverview;
+export function buildWorld(ctx,region,isOverview=false){
+ // Validate/prepare before disposing the completed scene. Invalid new input must
+ // not clear working geometry or silently replace a courtyard with an exterior.
+ const buildings=isOverview?[]:renderableBuildings(region.buildings).map(b=>({b,polygons:featurePolygons(b),dimensions:buildingDimensions(b,ctx.heightScale),look:selectLook(b)}));
+ const parks=isOverview?[]:region.parks.map(p=>featurePolygons(p));
+ clearWorld(ctx);if(region.id!=='free')ctx.current=region;ctx.overviewMode=isOverview;
  ctx.roadTapVersion++;clearRoadHover(ctx,true);ctx.roadPickPaths=isOverview?[]:region.roads.flatMap(road=>{
   const points=road.points.map(fromGeo);
   return ctx.demActive&&ctx.surface?ctx.surface.trace(points.map(p=>[p.x,p.z]),.06).map(line=>({wayId:road.id,points:line.map(p=>vector(...p))})):
@@ -55,7 +54,7 @@ export function buildWorld(ctx,region,isOverview=false){clearWorld(ctx);if(regio
  }else for(const p of polys)polygon(ctx,land,ctx.colors.land,p,0);
  for(const p of polys)path(ctx,land,ctx.colors.shore,[...p,p[0]],isOverview?7:1.2,.035);
  const projectedRoads=(isOverview?ctx.data.mainRoads:region.roads).map(r=>({...r,points:r.points.map(fromGeo)}));
- const streetLayout=isOverview?null:createStreetLayout(region.buildings.map(b=>b.points.slice(0,-1).map(fromGeo)),projectedRoads);
+ const streetLayout=isOverview?null:createStreetLayout(buildings.flatMap(b=>b.polygons.map(([outer,...holes])=>({outer,holes}))),projectedRoads);
  for(const r of streetLayout?.roads??projectedRoads){
   const {width,casing}=r.style??roadStyle(r.kind),pts=r.points;
   path(ctx,road,ctx.colors.sidewalk,pts,isOverview?Math.max(width,6):casing,.045,streetLayout);
@@ -63,36 +62,41 @@ export function buildWorld(ctx,region,isOverview=false){clearWorld(ctx);if(regio
   if(!isOverview&&['motorway','trunk','primary','secondary'].includes(r.kind))path(ctx,road,'#d6d7bd',pts,.04,.065,streetLayout);
  }
  if(!isOverview){
- for(const p of region.parks)polygon(ctx,nature,ctx.colors.park,p.slice(0,-1).map(fromGeo),.075);
- for(const b of region.buildings){
-  const p=b.points.slice(0,-1).map(fromGeo);if(p.length<3)continue;
+ for(const park of parks)for(const [outer,...holes] of park)polygon(ctx,nature,ctx.colors.park,outer,.075,holes);
+ for(const plan of buildings)for(const rings of plan.polygons){
+  const {b,dimensions,look}=plan,[p,...holes]=rings;
   const bounds=new THREE.Box3().setFromPoints(p),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
-  const rawHeight=heightMeters(b.height),levels=parseFloat(b.levels);
-  const known=(Number.isFinite(rawHeight)&&rawHeight>0)||(Number.isFinite(levels)&&levels>0);
-  const naturalHeight=Number.isFinite(rawHeight)&&rawHeight>0?rawHeight:Number.isFinite(levels)&&levels>0?levels*3:(5+seeded(b.id)*5);
-  const h=THREE.MathUtils.clamp(naturalHeight,1.5,300)/10*ctx.heightScale;
-  const ground=Math.max(...p.map(v=>groundY(ctx,v))),foundation=Math.min(...p.map(v=>groundY(ctx,v))),look=selectLook(b);
+  const h=dimensions.height,known=dimensions.known;
+  const ground=Math.max(...rings.flat().map(v=>groundY(ctx,v))),foundation=Math.min(...rings.flat().map(v=>groundY(ctx,v)));
   const roof=ctx.colors.roofs[look.roof],wall=ctx.colors.walls[look.wall];
+  const roofInfo=b.geometry?buildingRoof(rings,dimensions,look,region.simple,b.tags):null;
+  const eave=roofInfo?.eave??h,bottom=dimensions.minimum>0?ground+dimensions.minimum:foundation-.02;
   // Appearance is art-directed. The polygon remains the mapped OSM footprint.
-  if(!ctx.demActive)polygon(ctx,land,'#8ea779',p.map(v=>vector(v.x+.8,0,v.z+.5)),.02);
-  if(region.simple)polygon(ctx,build,roof,p,ground+h);else buildRoof(ctx,build,p,roof,wall,ground,h,look);
-  for(let i=0;i<p.length;i++){
-    const a=p[i],d=p[(i+1)%p.length];
-    quad(build,wall,[a.x,foundation-.02,a.z],[d.x,foundation-.02,d.z],[d.x,ground+h,d.z],[a.x,ground+h,a.z]);
+  if(!ctx.demActive)polygon(ctx,land,'#8ea779',p.map(v=>vector(v.x+.8,0,v.z+.5)),.02,holes.map(r=>r.map(v=>vector(v.x+.8,0,v.z+.5))));
+  if(roofInfo){
+   const raised=triangle=>triangle.map(([x,y,z])=>[x,ground+y,z]);
+   for(const face of roofInfo.roof)tri(build,roof,...raised(face));
+   for(const face of roofInfo.gables)tri(build,wall,...raised(face));
+  }else if(region.simple)polygon(ctx,build,roof,p,ground+h);else buildRoof(ctx,build,p,roof,wall,ground,h,look);
+  if(dimensions.minimum>0)polygon(ctx,build,wall,p,bottom,holes);
+  for(const ring of rings)for(let i=0;i<ring.length;i++){
+    const a=ring[i],d=ring[(i+1)%ring.length];
+    quad(build,wall,[a.x,bottom,a.z],[d.x,bottom,d.z],[d.x,ground+eave,d.z],[a.x,ground+eave,a.z]);
     const dx=d.x-a.x,dz=d.z-a.z,len=Math.hypot(dx,dz);
     if(region.simple||len<.7||len>18)continue;
     const nx=dz/len*.016,nz=-dx/len*.016;
-    for(const w of windowSlots(len,h,look.windowStyle)){
+    for(const w of windowSlots(len,eave-dimensions.minimum,look.windowStyle)){
        const x=a.x+dx*w.t+nx,z=a.z+dz*w.t+nz;
        const u=dx/len*w.width/2,v=dz/len*w.width/2;
-       const y0=ground+w.y,y1=y0+w.height;
+       const y0=ground+dimensions.minimum+w.y,y1=y0+w.height;
        quad(build,'#456665',[x-u,y0,z-v],[x+u,y0,z+v],[x+u,y1,z+v],[x-u,y1,z-v]);
     }
   }
-  if(!region.simple&&!look.pitched&&look.equipment&&size.x>.9&&size.z>.9){
+  if(!region.simple&&!(roofInfo?roofInfo.gables.length:look.pitched)&&look.equipment&&size.x>.9&&size.z>.9&&!holes.length){
     box(build,'#a7ad9b',center.x,ground+h,center.z,Math.min(size.x*.26,.85),.12,Math.min(size.z*.24,.8));
   }
-  ctx.buildingHits.push({b,points:p,center:vector(center.x,ground+h,center.z),height:h,ground,known});
+  ctx.buildingHits.push({b,points:p,polygons:[rings],center:vector(center.x,ground+h,center.z),height:h,ground,known,
+   bottomY:bottom,topY:ground+h+(b.geometry?0:.44),heightInfo:dimensions,roofInfo});
  }
  for(const t of roadsideTrees(region,polys,streetLayout)){if(t.palm)palm(ctx,nature,t.x,t.z,t.size);else tree(ctx,nature,t.x,t.z,t.size,t.seed);}
  for(const b of ctx.buildingHits.filter(b=>b.b.name).slice(0,8)){const icon=/bank/i.test(b.b.name)?'🏦':/mosq|church|temple/i.test(b.b.name)?'🏛':/market|shop|store/i.test(b.b.name)?'🛍':'📍';marker(ctx,b.b.name,icon,b.center,()=>showBuilding(ctx,b));}

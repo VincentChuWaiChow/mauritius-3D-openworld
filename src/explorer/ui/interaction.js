@@ -7,6 +7,7 @@ import {localFrame,requestElevation} from '../streaming/track-detail.js';
 import {applyTrafficToken,updateTraffic} from '../traffic/live-traffic.js';
 import {normalizeTrafficToken} from '../traffic/traffic-tiles.js';
 import {showBuilding} from './building-detail.js';
+import {pickBuilding} from '../world/building-geometry.js';
 import {$} from './dom.js';
 import {marineSource} from './labels.js';
 import {setupSearch} from './search-panel.js';
@@ -73,7 +74,7 @@ export async function handleMapTap(ctx,systems,e){
   const box=ctx.renderer.domElement.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top;
   ctx.pointer.set(x/ctx.host.clientWidth*2-1,1-y/ctx.host.clientHeight*2);ctx.raycaster.setFromCamera(ctx.pointer,ctx.camera);ctx.root.updateMatrixWorld(true);
   const hits=ctx.groups.buildings.visible?ctx.raycaster.intersectObjects(ctx.groups.buildings.children,false):[];
-  if(hits.length){const hit=hits[0].point,b=ctx.buildingHits.find(b=>inPolygon(hit,b.points));if(b)showBuilding(ctx,b);return;}
+  if(hits.length){const hit=hits[0].point,b=pickBuilding(ctx.buildingHits,hit);if(b)showBuilding(ctx,b);return;}
   const token=++ctx.roadTapVersion;
   if(await loadRoadData(ctx,true)){if(token!==ctx.roadTapVersion)return;const hit=pickVisibleRoad(ctx,x,y,e.pointerType==='touch'?20:8,true);if(hit)void selectRoad(ctx,hit.road);}
 }

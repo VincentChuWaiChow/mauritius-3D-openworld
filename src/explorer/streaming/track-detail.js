@@ -68,9 +68,13 @@ export async function trackDetail(ctx,systems){
  try{
   const parts=await ctx.tileStore.read(keys,signal);if(token!==ctx.roamGeneration||signal.aborted)return;
 
-  ctx.roamingRegion={id:'free',center:[lon,lat],roads:parts.flatMap(t=>t.roads),buildings:parts.flatMap(t=>t.buildings),parks:[],simple:lod==='simple',tileKeys:new Set(keys)};
+  ctx.roamingRegion={id:'free',center:[lon,lat],roads:parts.flatMap(t=>t.roads),
+   buildings:parts.flatMap(t=>t.buildings.map(b=>t.schemaVersion===2?{...b,datasetSource:t.source}:b)),
+   parks:parts.flatMap(t=>t.parks??[]),pilotTileCount:parts.filter(t=>t.schemaVersion===2).length,
+   pilotFallbackCount:parts.filter(t=>t.pilotFallback).length,simple:lod==='simple',tileKeys:new Set(keys)};
   ctx.demActive=!!ctx.surface&&$('terrain-enabled').checked;setTerrainStatus(ctx.demActive?'Mapzen elevation · shared terrain':'Flat fallback · elevation off or unavailable');
   buildWorld(ctx,ctx.roamingRegion);freeLabel(ctx,false);
+  if(ctx.roamingRegion.pilotFallbackCount)$('world-status').textContent+=' · pilot data fallback';
  }catch{if(token===ctx.roamGeneration&&!signal.aborted){ctx.roamKey='';$('world-status').textContent='Street data unavailable';ctx.lastCheck=performance.now()+3000;}}
  finally{if(ctx.streetRequest===request)ctx.streetRequest=null;}
 }
