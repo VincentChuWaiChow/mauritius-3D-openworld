@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "port-louis-harbour-v1",
+  "sourceCommit": "57afa5dd73c334a96d62e6731eab148fbc319517",
+  "district": {
+    "name": "Port Louis harbour and central market pilot",
+    "bounds": [57.4966, -20.165, 57.5062, -20.156],
+    "coordinateSystem": "WGS84 longitude/latitude; runtime geo.js local projection; 10 metres/world unit",
+    "provenance": "Bundled OSM geometry; heights may be mapped, levels-derived or illustrative. Flat terrain, not surveyed elevations. No streamed park polygons."
+  },
+  "scene": {
+    "heightScale": 1,
+    "terrain": false,
+    "weather": false,
+    "liveTraffic": false,
+    "marine": false,
+    "cars": false,
+    "labels": false,
+    "animationTimeMs": 0
+  },
+  "themes": ["little", "dusk"],
+  "lightingNote": "Existing daylight lights for both palettes. Dusk is palette-only; night lighting is not implemented.",
+  "poses": [
+    {"id": "district", "target": [57.5014, -20.1601], "view": 100, "offset": [90, 170, 130]},
+    {"id": "postal-museum", "target": [57.501486, -20.159994], "view": 22, "offset": [24, 48, 40], "sourceWay": 306395387},
+    {"id": "waterfront", "target": [57.49852, -20.160666], "view": 45, "offset": [90, 170, 130], "sourceWay": 42441518},
+    {"id": "top-down", "target": [57.5014, -20.1601], "view": 100, "offset": [0, 230, 0.01]}
+  ]
+}

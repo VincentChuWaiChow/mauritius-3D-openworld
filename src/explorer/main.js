@@ -15,6 +15,13 @@ const ctx=createContext();
 // in, rather than importing them there, lets tests observe and replace them.
 const systems={updateRoadHover,updateRoadLocator,updateTraffic,animateScenery,updateLabels,
  clearRoadHover,buildWorld,viewportKeys,freeLabel,requestElevation,loadRoadData,pickVisibleRoad,selectRoad};
-init(ctx,systems);
+const ready=init(ctx,systems);
+if(import.meta.env.DEV&&new URLSearchParams(location.search).has('visual-fixture')){
+ ready.then(async()=>{
+  if(!ctx.controls||!ctx.tileIndex)return;
+  const {installVisualFixture}=await import('./core/visual-fixture.js');
+  installVisualFixture(ctx,systems);
+ }).catch(error=>console.error('Visual fixture unavailable',error));
+}
 hotSwapRoadHelper(ctx);
 exposeTestState(ctx);

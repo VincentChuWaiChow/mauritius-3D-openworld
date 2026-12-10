@@ -12,6 +12,11 @@ test('production assets and textures work under the GitHub Pages project path', 
     await build({ logLevel: 'silent', define: { 'import.meta.env.VITE_MAPBOX_PUBLIC_TOKEN': JSON.stringify('pk.fixture') },
       build: { outDir, emptyOutDir: true, manifest: true } });
     const manifest = JSON.parse(await readFile(join(outDir, '.vite/manifest.json'), 'utf8'));
+    assert.ok(!Object.keys(manifest).some(key => key.includes('visual-fixture')), 'DEV fixture must not emit a production chunk');
+    for (const chunk of Object.values(manifest)) {
+      if (chunk.file.endsWith('.js'))
+        assert.doesNotMatch(await readFile(join(outDir, chunk.file), 'utf8'), /__MU_VISUAL__|Invalid Phase A visual fixture/, 'DEV fixture API must not ship');
+    }
     const eager = key => {
       const seen = new Set();
       function visit(id) {
