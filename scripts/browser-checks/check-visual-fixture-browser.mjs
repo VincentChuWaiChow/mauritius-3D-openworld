@@ -55,6 +55,7 @@ async function pose(poseId,theme){
   assert.equal(state.heightScale,1);assert.equal(state.motionTime,0);
   assert(Object.values(state.onlineLayers).every(value=>value===false));
   assert.equal(state.layers.traffic,false);
+  assert.equal(state.pilotFallbackTiles??0,0,'Updated pilot data must not silently fall back in acceptance captures');
   await sleep(300);
   const settled=await read();assert(settled.ready,'Scene must remain ready');
   assert.deepEqual(settled.camera,state.camera,'Camera must settle before capture');
@@ -106,7 +107,7 @@ try{
         const failure={url:request.url.pathname,error:m.params.errorText};
         // The streamer deliberately cancels superseded tile reads. Final
         // capture coverage must still have verified successful responses below.
-        (m.params.canceled&&/\/explorer\/tiles\/[-\d]+_[-\d]+\.json$/.test(failure.url)?report.warnings:report.failedRequests).push(failure);
+        (m.params.canceled&&/\/explorer\/(?:tiles|pilot\/port-louis\/tiles)\/[-\d]+_[-\d]+\.json$/.test(failure.url)?report.warnings:report.failedRequests).push(failure);
       }
     }
     if(m.method==='Network.loadingFinished'){
@@ -179,7 +180,7 @@ try{
   assert.deepEqual(report.errors,[],'No browser runtime errors');
   assert.deepEqual(report.failedRequests,[],'No local scene asset failures');
   for(const capture of report.captures)for(const key of capture.state.tileKeys)
-    assert(report.servedAssets.some(asset=>asset.path===app.pathname+'explorer/tiles/'+key+'.json'&&asset.checkoutVerified),'Missing verified response for captured tile '+key);
+    assert(report.servedAssets.some(asset=>asset.path===(capture.state.tilePaths?.[key]??app.pathname+'explorer/tiles/'+key+'.json')&&asset.checkoutVerified),'Missing verified response for captured tile '+key);
   report.servedAssets.sort((a,b)=>a.path.localeCompare(b.path));
   report.performance={status:'UNVERIFIED',note:'Static frozen views and draw/resource counters, not a continuous rendered-frame GPU or mobile benchmark. No FPS target is certified.'};
   report.status='passed';console.log('Visual fixture PASS; evidence:',output);
