@@ -9,7 +9,7 @@ import {$} from '../ui/dom.js';
 import {THEMES} from '../world/style.js';
 
 const fail = () => { throw new TypeError('Invalid Phase A visual fixture'); };
-const finite = (values, size) => Array.isArray(values) && values.length === size && values.every(Number.isFinite);
+const finite = (values, size) => Array.isArray(values) && values.length === size && [...values].every(Number.isFinite);
 const onlineLayers = ['terrain-enabled', 'weather-enabled', 'flow-enabled', 'marine-enabled'];
 
 export function fixturePose(fixture, poseId, theme) {

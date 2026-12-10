@@ -19,6 +19,7 @@ test('invalid fixture data and unsupported night lighting fail before context ac
     f => f.district.bounds = [57.5062, -20.165, 57.4966, -20.156],
     f => f.poses[0].target[0] = 57.6,
     f => f.poses[0].offset[1] = NaN,
+    f => f.poses[0].offset = new Array(3),
     f => f.poses[0].view = 0,
     f => f.poses.push({...f.poses[0]}),
     f => f.scene.heightScale = 2,

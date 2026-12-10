@@ -25,6 +25,10 @@ npm run preview
 
 Open the Vite URL, normally `http://localhost:5173/mauritius-3D-openworld/`.
 
+For fixed Port Louis camera/settings captures before visual changes, see the
+[Phase A visual-baseline guide](docs/port-louis-pilot.md). This development-only
+fixture is not an upgraded renderer or a day/night lighting system.
+
 ### Hot reload during development
 
 Keep `npm run dev` running and save files; no extra HMR package is needed.
