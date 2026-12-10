@@ -9,6 +9,7 @@ import {unproject} from '../../../src/explorer/core/geo.js';
 import {THEMES} from '../../../src/explorer/world/style.js';
 import {Group} from 'three';
 import {showBuilding} from '../../../src/explorer/ui/building-detail.js';
+import {collectFaces} from '../../../src/explorer/render/software-renderer.js';
 const ring=(x,z,w,h)=>[[x,z],[x+w,z],[x+w,z+h],[x,z+h],[x,z]];
 const outer=ring(0,0,10,10),hole=ring(3,3,4,4);
 const cartesian=([x,z])=>new Vector3(x,0,z);
@@ -36,10 +37,16 @@ test('height provenance distinguishes mapped, levels conversion and representati
  const fallback=buildingDimensions({id:'r99',height:'Infinity',levels:'-2'});assert.equal(fallback.heightStatus,'representative');assert(fallback.metres>=5&&fallback.metres<=10);
  assert.equal(buildingDimensions({id:1,height:'500'}).clamped,true);
 });
-test('minimum height stays an explicit vertical offset; incompatible intervals fail',()=>{
+test('minimum height stays explicit; contradictory tags retain observations and disclose illustrative placement',()=>{
  const d=buildingDimensions({id:1,tags:{height:'12',min_height:'6'}},2);assert.equal(d.height,2.4);assert.equal(d.minimum,1.2);
- assert.throws(()=>buildingDimensions({id:1,tags:{height:'4',min_height:'6'}}),/minimum height/);
+ const conflicting=buildingDimensions({id:1,tags:{height:'4',min_height:'6'}});
+ assert.equal(conflicting.minimum,0);assert.equal(conflicting.sourceMinimumMetres,6);assert.equal(conflicting.verticalStatus,'representative');assert.match(conflicting.issue,/conflict/);
  assert.equal(buildingDimensions({id:1,tags:{height:'12','building:min_level':'2'}}).minimumMetres,6);
+});
+test('every exterior and courtyard wall is selectable, but the interior void stays empty',()=>{
+ const polygons=featurePolygons(courtyard,cartesian),entry={b:courtyard,polygons,bottomY:0,topY:2};
+ for(const point of [[0,5],[10,5],[5,0],[5,10],[3,5],[7,5],[5,3],[5,7]])assert.equal(pickBuilding([entry],{x:point[0],z:point[1],y:1}),entry);
+ assert.equal(pickBuilding([entry],{x:5,z:5,y:1}),undefined);
 });
 test('parts replace the outline once, preserving stable relation and way identities',()=>{
  const parent={id:12},part={id:13,parentId:12},relation={id:'r12',source:{type:'relation',id:12},geometry:{type:'Polygon',coordinates:[outer]}};
@@ -83,7 +90,18 @@ test('production world meshes preserve courtyard caps and raised foundations on 
  const roof=meshTriangles(ctx.groups.buildings,ctx.colors.roofs[selectLook(b).roof]);
  assert.ok(Math.abs(area(roof)-84)<1e-5);
  assert(roof.flat().every(p=>Math.abs(p[1]-2)<1e-6));
+ const windows=meshTriangles(ctx.groups.buildings,'#456665');assert(windows.length>0);
+ for(const face of windows){
+  const center={x:face.reduce((sum,p)=>sum+p[0],0)/3,z:face.reduce((sum,p)=>sum+p[2],0)/3};
+  assert.equal(containsFootprint(center,hit.polygons),false,'Windows sit outside exterior walls or toward the courtyard, never behind the solid wall');
+ }
  assert.equal(pickBuilding(ctx.buildingHits,{x:5,z:5,y:2}),undefined);
+});
+test('production inferred gable never creates geometry below its minimum height',()=>{
+ const {ctx}=scene(),b={id:7,tags:{height:'10',min_height:'9','roof:shape':'gabled'},geometry:{type:'Polygon',coordinates:geographic([ring(0,0,4,2)])}};
+ buildWorld(ctx,{id:'free',roads:[],parks:[],buildings:[b],simple:false});
+ const vertices=meshTriangles(ctx.groups.buildings).flat();
+ assert(vertices.every(v=>v[1]>=.9-1e-6&&v[1]<=1+1e-6));
 });
 test('production part volumes omit their outline; public-space holes survive scene assembly',()=>{
  const {ctx}=scene();
@@ -92,6 +110,16 @@ test('production part volumes omit their outline; public-space holes survive sce
  assert.deepEqual(ctx.buildingHits.map(h=>h.b.id),[2,3]);
  assert.ok(Math.abs(area(meshTriangles(ctx.groups.buildings))-100)<1e-5,'No duplicate parent roof or volume');
  assert.ok(Math.abs(area(meshTriangles(ctx.groups.nature))-84)<1e-5,'Park hole is not filled');
+});
+test('park surfaces remain below road crossings and before elevated roads in software ordering',()=>{
+ const {ctx}=scene();
+ const park={id:19,geometry:{type:'Polygon',coordinates:geographic([ring(-3,-3,6,6)])}};
+ buildWorld(ctx,{id:'free',roads:[{id:1,kind:'residential',points:[unproject({x:-5,z:0}),unproject({x:5,z:0})]}],buildings:[],parks:[park],simple:true});
+ const grass=meshTriangles(ctx.groups.nature,ctx.colors.park).flat(),road=meshTriangles(ctx.groups.roads).flat();
+ assert(grass.length&&road.length);assert(Math.max(...grass.map(p=>p[1]))<Math.min(...road.map(p=>p[1])));
+ for(const mesh of ctx.groups.nature.children)if(mesh.userData.color===ctx.colors.park){const a=mesh.geometry.attributes.position.array;for(let i=1;i<a.length;i+=3)a[i]+=20;}
+ collectFaces(ctx);
+ assert(ctx.cpuFaces.filter(face=>face.mesh.userData.color===ctx.colors.park).every(face=>face.order===2));
 });
 test('building panel identifies relation sources and levels-derived height without invented survey claims',()=>{
  const {ctx,nodes}=scene();

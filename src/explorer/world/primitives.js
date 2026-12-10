@@ -7,7 +7,10 @@ export function tri(group,color,a,b,c){bucket(group,color).push(...a,...b,...c)}
 export function quad(g,c,a,b,d,e){tri(g,c,a,b,d);tri(g,c,a,d,e)}
 export function box(g,c,x,y,z,w,h,d){let x0=x-w/2,x1=x+w/2,z0=z-d/2,z1=z+d/2,y1=y+h;quad(g,c,[x0,y1,z0],[x0,y1,z1],[x1,y1,z1],[x1,y1,z0]);quad(g,c,[x0,y,z0],[x0,y1,z0],[x1,y1,z0],[x1,y,z0]);quad(g,c,[x1,y,z0],[x1,y1,z0],[x1,y1,z1],[x1,y,z1]);quad(g,c,[x1,y,z1],[x1,y1,z1],[x0,y1,z1],[x0,y,z1]);quad(g,c,[x0,y,z1],[x0,y1,z1],[x0,y1,z0],[x0,y,z0]);}
 export function cone(g,c,x,y,z,r,h,sides=6){for(let i=0;i<sides;i++){let a=i/sides*Math.PI*2,b=(i+1)/sides*Math.PI*2;tri(g,c,[x+Math.cos(a)*r,y,z+Math.sin(a)*r],[x,y+h,z],[x+Math.cos(b)*r,y,z+Math.sin(b)*r]);}}
-export function polygon(ctx,g,c,pts,y,holes=[]){if(pts.length<3)return;const offset=v=>g.name==='buildings'?0:groundY(ctx,v);for(const [a,b,d] of triangulateRings([pts,...holes]))tri(g,c,[a.x,offset(a)+y,a.z],[d.x,offset(d)+y,d.z],[b.x,offset(b)+y,b.z]);}
+export function polygon(ctx,g,c,pts,y,holes=[]){if(pts.length<3)return;const offset=v=>g.name==='buildings'?0:groundY(ctx,v);for(const [a,b,d] of triangulateRings([pts,...holes])){
+ if(g.name==='nature'&&ctx.demActive&&ctx.surface?.drape)ctx.surface.drape([[a.x,a.z],[d.x,d.z],[b.x,b.z]],y,(p,q,r)=>tri(g,c,p,q,r));
+ else tri(g,c,[a.x,offset(a)+y,a.z],[d.x,offset(d)+y,d.z],[b.x,offset(b)+y,b.z]);
+}}
 export function groundY(ctx,point){return ctx.demActive&&ctx.surface?ctx.surface.sceneHeight(point):0;}
 export function path(ctx,g,c,pts,width,y,layout=null){
  const samples=[];

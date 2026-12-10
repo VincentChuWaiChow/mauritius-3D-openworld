@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadStreetTile} from '../../../src/explorer/streaming/street-data.js';
+import {readFile} from 'node:fs/promises';
+import {buildingDimensions} from '../../../src/explorer/world/building-geometry.js';
 const old={roads:[],buildings:[],parks:[]};
 const modern={...old,schemaVersion:2,source:{timestamp:'2026-12-10T06:22:01Z'}};
 const assets='/base/explorer/',overrides={'100_167':'pilot/port-louis/tiles/100_167.json'};
@@ -24,4 +26,17 @@ test('cancelled pilot reads never fetch fallback data; undeclared paths are reje
  await assert.rejects(loadStreetTile(assets,'100_167',overrides,abort.signal,async()=>{calls++;abort.abort();throw new DOMException('Aborted','AbortError');}),/Aborted/);
  assert.equal(calls,1);
  await assert.rejects(loadStreetTile(assets,'100_167',{'100_167':'../../other.json'},new AbortController().signal,async()=>reply(old)),/Invalid pilot tile path/);
+});
+test('every activated pilot tile passes the actual runtime validator with no fallback',async()=>{
+ const manifest=JSON.parse(await readFile(new URL('../../../public/explorer/tiles/index.json',import.meta.url),'utf8'));
+ const issues=[];let parks=0;
+ for(const [key,path] of Object.entries(manifest.overrides)){
+  let calls=0;
+  const tile=await loadStreetTile(assets,key,manifest.overrides,new AbortController().signal,async url=>{
+   calls++;return reply(JSON.parse(await readFile(new URL('../../../public/explorer/'+url.slice(assets.length),import.meta.url),'utf8')));
+  });
+  assert.equal(calls,1,path);assert.equal(tile.schemaVersion,2);assert.equal(tile.pilotFallback,undefined);parks+=tile.parks.length;
+  for(const b of tile.buildings)if(buildingDimensions(b).issue)issues.push(b.id);
+ }
+ assert.equal(parks,9);assert.deepEqual(issues,[1010471009],'Known source contradiction is explicit, not a whole-tile fallback');
 });

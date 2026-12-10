@@ -62,7 +62,7 @@ export function buildWorld(ctx,region,isOverview=false){
   if(!isOverview&&['motorway','trunk','primary','secondary'].includes(r.kind))path(ctx,road,'#d6d7bd',pts,.04,.065,streetLayout);
  }
  if(!isOverview){
- for(const park of parks)for(const [outer,...holes] of park)polygon(ctx,nature,ctx.colors.park,outer,.075,holes);
+ for(const park of parks)for(const [outer,...holes] of park)polygon(ctx,nature,ctx.colors.park,outer,.025,holes);
  for(const plan of buildings)for(const rings of plan.polygons){
   const {b,dimensions,look}=plan,[p,...holes]=rings;
   const bounds=new THREE.Box3().setFromPoints(p),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
@@ -84,7 +84,8 @@ export function buildWorld(ctx,region,isOverview=false){
     quad(build,wall,[a.x,bottom,a.z],[d.x,bottom,d.z],[d.x,ground+eave,d.z],[a.x,ground+eave,a.z]);
     const dx=d.x-a.x,dz=d.z-a.z,len=Math.hypot(dx,dz);
     if(region.simple||len<.7||len>18)continue;
-    const nx=dz/len*.016,nz=-dx/len*.016;
+    const direction=b.geometry?-1:1;
+    const nx=direction*dz/len*.016,nz=-direction*dx/len*.016;
     for(const w of windowSlots(len,eave-dimensions.minimum,look.windowStyle)){
        const x=a.x+dx*w.t+nx,z=a.z+dz*w.t+nz;
        const u=dx/len*w.width/2,v=dz/len*w.width/2;

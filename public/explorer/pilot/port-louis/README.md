@@ -32,6 +32,15 @@ parts with unresolved parents. No invalid polygon was repaired or quarantined.
 Part linkage (mapped or inferred containment) **does not prove complete outline
 coverage**. Nested polygon relations remain unsupported and fail validation.
 
+Known vertical-tag conflict: Rainbow Bridge, way 1010471009, has one total level
+but minimum level three. OSM's definition requires the total level count to
+include skipped levels. The observations remain unchanged. The viewer retains
+the levels-derived total-height estimate but does not apply the contradictory
+minimum; its ground-relative placement is explicitly representative, surfaced in
+the building panel and capture report. This is not a corrected or surveyed bridge
+clearance, and it does not disable the other features in the tile.
+Reference: https://wiki.openstreetmap.org/wiki/Key:building:min_level.
+
 ## Reproduce offline
 
 From the repository root, choose a new output directory:

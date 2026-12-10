@@ -49,6 +49,7 @@ export function readVisualState(ctx) {
     tilePaths: Object.fromEntries([...(ctx.renderedStreet?.tileKeys??[])].map(key=>[key,ctx.assets+(ctx.streetTileOverrides?.[key]??'tiles/'+key+'.json')])),
     pilotTiles: ctx.renderedStreet?.pilotTileCount??0, pilotFallbackTiles: ctx.renderedStreet?.pilotFallbackCount??0,
     parkCount: ctx.renderedStreet?.parks.length??0,
+    geometryWarnings: ctx.buildingHits.filter(hit=>hit.heightInfo?.issue).map(hit=>({id:hit.b.id,issue:hit.heightInfo.issue})),
     cachedTiles: ctx.tileStore.cache.size, buildingCount: ctx.buildingHits.length,
     software: ctx.software, theme: ctx.themeId, heightScale: ctx.heightScale, motionTime: ctx.motionTime,
     camera: {position: camera.position.toArray(), target: ctx.controls.target.toArray(), view: view(ctx), span: ctx.span,

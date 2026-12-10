@@ -40,7 +40,15 @@ export function featurePolygons(feature,convert=fromGeo){
  }));
 }
 export function containsFootprint(point,polygons){
- return polygons.some(([outer,...holes])=>inPolygon(point,outer)&&!holes.some(hole=>inPolygon(point,hole)));
+ // Ray hits use float32 mesh vertices while source projection uses doubles.
+ // One millimetre in this scene is enough to attribute all visible wall edges
+ // consistently, without filling the courtyard interior.
+ const onRing=ring=>ring.some((a,i)=>{
+  const b=ring[(i+1)%ring.length],dx=b.x-a.x,dz=b.z-a.z,length=dx*dx+dz*dz;
+  const t=length?Math.max(0,Math.min(1,((point.x-a.x)*dx+(point.z-a.z)*dz)/length)):0;
+  return Math.hypot(point.x-a.x-t*dx,point.z-a.z-t*dz)<=.0001;
+ });
+ return polygons.some(([outer,...holes])=>onRing(outer)||holes.some(onRing)||(inPolygon(point,outer)&&!holes.some(hole=>inPolygon(point,hole))));
 }
 export function pickBuilding(entries,point){
  return entries.find(entry=>containsFootprint(point,entry.polygons??[[entry.points]])&&
@@ -53,11 +61,16 @@ export function buildingDimensions(building,heightScale=1){
  const natural=mapped?rawHeight:converted?levels*3+(building.geometry&&Number.isFinite(roofHeight)?roofHeight:0):5+seeded(stableId(building.id))*5;
  const metres=Math.min(300,Math.max(1.5,natural));
  const minHeight=heightMeters(tags.min_height),minLevels=parseFloat(tags['building:min_level']);
- const minimum=Number.isFinite(minHeight)&&minHeight>=0?minHeight:Number.isFinite(minLevels)&&minLevels>=0?minLevels*3:0;
- if(minimum>=metres)throw Error('Building minimum height must be below total height: '+featureKey(building));
+ const sourceMinimum=Number.isFinite(minHeight)&&minHeight>=0?minHeight:Number.isFinite(minLevels)&&minLevels>=0?minLevels*3:0;
+ // Keep contradictory observations intact. Do not reinterpret levels or inflate
+ // the top to invent clearance: retain the total-height estimate but display its
+ // vertical placement at ground illustratively, with an explicit quality issue.
+ const issue=sourceMinimum>=metres?'Minimum-height tags conflict with total height; minimum offset not applied and vertical placement is representative.':null;
+ const minimum=issue?0:sourceMinimum;
  const units=value=>value/METERS_PER_WORLD_UNIT*heightScale;
  return {height:units(metres),minimum:units(minimum),roofHeight:Number.isFinite(roofHeight)&&roofHeight>=0?units(Math.min(roofHeight,metres-minimum)):null,
-  metres,minimumMetres:minimum,known:mapped||converted,heightStatus:mapped?'mapped':converted?'estimated':'representative',
+  metres,minimumMetres:minimum,sourceMinimumMetres:sourceMinimum,verticalStatus:issue?'representative':minimum?'estimated':'representative',issue,
+  known:mapped||converted,heightStatus:mapped?'mapped':converted?'estimated':'representative',
   heightMethod:mapped?'height tag':converted?'mapped levels × 3 m':'deterministic 5–10 m fallback',clamped:metres!==natural};
 }
 export function buildingRoof(rings,dimensions,look,simple=false,tags={}){
@@ -68,7 +81,7 @@ export function buildingRoof(rings,dimensions,look,simple=false,tags={}){
   return Math.abs((a.x-p.x)*(b.x-a.x)+(a.z-p.z)*(b.z-a.z))<=edges[i]*edges[(i+1)%4]*.02;
  });
  const pitched=!simple&&shape==='gabled'&&rectangular&&!tags['roof:direction'];
- const rise=pitched?(dimensions.roofHeight??Math.min(.44,Math.min(...edges)*.29,dimensions.height*.25)):0;
+ const rise=pitched?Math.max(0,Math.min(dimensions.height-(dimensions.minimum??0),dimensions.roofHeight??Math.min(.44,Math.min(...edges)*.29,dimensions.height*.25))):0;
  const top=dimensions.height,eave=top-rise,roof=[],gables=[];
  if(!pitched){
   for(const triangle of triangulateRings(rings))roof.push(triangle.map(p=>[p.x,top,p.z]));

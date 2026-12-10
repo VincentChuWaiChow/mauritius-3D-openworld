@@ -1,8 +1,40 @@
 # Port Louis visual baseline — Phase A
 
-This is a repeatable **baseline**, not a visual upgrade. It keeps the existing
-renderer, geometry and bundled source data. No renderer migration, new night
-lighting, height enrichment or park extraction is included.
+Phase A established a repeatable baseline. Phase B now retains richer geometry
+and mapped public spaces in six pilot tiles, while keeping the same renderer and
+the original v1 tiles as fallback. There is no new night-lighting system or
+island-wide renderer/data migration.
+
+## Phase B pilot data and geometry
+
+The [pilot source register](../public/explorer/pilot/port-louis/README.md) records
+the immutable bounded OSM response, actual timestamp, checksum, query, licence
+and offline rebuild command. Six owner tiles activate **1,043 building records,
+9 mapped public-space polygons and 470 road fragments**. All original 5,549 tile
+files remain available. The mixed manifest records 63,728 unique building IDs and
+no duplicate IDs; outlines and their resolved parts remain separately traceable.
+
+The renderer handles Polygon/MultiPolygon courtyards, concave footprints, inner
+walls, minimum-height offsets, simple tagged gables and explicit flat
+approximations for unsupported roofs. Roads and tree clearance respect courtyard
+voids. Park surfaces are draped to the shared terrain below road/casing surfaces;
+their small drawing offsets are illustrative, not surveyed pavement elevations.
+Selection handles exterior and courtyard walls consistently. The building panel
+separates mapped heights, levels-derived estimates, representative defaults,
+source dates and uncertain parent relationships.
+
+One source conflict is retained and disclosed: Rainbow Bridge's total level
+count is lower than its minimum level. The minimum offset is not applied;
+vertical placement remains explicitly representative. No source value is edited
+to invent a bridge clearance. Three source parts have unresolved parents, and
+resolved links do not establish complete outline coverage. This milestone does
+not independently verify heights, facade colours, complex roof planes or road
+bridge/tunnel elevations. Unknown heights still use labelled fallback values.
+
+Pilot reads validate v2 geometry before caching. An unavailable/invalid pilot
+tile falls back explicitly to its unchanged v1 file; aborts do not start fallback
+reads. Acceptance captures require **zero** pilot fallback and retain geometry
+warnings rather than treating a degraded scene as a successful updated pilot.
 
 ## Fixed inputs
 
@@ -27,9 +59,10 @@ remain enabled. `little` and `dusk` use the **existing daylight lights** with
 different palettes. Dusk is not a coordinated dusk/night-lighting implementation;
 `night` is deliberately rejected rather than producing misleading evidence.
 
-The bundled inventory at the pinned source revision contains 63,724 building
+The original Phase A inventory at the pinned source revision contains 63,724 building
 records, 3,665 with usable positive height or level values, 60,059 using fallback
-height, and zero streamed park polygons. Mapped levels converted to height are
+height, and zero streamed park polygons. Those are the preserved v1 assets, not
+the new mixed active inventory described above. Mapped levels converted to height are
 estimates; neither those nor mapped heights automatically mean surveyed values.
 
 ## Run the capture check
