@@ -4,16 +4,29 @@ import {fromGeo} from '../core/geometry.js';
 import {loadRoadData} from '../roads/road-data.js';
 import {clearRoadSelection,selectRoad} from '../roads/road-selection.js';
 import {$} from './dom.js';
-import {marineSource} from './labels.js';
+import {clearPlaceSelection,freeLabel,marineSource} from './labels.js';
 import {panelAlpha,searchPlaces} from './search.js';
 import {withLandmarks} from '../world/landmarks.js';
 import {getMarineControls} from '../world/marine-layer.js';
 import {groundY} from '../world/primitives.js';
+export const placeKindLabel=kind=>String(kind??'Place').replaceAll('_',' ').replace(/^./,letter=>letter.toUpperCase());
 export function setupSearch(ctx){
  let places=null,matches=[],placesLoading=null,queryVersion=0;
  const input=$('place-query'),results=$('place-results'),status=$('search-status');
- function closeResults(){queryVersion++;results.hidden=true;document.body.classList.remove('search-active');}
+ const dismiss=$('dismiss-search');
+ function closeResults(){
+  const wasActive=!results.hidden||document.body.classList.contains('search-active');
+  queryVersion++;results.hidden=true;dismiss.hidden=true;document.body.classList.remove('search-active');
+  return wasActive;
+ }
  ctx.dismissSearch=closeResults;
+ dismiss.onclick=()=>{closeResults();ctx.renderer.domElement.focus();};
+ ctx.clearPlaceSelection=()=>{
+  if(!clearPlaceSelection(ctx))return false;
+  input.value='';closeResults();freeLabel(ctx,ctx.overviewMode);status.textContent='Place selection cleared. Search another place or choose a town.';
+  return true;
+ };
+ $('clear-place').onclick=()=>{ctx.clearPlaceSelection();ctx.renderer.domElement.focus();};
  function loadPlaces(){
   if(places)return Promise.resolve(true);
   if(!placesLoading){
@@ -38,8 +51,8 @@ export function setupSearch(ctx){
  async function update(){
   const token=++queryVersion,q=input.value.trim();
   matches=[];results.replaceChildren();results.hidden=true;
-  if(q.length<2){matches=[];results.replaceChildren();results.hidden=true;status.textContent='Type at least two characters';return;}
-  document.body.classList.add('search-active');
+  if(q.length<2){closeResults();status.textContent=q?'Type at least two characters':'Search a road by name and nearby town';return;}
+  document.body.classList.add('search-active');dismiss.hidden=false;
   let ready=false,marinePlaces=[],marineFailed=false,lastSignature=null;
   function paint(){
    if(!ready||token!==queryVersion)return;
@@ -63,9 +76,9 @@ export function setupSearch(ctx){
    const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('fill','none');icon.setAttribute('aria-hidden','true');
    const shape=document.createElementNS('http://www.w3.org/2000/svg','path');shape.setAttribute('d',result.type==='road'?'m8 3-4 18m12-18 4 18M12 4v3m0 4v3m0 4v2':'M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z');icon.append(shape);
    const copy=document.createElement('span'),name=document.createElement('strong'),location=document.createElement('small');name.textContent=item.name;
-   let context=result.type==='road'?item.locality:item.kind+' · Place';
-   if(item.marine)context=item.kind+' · '+Math.abs(item.center[1]).toFixed(3)+'°S '+item.center[0].toFixed(3)+'°E · OSM '+item.id;
-   if(result.type==='road'&&matches.filter(r=>r.type==='road'&&r.item.name===item.name&&r.item.locality===item.locality).length>1)context+=' · '+Math.abs(item.center[1]).toFixed(3)+'°S '+item.center[0].toFixed(3)+'°E · OSM '+item.wayIds[0];
+   let context=result.type==='road'?item.locality:placeKindLabel(item.kind);
+   if(item.marine)context=placeKindLabel(item.kind)+' · '+Math.abs(item.center[1]).toFixed(3)+'°S '+item.center[0].toFixed(3)+'°E';
+   if(result.type==='road'&&matches.filter(r=>r.type==='road'&&r.item.name===item.name&&r.item.locality===item.locality).length>1)context+=' · '+Math.abs(item.center[1]).toFixed(3)+'°S '+item.center[0].toFixed(3)+'°E';
    location.textContent=context;copy.append(name,location);button.append(icon,copy);button.onclick=()=>choose(result);li.append(button);results.append(li);
   }
   if(focused)[...results.querySelectorAll('button')].find(b=>b.dataset.resultKey===focused)?.focus({preventScroll:true});
@@ -80,7 +93,8 @@ export function setupSearch(ctx){
  input.addEventListener('input',update);
  input.addEventListener('focus',async()=>{
   if(places&&ctx.roadIndex)return;
-  const token=++queryVersion;document.body.classList.add('search-active');
+  const token=++queryVersion;
+  if(input.value.trim().length>=2){document.body.classList.add('search-active');dismiss.hidden=false;}
   const [placesOK]=await Promise.all([loadPlaces(),loadRoadData(ctx,true)]);
   if(placesOK&&token===queryVersion)void update();
  });
@@ -90,7 +104,11 @@ export function setupSearch(ctx){
   e.preventDefault();const query=input.value.trim().toLocaleLowerCase(),exact=matches.filter(result=>result.item.name.toLocaleLowerCase()===query);
   if(matches.length===1)choose(matches[0]);else if(exact.length===1)choose(exact[0]);else if(matches.length){status.textContent='Choose the road or place and its location below.';results.querySelector('button')?.focus();}
  };
- document.querySelector('.place-search').addEventListener('keydown',e=>{if(e.key==='Escape'){closeResults();input.focus();}});
+ document.querySelector('.place-search').addEventListener('keydown',e=>{
+  // A higher overlay owns Escape even when keyboard focus is still in search.
+  if(e.key!=='Escape'||!$('layers-panel').hidden||$('about').open)return;
+  if(closeResults()){e.preventDefault();e.stopPropagation();input.focus();}
+ });
  const slider=$('panel-transparency');
  function transparency(){document.documentElement.style.setProperty('--panel-alpha',panelAlpha(slider.value));$('transparency-value').value=slider.value+'%';}
  slider.oninput=transparency;transparency();

@@ -154,3 +154,48 @@ data, geographic review and measured performance on named devices.
 Copied upstream code must retain its MIT notices; dataset/provider terms are
 separate. No upstream code, baked city, imagery or live-feed credentials are
 imported by this phase.
+
+## Impeccable interaction refinement (11 December 2026)
+
+The existing renderer, pastel identity and map assets are retained. The refinement
+adds a labelled selected-place point, search dismissal/recovery, a bounded
+**Buildings in view** keyboard selector, map-focus-only shortcuts, topmost-first
+Escape handling, appearance-first settings, a compact phone sheet, task-first
+help and mixed-vintage source disclosure. Exact mesh-triangle ownership fixes
+decorative-surface picking without expanding footprints into courtyards. Empty
+polygon components fail before tile caching or completed-scene disposal.
+
+### Verification
+
+| Check | Result |
+|---|---|
+| `npm test` | PASS: 283 tests, no failures/skips |
+| `npm run build` | PASS; production fixture/chunk guards remain enforced |
+| `node scripts/browser-checks/check-impeccable-browser.mjs` | PASS: real keyboard selection, focus/held-key cleanup, layered Escape including search focus, place locator and query-clear recovery; 1440x900,390x844,320x568,960x540 |
+| `node scripts/browser-checks/check-layer-layout-browser.mjs` | PASS: nine viewports, all nine layer bindings, native disclosures, targets, focus, scrolling, provider controls and status wrapping |
+| Native Impeccable `shot` | Desktop/phone captures inspected; source identity preserved |
+| `graphify update .` | PASS: local AST navigation refreshed; not correctness evidence |
+
+Both browser scripts expect a dedicated local Chrome DevTools endpoint and a
+production preview. Set `CHROME_DEBUG_URL`, `APP_URL` and `SCREENSHOT_DIR`; the
+checks block external providers. The Impeccable grader defaults to ports9240/4183.
+The layer-layout grader also exercises the software-canvas fallback. An initial
+grader failure was an incomplete CDP Enter event, not a product failure; the
+grader now sends text-bearing Enter and checks native disclosure activation.
+
+**Visual acceptance remains open:** headless WebGL captures consistently show a
+blue canvas patch above the mobile settings sheet. The software-canvas capture
+is correct; neither DOM layering changes nor continuous redraw resolved the
+headless patch. A normal-window comparison could not run because Chrome crashed
+on missing GNOME antialiasing settings. No speculative renderer workaround or
+system configuration change was made. Verify this view on a normal GPU browser
+before approving mobile visual acceptance. Physical-device, screen-reader and
+native-GPU performance certification are also unverified. The baseline critique
+score is not an after-fix score, and its backlog remains open.
+
+Source ownership: geometry/streaming tests; core keyboard and UI interaction;
+visible-building selector; search/labels, HTML/CSS and help/provenance; browser
+and production-page regression guards. Three disjoint workers implemented the
+changes; a separate configured `gpt-6.1-sol`/high code reviewer identified the
+local-search Escape integration gap, which received a combined propagation
+regression. Effective worker/reviewer model isolation was not runtime-attested.

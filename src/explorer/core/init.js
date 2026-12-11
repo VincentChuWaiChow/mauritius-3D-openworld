@@ -29,12 +29,7 @@ export async function init(ctx,systems){try{
    const hit=ctx.raycaster.ray.intersectPlane(new THREE.Plane(vector(0,1,0),-ctx.controls.target.y),new THREE.Vector3());
    queueZoom(ctx,Math.exp(THREE.MathUtils.clamp(e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?box.height:1)*.0025,-1,1)),hit);
  },{capture:true,passive:false});
- document.addEventListener('keydown',e=>{
-   if(!/^[wasd]$/i.test(e.key)||e.ctrlKey||e.metaKey||e.altKey||e.target.closest?.('input,select,textarea,[contenteditable=true]')||$('about').open)return;
-   e.preventDefault();ctx.animation=null;ctx.held.add(e.key.toLowerCase());
- });
- document.addEventListener('keyup',e=>ctx.held.delete(e.key.toLowerCase()));
- window.addEventListener('blur',()=>ctx.held.clear());
+ setupMapMovement(ctx);
  document.addEventListener('visibilitychange',()=>onVisibilityChange(ctx,systems));
  ctx.scene.add(new THREE.HemisphereLight('#fffbe6','#7d8f6a',1.9));ctx.sun=new THREE.DirectionalLight('#fff7d7',2.0);ctx.sun.position.set(-100,250,140);ctx.sun.castShadow=true;ctx.sun.shadow.mapSize.set(2048,2048);ctx.sun.shadow.camera.left=-280;ctx.sun.shadow.camera.right=280;ctx.sun.shadow.camera.top=280;ctx.sun.shadow.camera.bottom=-280;ctx.sun.shadow.camera.near=1;ctx.sun.shadow.camera.far=1700;ctx.sun.shadow.bias=-.0003;ctx.scene.add(ctx.sun);ctx.scene.add(ctx.sun.target);
  try{const terrainResponse=await fetch(ctx.assets+'terrain-mesh.json');ctx.terrainMeshes=terrainResponse.ok?await terrainResponse.json():null;}catch(error){ctx.terrainMeshes=null;}
@@ -42,3 +37,16 @@ export async function init(ctx,systems){try{
  ctx.tileIndex=new Set(streetIndex.keys);ctx.streetTileOverrides=streetIndex.overrides??{};
  setupInteraction(ctx,systems);goRegion(ctx,'port-louis',false);$('world-status').textContent='Building close-up · Port Louis';$('loading').hidden=true;requestAnimationFrame(time=>tick(ctx,systems,time));
  }catch(e){$('loading').hidden=true;$('error').hidden=false;$('error-message').textContent=e.message;console.error(e);}}
+
+// Character shortcuts belong to the focused map, never document-wide controls.
+export function setupMapMovement(ctx,doc=document,win=window){
+ const canvas=ctx.renderer.domElement;
+ canvas.addEventListener('keydown',e=>{
+  if(e.target!==canvas||doc.activeElement!==canvas||!/^[wasd]$/i.test(e.key)||e.ctrlKey||e.metaKey||e.altKey||doc.getElementById('about').open)return;
+  e.preventDefault();ctx.animation=null;ctx.held.add(e.key.toLowerCase());
+ });
+ // Keyup must clear a held key even if focus moved or a dialog opened meanwhile.
+ doc.addEventListener('keyup',e=>ctx.held.delete(e.key.toLowerCase()));
+ canvas.addEventListener('blur',()=>ctx.held.clear());
+ win.addEventListener('blur',()=>ctx.held.clear());
+}
