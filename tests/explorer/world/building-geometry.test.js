@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {Vector3} from 'three';
+import {Vector3,Raycaster} from 'three';
+import {readFileSync} from 'node:fs';
 import {featurePolygons,buildingDimensions,buildingRoof,containsFootprint,pickBuilding,renderableBuildings,featureKey} from '../../../src/explorer/world/building-geometry.js';
 import {selectLook} from '../../../src/explorer/world/style.js';
 import {createStreetLayout} from '../../../src/explorer/roads/street-layout.js';
@@ -69,7 +70,7 @@ test('courtyard roads remain open and canopy clearance uses the inner wall',()=>
  assert.equal(layout.canPlant({x:3.05,z:5},.4),false);
 });
 function scene(){
- const nodes=new Map();globalThis.document={getElementById:id=>{if(!nodes.has(id))nodes.set(id,{});return nodes.get(id);},querySelectorAll:()=>[]};
+ const nodes=new Map();globalThis.document={getElementById:id=>{if(!nodes.has(id))nodes.set(id,{append(){}});return nodes.get(id);},querySelectorAll:()=>[],createElement:()=>({setAttribute(){},querySelector:()=>({}),remove(){}})};
  const ctx={root:new Group(),markers:[],buildingHits:[],cars:[],cpuFaces:[],groups:{},selectedBuilding:null,roadTapVersion:0,
   data:{land:[],mainRoads:[],regions:[]},colors:{...THEMES.little},heightScale:1,demActive:false,terrainMeshes:null,software:false,
   controls:{target:new Vector3()},textures:()=>null,trafficLines:[],selectedRoad:null,marineControls:null,markDirty(){}};
@@ -102,6 +103,72 @@ test('production inferred gable never creates geometry below its minimum height'
  buildWorld(ctx,{id:'free',roads:[],parks:[],buildings:[b],simple:false});
  const vertices=meshTriangles(ctx.groups.buildings).flat();
  assert(vertices.every(v=>v[1]>=.9-1e-6&&v[1]<=1+1e-6));
+});
+test('actual Bank of Mauritius compiled equipment and every first-hit window retain their owner',()=>{
+ const tile=JSON.parse(readFileSync(new URL('../../../public/explorer/pilot/port-louis/tiles/100_167.json',import.meta.url),'utf8'));
+ const b=tile.buildings.find(b=>b.id===495749401),{ctx}=scene();assert(b);
+ buildWorld(ctx,{id:'free',roads:[],parks:[],buildings:[b],simple:false});ctx.root.updateMatrixWorld(true);
+ const entry=ctx.buildingHits[0],meshes=ctx.groups.buildings.children;
+ const [equipment]=new Raycaster(entry.center.clone().add(new Vector3(0,10,0)),new Vector3(0,-1,0)).intersectObjects(meshes,false);
+ assert.equal(equipment.object.userData.color,'#a7ad9b');assert(equipment.point.y>entry.topY);
+ assert.equal(pickBuilding(ctx.buildingHits,equipment.point,equipment),entry);
+ const windows=meshes.find(mesh=>mesh.userData.color==='#456665'),positions=windows.geometry.attributes.position.array;
+ let tested=0;
+ for(let i=0;i<positions.length;i+=9){
+  const a=new Vector3(...positions.slice(i,i+3)),b=new Vector3(...positions.slice(i+3,i+6)),c=new Vector3(...positions.slice(i+6,i+9));
+  const center=a.clone().add(b).add(c).multiplyScalar(1/3),normal=b.clone().sub(a).cross(c.clone().sub(a)).normalize();
+  const [hit]=new Raycaster(center.clone().addScaledVector(normal,1),normal.clone().negate()).intersectObjects(meshes,false);
+  if(!hit||hit.object!==windows||hit.point.distanceTo(center)>.001)continue;
+  tested++;assert.equal(pickBuilding(ctx.buildingHits,hit.point,hit),entry);
+ }
+ assert.equal(tested,676,'Actual exterior-window first-hit regression coverage');
+});
+test('merged face ranges distinguish adjacent parts and multipolygon components without filling courtyards',()=>{
+ const {ctx}=scene(),make=(id,coordinates,parentId)=>({id,parentId,tags:{height:'10','roof:shape':'flat'},geometry:{type:'MultiPolygon',coordinates:coordinates.map(geographic)}});
+ const parent=make(12,[[ring(0,0,20,10)]]),part=make(24,[[ring(0,0,4,4)],[ring(10,0,4,4),ring(11,1,2,2)]],12);
+ const neighbor=make(36,[[ring(4.01,0,4,4)]],12);
+ buildWorld(ctx,{id:'free',roads:[],parks:[],buildings:[parent,part,neighbor],simple:false});ctx.root.updateMatrixWorld(true);
+ assert.deepEqual(ctx.buildingHits.map(e=>e.b.id),[24,24,36]);
+ const entries=[...ctx.buildingHits].reverse(),meshes=ctx.groups.buildings.children;
+ // All three entries share each palette bucket: compilation must retain each
+ // component's exact nonzero range offsets, not just its color or parent ID.
+ for(const mesh of meshes){
+  const ranges=mesh.userData.buildingRanges;assert(ranges?.length);
+  assert.equal(ranges[0].start,0);
+  for(let i=1;i<ranges.length;i++)assert.equal(ranges[i-1].end,ranges[i].start);
+  assert.equal(ranges.at(-1).end,mesh.geometry.attributes.position.count/3);
+ }
+ for(const [x,z,id] of [[2,2,24],[10.5,2,24],[6,2,36]]){
+  const [hit]=new Raycaster(new Vector3(x,5,z),new Vector3(0,-1,0)).intersectObjects(meshes,false);
+  assert.equal(pickBuilding(entries,hit.point,hit).b.id,id);
+ }
+ const windows=meshes.find(mesh=>mesh.userData.color==='#456665'),a=windows.geometry.attributes.position.array;
+ let sharedEdgeHit=false;
+ for(let i=0;i<a.length;i+=9){
+  if(Math.abs(a[i]-4.016)>.00001||Math.abs(a[i+3]-4.016)>.00001||Math.abs(a[i+6]-4.016)>.00001)continue;
+  const center=new Vector3((a[i]+a[i+3]+a[i+6])/3,(a[i+1]+a[i+4]+a[i+7])/3,(a[i+2]+a[i+5]+a[i+8])/3);
+  const [hit]=new Raycaster(center.clone().add(new Vector3(.005,0,0)),new Vector3(-1,0,0)).intersectObjects(meshes,false);
+  assert.equal(hit.object,windows);assert.equal(pickBuilding(entries,hit.point).b.id,36,'Point-only attribution is ambiguous inside the neighbor');
+  assert.equal(pickBuilding(entries,hit.point,hit).b.id,24,'Exact rendered face belongs to the first part');sharedEdgeHit=true;break;
+ }
+ assert(sharedEdgeHit);
+ assert.deepEqual(new Raycaster(new Vector3(12,5,2),new Vector3(0,-1,0)).intersectObjects(meshes,false),[]);
+ assert.equal(pickBuilding(entries,{x:12,y:1,z:2}),undefined);
+});
+test('empty footprint components fail preflight without disposing a completed world',()=>{
+ for(const geometry of [
+  {type:'Polygon',coordinates:[]},{type:'Polygon',coordinates:[[]]},
+  {type:'MultiPolygon',coordinates:[]},{type:'MultiPolygon',coordinates:[[]]},
+  {type:'MultiPolygon',coordinates:[[outer],[]]},{type:'MultiPolygon',coordinates:[[outer,[]]]}
+ ]){
+  const {ctx}=scene();buildWorld(ctx,{id:'free',roads:[],parks:[],buildings:[{...courtyard,geometry:{type:'Polygon',coordinates:geographic([outer,hole])}}],simple:true});
+  const children=[...ctx.root.children],hits=ctx.buildingHits,mesh=ctx.groups.buildings.children[0];let disposed=false;
+  mesh.geometry.addEventListener('dispose',()=>{disposed=true;});
+  for(const collection of ['buildings','parks']){
+   assert.throws(()=>buildWorld(ctx,{id:'free',roads:[],parks:[],buildings:[],[collection]:[{id:99,geometry}],simple:true}),/footprint/);
+   assert.deepEqual(ctx.root.children,children);assert.equal(ctx.buildingHits,hits);assert.equal(disposed,false);
+  }
+ }
 });
 test('production part volumes omit their outline; public-space holes survive scene assembly',()=>{
  const {ctx}=scene();

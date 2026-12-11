@@ -27,6 +27,27 @@ test('cancelled pilot reads never fetch fallback data; undeclared paths are reje
  assert.equal(calls,1);
  await assert.rejects(loadStreetTile(assets,'100_167',{'100_167':'../../other.json'},new AbortController().signal,async()=>reply(old)),/Invalid pilot tile path/);
 });
+test('empty pilot Polygon/MultiPolygon components and rings fall back before caching',async()=>{
+ const ring=[[0,0],[1,0],[1,1],[0,0]];
+ for(const geometry of [
+  {type:'Polygon',coordinates:[]},{type:'Polygon',coordinates:[[]]},
+  {type:'MultiPolygon',coordinates:[]},{type:'MultiPolygon',coordinates:[[]]},
+  {type:'MultiPolygon',coordinates:[[ring],[]]},{type:'MultiPolygon',coordinates:[[ring,[]]]}
+ ])for(const collection of ['buildings','parks']){
+  const tile={...modern,[collection]:[{id:1,geometry}]},before=JSON.stringify(tile),calls=[];
+  const result=await loadStreetTile(assets,'100_167',overrides,new AbortController().signal,async url=>{calls.push(url);return reply(calls.length===1?tile:old);});
+  assert.deepEqual(calls,[assets+overrides['100_167'],assets+'tiles/100_167.json']);
+  assert.equal(result.pilotFallback,true);assert.deepEqual(result.buildings,old.buildings);assert.deepEqual(result.parks,old.parks);
+  assert.equal(JSON.stringify(tile),before,'Validation does not modify source observations');
+ }
+});
+test('abort after receiving malformed pilot geometry still never starts fallback',async()=>{
+ const abort=new AbortController();let calls=0;
+ await assert.rejects(loadStreetTile(assets,'100_167',overrides,abort.signal,async()=>{
+  calls++;abort.abort();return reply({...modern,buildings:[{id:1,geometry:{type:'Polygon',coordinates:[]}}]});
+ }),/footprint/);
+ assert.equal(calls,1);
+});
 test('every activated pilot tile passes the actual runtime validator with no fallback',async()=>{
  const manifest=JSON.parse(await readFile(new URL('../../../public/explorer/tiles/index.json',import.meta.url),'utf8'));
  const issues=[];let parks=0;

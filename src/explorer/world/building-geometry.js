@@ -26,7 +26,9 @@ export function featurePolygons(feature,convert=fromGeo){
  const polygons=!geometry?[[Array.isArray(feature)?feature:feature.points]]:
   geometry.type==='Polygon'?[geometry.coordinates]:geometry.type==='MultiPolygon'?geometry.coordinates:null;
  if(!Array.isArray(polygons)||!polygons.length)throw Error('Unsupported footprint geometry');
- return polygons.map(polygon=>polygon.map((ring,index)=>{
+ return polygons.map(polygon=>{
+  if(!Array.isArray(polygon)||!polygon.length)throw Error('Invalid footprint polygon');
+  return polygon.map((ring,index)=>{
   if(!Array.isArray(ring)||ring.length<4||ring.some(p=>!Array.isArray(p)||p.length!==2||!p.every(Number.isFinite)))throw Error('Invalid footprint ring');
   if(ring[0][0]!==ring.at(-1)[0]||ring[0][1]!==ring.at(-1)[1])throw Error('Open footprint ring');
   const points=ring.slice(0,-1).map(convert);
@@ -37,7 +39,8 @@ export function featurePolygons(feature,convert=fromGeo){
    if((index===0&&area>0)||(index>0&&area<0))points.reverse();
   }
   return points;
- }));
+  });
+ });
 }
 export function containsFootprint(point,polygons){
  // Ray hits use float32 mesh vertices while source projection uses doubles.
@@ -50,7 +53,15 @@ export function containsFootprint(point,polygons){
  });
  return polygons.some(([outer,...holes])=>onRing(outer)||holes.some(onRing)||(inPolygon(point,outer)&&!holes.some(hole=>inPolygon(point,hole))));
 }
-export function pickBuilding(entries,point){
+export function pickBuilding(entries,point,intersection){
+ // Decorations extend beyond the structural footprint/height. Resolve the
+ // actual rendered triangle instead of inflating footprints into courtyards
+ // or nearby buildings. Two-argument callers keep structural point picking.
+ const ranges=intersection?.object?.userData.buildingRanges;
+ if(ranges){
+  const owner=Number.isInteger(intersection.faceIndex)?ranges.find(range=>intersection.faceIndex>=range.start&&intersection.faceIndex<range.end)?.entry:undefined;
+  return entries.includes(owner)?owner:undefined;
+ }
  return entries.find(entry=>containsFootprint(point,entry.polygons??[[entry.points]])&&
   (entry.bottomY==null||(point.y>=entry.bottomY-.001&&point.y<=entry.topY+.001)));
 }

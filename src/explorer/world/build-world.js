@@ -43,6 +43,7 @@ export function buildWorld(ctx,region,isOverview=false){
    [{wayId:road.id,points:points.map(p=>p.setY(.06))}];
  });
  const land=group(ctx,'land'),road=group(ctx,'roads'),nature=group(ctx,'nature'),build=group(ctx,'buildings'),traffic=group(ctx,'traffic');
+ const buildingRanges=new Map();
  group(ctx,'flow');
  const polys=ctx.data.land.map(r=>r.slice(0,-1).map(fromGeo));
  const currentMesh=ctx.terrainMeshes?.overview;
@@ -64,6 +65,7 @@ export function buildWorld(ctx,region,isOverview=false){
  if(!isOverview){
  for(const park of parks)for(const [outer,...holes] of park)polygon(ctx,nature,ctx.colors.park,outer,.025,holes);
  for(const plan of buildings)for(const rings of plan.polygons){
+  const starts=new Map([...(build.userData.buckets??[])].map(([color,positions])=>[color,positions.length/9]));
   const {b,dimensions,look}=plan,[p,...holes]=rings;
   const bounds=new THREE.Box3().setFromPoints(p),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
   const h=dimensions.height,known=dimensions.known;
@@ -96,8 +98,17 @@ export function buildWorld(ctx,region,isOverview=false){
   if(!region.simple&&!(roofInfo?roofInfo.gables.length:look.pitched)&&look.equipment&&size.x>.9&&size.z>.9&&!holes.length){
     box(build,'#a7ad9b',center.x,ground+h,center.z,Math.min(size.x*.26,.85),.12,Math.min(size.z*.24,.8));
   }
-  ctx.buildingHits.push({b,points:p,polygons:[rings],center:vector(center.x,ground+h,center.z),height:h,ground,known,
-   bottomY:bottom,topY:ground+h+(b.geometry?0:.44),heightInfo:dimensions,roofInfo});
+  const entry={b,points:p,polygons:[rings],center:vector(center.x,ground+h,center.z),height:h,ground,known,
+   bottomY:bottom,topY:ground+h+(b.geometry?0:.44),heightInfo:dimensions,roofInfo};
+  ctx.buildingHits.push(entry);
+  // tri/quad append nine position values per triangle to each color bucket.
+  // compile preserves this order in a non-indexed BufferGeometry, so its
+  // raycast faceIndex addresses these exact half-open triangle ranges.
+  for(const [color,positions] of build.userData.buckets??[]){
+   const start=starts.get(color)??0,end=positions.length/9;if(end===start)continue;
+   if(!buildingRanges.has(color))buildingRanges.set(color,[]);
+   buildingRanges.get(color).push({start,end,entry});
+  }
  }
  for(const t of roadsideTrees(region,polys,streetLayout)){if(t.palm)palm(ctx,nature,t.x,t.z,t.size);else tree(ctx,nature,t.x,t.z,t.size,t.seed);}
  for(const b of ctx.buildingHits.filter(b=>b.b.name).slice(0,8)){const icon=/bank/i.test(b.b.name)?'🏦':/mosq|church|temple/i.test(b.b.name)?'🏛':/market|shop|store/i.test(b.b.name)?'🛍':'📍';marker(ctx,b.b.name,icon,b.center,()=>showBuilding(ctx,b));}
@@ -117,6 +128,7 @@ export function buildWorld(ctx,region,isOverview=false){
  // Overview uses DEM only. Named illustrative scenery loads in nearby detail views.
  }
  for(const g of [land,road,nature,build])compile(ctx,g);
+ for(const mesh of build.children)mesh.userData.buildingRanges=buildingRanges.get(mesh.userData.color);
  document.querySelectorAll('[data-layer]').forEach(input=>ctx.groups[input.dataset.layer].visible=input.checked);
  if(ctx.trafficLines.length && !isOverview)drawTraffic(ctx);
  if(ctx.selectedRoad?.paths)drawSelectedRoad(ctx);
