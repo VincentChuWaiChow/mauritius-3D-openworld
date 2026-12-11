@@ -107,6 +107,7 @@ built in `main.js`, so tests can observe or replace them.
 | `npm test` | all unit tests (`tests/**/*.test.js`) |
 | `npm run check:<name>` | one browser check, e.g. `check:explorer`, `check:classic`; most need a Chrome debugger and a running preview (see each script's header) |
 | `npm run data:<name> -- <args>` | a Python data builder: `streets`, `roads`, `places`, `marine`, `scene`, `textures` |
+| `npm run data:hotspots` | rebuilds `public/explorer/hotspots/index.json` from `scripts/data/hotspots-source.json` (see [docs/hotspots.md](./docs/hotspots.md)) |
 | `npm run data:verify-live -- [Overpass URL]` | checks the bundled map data against live OpenStreetMap (default endpoint: overpass-api.de); needs the network (see [docs/map/README.md](./docs/map/README.md)) |
 
 `check:classic` compares 53 steps of the classic page with
@@ -192,6 +193,7 @@ The bundled extracts were built from the **2026-11-15T21:22:28Z** Geofabrik Maur
 - Live views use up to 25 visible OSM raster tiles and public Mapzen Terrarium DEM data (z10 overview/z12 detail). Raster classification includes embedded labels and is approximate. No raster tiles are bundled or bulk-prefetched.
 - Live buildings use a deadline-bounded Overpass request. Missing, rate-limited or stalled services are reported without claiming the scene is complete.
 - Procedural texture PNGs are not photographs. See [the material study](PHOTO_REFERENCES.md).
+- Tourist hotspots: 19 places named by the tourism ministry, UNESCO or other sources show a credited Wikimedia Commons photo or an AI 3D CGI render of it (**Layers & Style › Tourist hotspot pictures**). Each has its location checked against Wikidata: 15 verified, 2 need review, 2 single-source. The renders are labelled illustrations and do not change the 3D map. See [docs/hotspots.md](docs/hotspots.md).
 
 ## Implementation
 
@@ -252,6 +254,7 @@ Browser evidence for this recovery is under `.workflow/ultracode/world-recovery/
 - Live standard tiles follow the [OSMF tile policy](https://operations.osmfoundation.org/policies/tiles/).
 - Live elevation: [Mapzen terrain via AWS Open Data](https://registry.opendata.aws/terrain-tiles/).
 - Application code: MIT. Material PNGs are original procedural textures.
+- Hotspot photos: Wikimedia Commons, each under its own licence (CC0, public domain, CC BY, CC BY-SA or FAL), credited in the app and in `public/explorer/hotspots/index.json`. The AI CGI renders made from them carry the same licence as their photo.
 
 ### Chamarel scenery (illustrative)
 

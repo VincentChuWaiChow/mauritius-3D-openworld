@@ -7,6 +7,7 @@ import {$} from './dom.js';
 import {clearPlaceSelection,freeLabel,marineSource} from './labels.js';
 import {panelAlpha,searchPlaces} from './search.js';
 import {withLandmarks} from '../world/landmarks.js';
+import {loadHotspots,renderHotspot,setupHotspotMedia,withHotspots} from './hotspot-media.js';
 import {getMarineControls} from '../world/marine-layer.js';
 import {groundY} from '../world/primitives.js';
 export const placeKindLabel=kind=>String(kind??'Place').replaceAll('_',' ').replace(/^./,letter=>letter.toUpperCase());
@@ -14,6 +15,7 @@ export function setupSearch(ctx){
  let places=null,matches=[],placesLoading=null,queryVersion=0;
  const input=$('place-query'),results=$('place-results'),status=$('search-status');
  const dismiss=$('dismiss-search');
+ setupHotspotMedia(ctx);
  function closeResults(){
   const wasActive=!results.hidden||document.body.classList.contains('search-active');
   queryVersion++;results.hidden=true;dismiss.hidden=true;document.body.classList.remove('search-active');
@@ -31,8 +33,9 @@ export function setupSearch(ctx){
   if(places)return Promise.resolve(true);
   if(!placesLoading){
    status.textContent='Loading place search…';
-   placesLoading=fetch(ctx.assets+'places.json').then(r=>{if(!r.ok)throw Error();return r.json();})
-    .then(d=>{places=withLandmarks(d.places);return true;})
+   // Hotspots are optional: if their register fails, search still works without them.
+   placesLoading=Promise.all([fetch(ctx.assets+'places.json').then(r=>{if(!r.ok)throw Error();return r.json();}),loadHotspots(ctx.assets)])
+    .then(([d,hotspots])=>{places=withHotspots(withLandmarks(d.places),hotspots);return true;})
     .catch(()=>{status.textContent='Place search unavailable. Focus or type to retry.';return false;})
     .finally(()=>{placesLoading=null;});
   }
@@ -46,7 +49,7 @@ export function setupSearch(ctx){
   const target=fromGeo(place.center);target.y=groundY(ctx,target);
   pose(ctx,target,false,!ctx.reducedMotion.matches,'close');if(place.scenery&&ctx.animation)ctx.animation.end=place.view??75;if(place.marine){const marineView=place.view*Math.max(1,ctx.host.clientHeight/ctx.host.clientWidth);if(ctx.animation)ctx.animation.end=marineView;else setView(ctx,marineView);void getMarineControls(ctx).then(m=>m.setEnabled(true)).catch(()=>{});}marineSource(place);input.value=place.name;
   $('region-name').textContent=place.name;$('region-description').textContent=place.description??'Explore the surrounding streets and landscape with WASD or the mouse.';
-  status.textContent='Exploring '+place.name;
+  renderHotspot(ctx);status.textContent='Exploring '+place.name;
  }
  async function update(){
   const token=++queryVersion,q=input.value.trim();

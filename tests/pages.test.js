@@ -51,7 +51,7 @@ test('production assets and textures work under the GitHub Pages project path', 
       assert.ok(bytes <= 625_000, `${page} eager JS grew beyond the 625 kB baseline guard: ${bytes}`);
     }
     const explorer = await readFile(join(outDir, 'index.html'), 'utf8');
-    for (const id of ['place-locator','clear-place','dismiss-search','explore-help-title'])
+    for (const id of ['place-locator','clear-place','dismiss-search','explore-help-title','hotspot-mode','hotspot-media','hotspot-image'])
       assert.ok(explorer.includes(`id="${id}"`), `${id} remains available in production`);
     assert.match(explorer, /Selected map point/);
     assert.match(explorer, /baseline extract dated 12 November 2026/);
