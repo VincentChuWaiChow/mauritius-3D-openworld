@@ -1,5 +1,5 @@
 import {ribbon} from './road-ribbon.js';
-import {ShapeUtils,Vector2} from 'three';
+import {triangulateRings} from '../core/geometry.js';
 
 // Illustrated widths, in 10-metre scene units; not surveyed carriageway widths.
 export function roadStyle(kind){
@@ -67,9 +67,10 @@ function subtractTriangle(polygon,triangle){
 class PolygonIndex{
  constructor(polygons){
   this.cells=new Map();
-  for(const polygon of polygons){
-   if(polygon.length<3)continue;
-   const box=bounds(polygon);
+  for(const item of polygons){
+   const polygon=Array.isArray(item)?{outer:item,holes:[]}:item;
+   if(polygon.outer.length<3)continue;
+   const box=bounds(polygon.outer);
    this.visit(box,key=>{if(!this.cells.has(key))this.cells.set(key,[]);this.cells.get(key).push(polygon);});
   }
  }
@@ -82,8 +83,9 @@ class PolygonIndex{
  }
  touchesCircle(p,radius){
   for(const polygon of this.query(bounds([p],radius))){
-   if(inside(p,polygon))return true;
-   for(let i=0;i<polygon.length;i++)if(pointDistance(p,polygon[i],polygon[(i+1)%polygon.length])<=radius)return true;
+   if(inside(p,polygon.outer)&&!polygon.holes.some(hole=>inside(p,hole)))return true;
+   for(const ring of [polygon.outer,...polygon.holes])
+    for(let i=0;i<ring.length;i++)if(pointDistance(p,ring[i],ring[(i+1)%ring.length])<=radius)return true;
   }
   return false;
  }
@@ -98,11 +100,10 @@ export function createStreetLayout(buildings,roads){
    if(Math.abs(area(triangle))>1e-10)pieces.push(triangle);
   }
   for(const polygon of footprints.query(box)){
-   if(!overlap(box,bounds(polygon)))continue;
+   if(!overlap(box,bounds(polygon.outer)))continue;
    if(!triangulated.has(polygon)){
-    const faces=ShapeUtils.triangulateShape(polygon.map(p=>new Vector2(p.x,p.z)),[]);
-    triangulated.set(polygon,faces.map(face=>{
-     const triangle=face.map(i=>polygon[i]);return area(triangle)<0?triangle.reverse():triangle;
+    triangulated.set(polygon,triangulateRings([polygon.outer,...polygon.holes]).map(face=>{
+     const triangle=[...face];return area(triangle)<0?triangle.reverse():triangle;
     }).filter(triangle=>Math.abs(area(triangle))>1e-10));
    }
    for(const triangle of triangulated.get(polygon)){

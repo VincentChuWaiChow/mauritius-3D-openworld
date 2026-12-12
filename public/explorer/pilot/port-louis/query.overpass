@@ -1,0 +1,10 @@
+[out:json][timeout:45][maxsize:12582912];
+(
+ nwr["building"](-20.17,57.49,-20.15,57.515);
+ nwr["building:part"](-20.17,57.49,-20.15,57.515);
+ nwr["leisure"~"^(park|garden)$"](-20.17,57.49,-20.15,57.515);
+ way["highway"](-20.17,57.49,-20.15,57.515);
+ rel["type"="building"](-20.17,57.49,-20.15,57.515);
+);
+(._;>;);
+out body geom;

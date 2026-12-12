@@ -42,7 +42,8 @@ try{
   assert.deepEqual(await ev(`(()=>{
     const dialog=document.querySelector('#about'),heading=dialog.querySelector('h2');
     return {open:dialog.open,heading:heading.textContent,lead:heading.nextElementSibling.tagName,eyebrows:document.querySelectorAll('.eyebrow').length};
-  })()`),{open:true,heading:'Welcome to Mauritius Life.',lead:'P',eyebrows:0});
+  })()`),{open:true,heading:'Welcome to Mauritius Life.',lead:'SECTION',eyebrows:0});
+  assert.ok(await ev("document.querySelector('#explore-help-title').textContent.includes('Find your way')"),'Help starts with exploration instructions');
   await ev("document.querySelector('#close-about').click()");
   await ev("document.querySelector('#layers-button').click()");
   assert.equal(await ev("document.querySelector('#layers-button').getAttribute('aria-expanded')"),'true');
@@ -84,6 +85,9 @@ try{
     await ev("document.querySelector('#layers-button').click()");
     assert.equal(await ev("document.activeElement.id"),'close-layers','Opening focuses the visible exit');
     assert.equal(await ev("(()=>{const e=document.querySelector('#close-layers'),r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))})()"),true,'Close must not be behind another overlay');
+    // Layer controls are intentionally disclosed after appearance adjustments.
+    // Open their native disclosure before measuring the existing nine-tile grid.
+    await ev("document.querySelector('.map-layer-settings').open=true");
     const layout=await ev(`(()=>{
       const p=document.querySelector('#layers-panel'),grid=p.querySelector('.layer-grid');p.scrollTop=0;
       const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom,right:r.right}};

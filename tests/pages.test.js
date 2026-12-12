@@ -12,6 +12,11 @@ test('production assets and textures work under the GitHub Pages project path', 
     await build({ logLevel: 'silent', define: { 'import.meta.env.VITE_MAPBOX_PUBLIC_TOKEN': JSON.stringify('pk.fixture') },
       build: { outDir, emptyOutDir: true, manifest: true } });
     const manifest = JSON.parse(await readFile(join(outDir, '.vite/manifest.json'), 'utf8'));
+    assert.ok(!Object.keys(manifest).some(key => key.includes('visual-fixture')), 'DEV fixture must not emit a production chunk');
+    for (const chunk of Object.values(manifest)) {
+      if (chunk.file.endsWith('.js'))
+        assert.doesNotMatch(await readFile(join(outDir, chunk.file), 'utf8'), /__MU_VISUAL__|Invalid Phase A visual fixture/, 'DEV fixture API must not ship');
+    }
     const eager = key => {
       const seen = new Set();
       function visit(id) {
@@ -46,6 +51,11 @@ test('production assets and textures work under the GitHub Pages project path', 
       assert.ok(bytes <= 625_000, `${page} eager JS grew beyond the 625 kB baseline guard: ${bytes}`);
     }
     const explorer = await readFile(join(outDir, 'index.html'), 'utf8');
+    for (const id of ['place-locator','clear-place','dismiss-search','explore-help-title','hotspot-mode','hotspot-media','hotspot-image'])
+      assert.ok(explorer.includes(`id="${id}"`), `${id} remains available in production`);
+    assert.match(explorer, /Selected map point/);
+    assert.match(explorer, /baseline extract dated 12 November 2026/);
+    assert.match(explorer, /six Port Louis pilot cells[\s\S]*?10 December 2026/);
     const entry = explorer.match(/<script[^>]+src="([^"]+)"/)?.[1];
     assert.ok(entry?.startsWith(base) && explorer.includes('id="world"'));
     const bundle = await readFile(join(outDir, entry.slice(base.length)), 'utf8');

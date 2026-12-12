@@ -25,6 +25,7 @@
     "data:marine": "python3 scripts/data/build-marine-data.py",
     "data:scene": "python3 scripts/data/build-scene-data.py",
     "data:textures": "python3 scripts/data/generate_textures.py",
+    "data:hotspots": "python3 scripts/data/build-hotspots.py",
     "data:verify-live": "node scripts/data/verify-live-osm.mjs"
   },
   "dependencies": {

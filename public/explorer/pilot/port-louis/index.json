@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 2,
+  "source": {
+    "url": "https://overpass-api.de/api/interpreter",
+    "query": "[out:json][timeout:45][maxsize:12582912];\n(\n nwr[\"building\"](-20.17,57.49,-20.15,57.515);\n nwr[\"building:part\"](-20.17,57.49,-20.15,57.515);\n nwr[\"leisure\"~\"^(park|garden)$\"](-20.17,57.49,-20.15,57.515);\n way[\"highway\"](-20.17,57.49,-20.15,57.515);\n rel[\"type\"=\"building\"](-20.17,57.49,-20.15,57.515);\n);\n(._;>;);\nout body geom;\n",
+    "timestamp": "2026-12-10T06:22:01Z",
+    "sha256": "b920f6b4252b37149718a603446a690e6c3bf017d6faf714034aef41ab8381e8",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors; https://www.openstreetmap.org/copyright"
+  },
+  "license": "ODbL-1.0",
+  "attribution": "© OpenStreetMap contributors; https://www.openstreetmap.org/copyright",
+  "input_sha256": "b920f6b4252b37149718a603446a690e6c3bf017d6faf714034aef41ab8381e8",
+  "origin": [
+    57,
+    -21
+  ],
+  "cellsPerDegree": 200,
+  "keys": [
+    "99_167",
+    "99_168",
+    "100_167",
+    "100_168",
+    "101_167",
+    "101_168"
+  ],
+  "counts": {
+    "buildings": 1043,
+    "parks": 9,
+    "roads": 470
+  },
+  "diagnostics": [
+    "('node', 4873860536): selected node has no polygon geometry",
+    "('node', 4875777168): selected node has no polygon geometry",
+    "part 1160816109: 0 containment candidates; parent unresolved",
+    "part 1160816767: 0 containment candidates; parent unresolved",
+    "part 1170979134: 0 containment candidates; parent unresolved"
+  ],
+  "coverage": {
+    "ownerTileBounds": [
+      57.495,
+      -20.165,
+      57.51,
+      -20.155
+    ],
+    "queryBounds": [
+      57.49,
+      -20.17,
+      57.515,
+      -20.15
+    ],
+    "policy": "Only six complete owner tiles replace legacy files; source snapshot includes a surrounding acquisition buffer. Part linkage does not establish complete outline coverage."
+  }
+}
