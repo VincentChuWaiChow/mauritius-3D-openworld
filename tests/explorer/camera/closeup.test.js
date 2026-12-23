@@ -5,6 +5,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {project,unproject} from '../../../src/explorer/core/geo.js';
 import {selectBuildingCluster,cameraSpan} from '../../../src/explorer/camera/focus.js';
+import {frameView,view} from '../../../src/explorer/camera/view.js';
 const root=path.dirname(path.dirname(path.dirname(path.dirname(fileURLToPath(import.meta.url)))));
 const dataset=JSON.parse(fs.readFileSync(path.join(root,'public/explorer/mauritius-osm.json'),'utf8'));
 
@@ -33,6 +34,12 @@ test('no mapped building means camera falls back to authentic region center',()=
  assert.equal(focus.count,0);
  assert.equal(focus.source,'region-center');
  assert.ok(Math.abs(focus.x-project(region.center).x)<1e-10);
+});
+test('a searched place is framed at its own width with or without a camera flight',()=>{
+ const ctx={span:34.6,camera:{zoom:1,updateProjectionMatrix(){}},animation:null,markDirty(){}};
+ frameView(ctx,210);assert.ok(Math.abs(view(ctx)-210)<1e-9,'Reduced motion has no flight and must jump');
+ ctx.animation={end:34.6};frameView(ctx,75);
+ assert.equal(ctx.animation.end,75);assert.ok(Math.abs(view(ctx)-210)<1e-9,'A flight arrives later');
 });
 test('close-up controls and building-selection action are wired into the shipped page',()=>{
  const html=fs.readFileSync(path.join(root,'index.html'),'utf8');

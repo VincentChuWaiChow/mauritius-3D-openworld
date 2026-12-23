@@ -1,5 +1,5 @@
 // Place and road search panel.
-import {pose,setView} from '../camera/view.js';
+import {frameView,pose} from '../camera/view.js';
 import {fromGeo} from '../core/geometry.js';
 import {loadRoadData} from '../roads/road-data.js';
 import {clearRoadSelection,selectRoad} from '../roads/road-selection.js';
@@ -47,7 +47,7 @@ export function setupSearch(ctx){
   clearRoadSelection(ctx);const place=result.item;
   ctx.searchLocation=place;ctx.streetRequest?.abort();ctx.roamGeneration++;ctx.roamKey='';ctx.roamingRegion=null;
   const target=fromGeo(place.center);target.y=groundY(ctx,target);
-  pose(ctx,target,false,!ctx.reducedMotion.matches,'close');if(place.scenery&&ctx.animation)ctx.animation.end=place.view??75;if(place.marine){const marineView=place.view*Math.max(1,ctx.host.clientHeight/ctx.host.clientWidth);if(ctx.animation)ctx.animation.end=marineView;else setView(ctx,marineView);void getMarineControls(ctx).then(m=>m.setEnabled(true)).catch(()=>{});}marineSource(place);input.value=place.name;
+  pose(ctx,target,false,!ctx.reducedMotion.matches,'close');if(place.scenery)frameView(ctx,place.view??75);if(place.marine){frameView(ctx,place.view*Math.max(1,ctx.host.clientHeight/ctx.host.clientWidth));void getMarineControls(ctx).then(m=>m.setEnabled(true)).catch(()=>{});}marineSource(place);input.value=place.name;
   $('region-name').textContent=place.name;$('region-description').textContent=place.description??'Explore the surrounding streets and landscape with WASD or the mouse.';
   renderHotspot(ctx);status.textContent='Exploring '+place.name;
  }

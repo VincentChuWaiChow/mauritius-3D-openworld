@@ -38,6 +38,15 @@ try{
   }
 
  }
+ // Reduced motion skips the camera flight, not the framing: the mountain must fit.
+ await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+ await ev("document.getElementById('place-query').value='Le Morne Brabant';document.getElementById('place-query').dispatchEvent(new Event('input'))");
+ for(let i=0;i<100&&!(await ev("document.querySelector('#place-results button')?.textContent.includes('Le Morne Brabant')"));i++)await sleep(50);
+ await ev("document.querySelector('#place-results button').click()");assert.equal(Math.round((await state()).view),210);
+ await send('Emulation.setEmulatedMedia',{features:[]});
+ await ev("document.getElementById('place-query').value='Grand Bassin';document.getElementById('place-query').dispatchEvent(new Event('input'))");
+ for(let i=0;i<100&&!(await ev("document.querySelector('#place-results button')?.textContent.match(/Ganga|Bassin/)"));i++)await sleep(50);
+ await ev("document.querySelector('#place-results button').click()");for(let i=0;i<50&&!(await state()).scenery.includes('r1789151');i++)await sleep(200);
  await ev("document.getElementById('terrain-enabled').checked=false;document.getElementById('terrain-enabled').dispatchEvent(new Event('change'))");
  await sleep(1000);assert.equal((await state()).dem,false);assert((await state()).scenery.includes('r1789151'));
  await ev("document.querySelector('[data-layer=nature]').click()");await sleep(250);

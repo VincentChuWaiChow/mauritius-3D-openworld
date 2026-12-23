@@ -34,7 +34,7 @@ export function createContext(){
   focusCache:new Map(),
   // Built world.
   groups:{},markers:[],buildingHits:[],cars:[],cpuFaces:[],renderedStreet:null,localTraffic:null,lastCarTime:-Infinity,
-  carPoint:new THREE.Vector3(),carTangent:new THREE.Vector3(),sunShift:new THREE.Vector3(),
+  carPoint:new THREE.Vector3(),carTangent:new THREE.Vector3(),
   raycaster:new THREE.Raycaster(),pointer:new THREE.Vector2(),
   // Lazily loaded layers.
   marineControls:null,marineLoading:null,

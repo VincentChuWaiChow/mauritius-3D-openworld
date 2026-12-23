@@ -1,20 +1,12 @@
 // The animation frame loop.
 import {fitCameraDepth,setView,view} from '../camera/view.js';
 import {vector} from './geometry.js';
+import {followSun} from '../render/daylight.js';
 import {softwareRender} from '../render/software-renderer.js';
 import {trackDetail} from '../streaming/track-detail.js';
 import {animateCars} from '../traffic/cars.js';
 import {updateScenery} from '../world/landmark-scenery.js';
 import {groundY} from '../world/primitives.js';
-export function followSun(ctx){
- if(!ctx.sun)return;
- const shadow=ctx.sun.shadow.camera;
- const far=Math.max(1700,ctx.sun.position.distanceTo(ctx.sun.target.position)+Math.max(Math.abs(shadow.left),Math.abs(shadow.right),Math.abs(shadow.top),Math.abs(shadow.bottom)));
- if(shadow.far!==far){shadow.far=far;shadow.updateProjectionMatrix();ctx.markDirty();}
- ctx.sunShift.copy(ctx.controls.target).sub(ctx.sun.target.position);
- if(ctx.sunShift.lengthSq()===0)return;
- ctx.sun.position.add(ctx.sunShift);ctx.sun.target.position.copy(ctx.controls.target);ctx.markDirty();
-}
 // Per-frame systems come in as `systems` (wired in main.js) so tests can replace them.
 export function tick(ctx,systems,time){
  const {updateRoadHover,updateRoadLocator,updateTraffic,animateScenery,updateLabels}=systems;

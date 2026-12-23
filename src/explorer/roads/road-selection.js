@@ -1,5 +1,5 @@
 // Road hover, picking, selection outline and the on-road locator.
-import {MAX_VIEW,pose,setView,view} from '../camera/view.js';
+import {frameView,MAX_VIEW,pose,view} from '../camera/view.js';
 import {fromGeo} from '../core/geometry.js';
 import {collectFaces} from '../render/software-renderer.js';
 import {loadRoadData} from './road-data.js';
@@ -84,7 +84,7 @@ export async function selectRoad(ctx,road){
   const animate=!ctx.reducedMotion.matches;
   $('road-selection-status').textContent='Selected on the map · '+road.wayIds.length+' mapped '+(road.wayIds.length===1?'segment':'segments');
   $('search-status').textContent='Road selected · '+road.locality;
-  pose(ctx,target,false,animate,'close');if(ctx.animation)ctx.animation.end=desired;else setView(ctx,desired);
+  pose(ctx,target,false,animate,'close');frameView(ctx,desired);
   drawSelectedRoad(ctx);
   $('world-status').textContent='Selected road · '+road.name;ctx.markDirty();
  }catch(error){if(token===ctx.roadSelectionVersion&&!request.signal.aborted){$('road-selection-status').textContent='Road geometry unavailable. Select the result again to retry.';}}

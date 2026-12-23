@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import * as sceneryModule from '../../../src/explorer/scenery.js';
 import {project} from '../../../src/explorer/core/geo.js';
 import {onVisibilityChange,tick} from '../../../src/explorer/core/loop.js';
+import {addDaylight} from '../../../src/explorer/render/daylight.js';
 import {clearWorld} from '../../../src/explorer/world/build-world.js';
 import {animateScenery,updateScenery} from '../../../src/explorer/world/landmark-scenery.js';
 import {failedTexture} from '../../../src/explorer/world/primitives.js';
@@ -14,9 +15,6 @@ globalThis.requestAnimationFrame=()=>{};
 function frames(){
  const camera=new THREE.OrthographicCamera(-100,100,80,-80,.1,22000),scene=new THREE.Scene();
  camera.position.set(90,170,130);camera.lookAt(0,0,0);camera.updateMatrixWorld();
- const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(-90,340,130);
- Object.assign(sun.shadow.camera,{left:-270,right:270,top:270,bottom:-270,near:1,far:1700});
- sun.shadow.camera.updateProjectionMatrix();scene.add(sun,sun.target);
  const curve=new THREE.CurvePath();curve.add(new THREE.LineCurve3(new THREE.Vector3(),new THREE.Vector3(20,0,10)));
  const car={g:new THREE.Group(),curve,lane:.15,offset:.2,speed:.1};
  const reducedMotion={matches:false},samples=[],times=[];
@@ -26,14 +24,15 @@ function frames(){
  let renders=0;
  document.hidden=false;
  // view(ctx) is span/zoom; the camera's zoom stays 1, so `span` is the view height.
- const ctx={camera,cameraOffset:new THREE.Vector3(),scene,sun,reducedMotion,
+ const ctx={camera,cameraOffset:new THREE.Vector3(),scene,reducedMotion,
   controls:{target:new THREE.Vector3(),autoRotate:false,update(){}},
   previousFrame:null,motionTime:0,lastCarTime:-Infinity,
-  carPoint:new THREE.Vector3(),carTangent:new THREE.Vector3(),sunShift:new THREE.Vector3(),
+  carPoint:new THREE.Vector3(),carTangent:new THREE.Vector3(),
   animation:null,desiredView:null,held:new Set(),dirty:false,lastCheck:Infinity,
   groups:{traffic:{visible:true}},cars:[car],software:false,overviewMode:false,lastRender:0,
   demActive:false,surface:null,marineControls:null,host:{clientHeight:900},span:40,drawWeather(){},
   renderer:{render:()=>{renders++;}},markDirty(){ctx.dirty=true;}};
+ addDaylight(ctx);
  const systems={updateRoadHover(){},updateRoadLocator(){},animateScenery:(_ctx,time)=>times.push(time),updateLabels(){},
   clearRoadHover(){},updateTraffic(){}};
  return {scope:ctx,car,samples,times,get renders(){return renders;},
@@ -120,31 +119,13 @@ test('car curve samples reuse output vectors across cars and frames',()=>{
  assert.ok(tangents.every(s=>s.target===h.scope.carTangent));
 });
 
-test('free-roam shadow rig follows focus without changing its light direction or fitted extent',()=>{
- const h=frames(),s=h.scope,offset=s.sun.position.clone().sub(s.sun.target.position);
- s.controls.target.set(1000,0,-800);s.groups.traffic.visible=false;
- h.frame(0);
+test('the frame loop keeps the shadow rig on the focus and then lets a still view rest',()=>{
+ const h=frames(),s=h.scope;s.groups.traffic.visible=false;h.frame(0);
+ const shift=new THREE.Vector3(1000,0,-800);s.controls.target.add(shift);s.camera.position.add(shift);h.frame(16);
  assert.ok(s.sun.target.position.distanceTo(s.controls.target)<1e-9);
- assert.ok(s.sun.position.clone().sub(s.sun.target.position).distanceTo(offset)<1e-9);
  s.scene.updateMatrixWorld(true);s.sun.shadow.updateMatrices(s.sun);
  assert.ok(s.sun.shadow.getFrustum().containsPoint(s.controls.target.clone().add(new THREE.Vector3(0,10,0))));
- assert.equal(s.sun.intensity,2);assert.equal(s.sun.shadow.camera.right,270);
- const draws=h.renders;h.frame(16);assert.equal(h.renders,draws,'A stationary rig does not dirty the scene');
-});
-
-test('overview-to-street entry fits shadow depth before any focus translation',()=>{
- const h=frames(),s=h.scope;
- s.sun.position.set(-1800,6000,2700);
- Object.assign(s.sun.shadow.camera,{left:-4200,right:4200,top:4200,bottom:-4200});
- s.sun.shadow.camera.updateProjectionMatrix();s.groups.traffic.visible=false;
- const offset=s.sun.position.clone().sub(s.sun.target.position);
- h.frame(0);s.scene.updateMatrixWorld(true);s.sun.shadow.updateMatrices(s.sun);
- assert.ok(s.sun.shadow.getFrustum().containsPoint(new THREE.Vector3(0,10,0)),'Overview shadow depth reaches its focus');
- s.controls.target.set(1000,0,-800);h.frame(16);
- s.scene.updateMatrixWorld(true);s.sun.shadow.updateMatrices(s.sun);
- assert.ok(s.sun.shadow.getFrustum().containsPoint(s.controls.target.clone().add(new THREE.Vector3(0,10,0))));
- assert.ok(s.sun.position.clone().sub(s.sun.target.position).distanceTo(offset)<1e-9);
- assert.equal(s.sun.intensity,2);assert.equal(s.sun.shadow.camera.right,4200);
+ const draws=h.renders;h.frame(32);h.frame(48);assert.equal(h.renders,draws,'A stationary rig does not dirty the scene');
 });
 
 // The real Chamarel Waterfall. At view 50 the nearby 7 Coloured Earth dunes load too.

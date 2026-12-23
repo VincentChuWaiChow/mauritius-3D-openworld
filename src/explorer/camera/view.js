@@ -18,6 +18,8 @@ export function setView(ctx,h){
  ctx.camera.zoom=ctx.span/THREE.MathUtils.clamp(h,MIN_VIEW,MAX_VIEW);
  ctx.camera.updateProjectionMatrix(); ctx.markDirty();
 }
+// Frame `h` now, or as the end point of the camera flight already under way.
+export function frameView(ctx,h){if(ctx.animation)ctx.animation.end=h;else setView(ctx,h);}
 export function fitCameraDepth(ctx){
  const offset=ctx.cameraOffset.subVectors(ctx.camera.position,ctx.controls.target),distance=offset.length();
  if(offset.y<=0)return;
@@ -47,7 +49,7 @@ export function setCameraMode(ctx,mode) {
    btn.setAttribute('aria-pressed',String(mode===id));
  }
 }
-export function pose(ctx,target,world=false,animate=true,mode='close'){ctx.roadTapVersion++;if(ctx.sun){ctx.sun.target.position.copy(target);ctx.sun.position.copy(target).add(vector(world?-1800:-90,world?6000:340,world?2700:130));ctx.sun.shadow.camera.left=world?-4200:-270;ctx.sun.shadow.camera.right=world?4200:270;ctx.sun.shadow.camera.top=world?4200:270;ctx.sun.shadow.camera.bottom=world?-4200:-270;ctx.sun.shadow.camera.updateProjectionMatrix();}ctx.topMode=false;$('top').classList.remove('active');$('top').setAttribute('aria-pressed','false');ctx.controls.enableRotate=true;ctx.controls.autoRotate=false;$('rotate').classList.remove('active');$('rotate').setAttribute('aria-pressed','false');setCameraMode(ctx,world?'overview':mode);const initial=view(ctx);ctx.span=world?7600:cameraSpan(ctx.current,mode);
+export function pose(ctx,target,world=false,animate=true,mode='close'){ctx.roadTapVersion++;ctx.topMode=false;$('top').classList.remove('active');$('top').setAttribute('aria-pressed','false');ctx.controls.enableRotate=true;ctx.controls.autoRotate=false;$('rotate').classList.remove('active');$('rotate').setAttribute('aria-pressed','false');setCameraMode(ctx,world?'overview':mode);const initial=view(ctx);ctx.span=world?7600:cameraSpan(ctx.current,mode);
  const aspect=ctx.host.clientWidth/ctx.host.clientHeight;if(world)ctx.span=Math.min(MAX_VIEW,Math.max(ctx.span,6000/aspect));else if(aspect<.8)ctx.span*=1.3;
  resize(ctx);ctx.controls.minZoom=ctx.span/MAX_VIEW;ctx.controls.maxZoom=ctx.span/MIN_VIEW;ctx.desiredView=null;ctx.anchor=null;setView(ctx,animate?initial:ctx.span);
  const pos=target.clone().add(world?vector(1700,7000,3900):mode==='building'?vector(24,48,40):vector(90,170,130));if(animate){ctx.animation={initial,end:ctx.span,start:performance.now(),from:ctx.camera.position.clone(),to:pos,fromTarget:ctx.controls.target.clone(),toTarget:target};}else{ctx.camera.position.copy(pos);ctx.controls.target.copy(target);ctx.controls.update();}ctx.markDirty();}

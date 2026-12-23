@@ -4,13 +4,14 @@ import {goRegion,queueZoom,watchControls} from '../camera/view.js';
 import {vector} from './geometry.js';
 import {onVisibilityChange,tick} from './loop.js';
 import {$} from '../ui/dom.js';
+import {addDaylight} from '../render/daylight.js';
 import {setupInteraction} from '../ui/interaction.js';
 import {createWebGLRenderer} from '../../shared/webgl-renderer.js';
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 export async function init(ctx,systems){try{
  const rendererReady=createWebGLRenderer({antialias:true}).then(webgl=>{
-   ctx.renderer=webgl;ctx.renderer.setPixelRatio(Math.min(devicePixelRatio,2));ctx.renderer.outputColorSpace=THREE.SRGBColorSpace;ctx.renderer.toneMapping=THREE.ACESFilmicToneMapping;ctx.renderer.toneMappingExposure=1.08;ctx.renderer.shadowMap.enabled=true;ctx.renderer.shadowMap.type=THREE.PCFShadowMap;ctx.renderer.setClearColor(ctx.colors.water);
+   ctx.renderer=webgl;ctx.renderer.setPixelRatio(Math.min(devicePixelRatio,2));ctx.renderer.outputColorSpace=THREE.SRGBColorSpace;ctx.renderer.shadowMap.enabled=true;ctx.renderer.shadowMap.type=THREE.PCFShadowMap;ctx.renderer.setClearColor(ctx.colors.water);
  }).catch(()=>{
    ctx.software=true;const canvas=document.createElement('canvas'),context2d=canvas.getContext('2d');if(!context2d)throw new Error('This browser cannot create a drawing canvas.');ctx.renderer={domElement:canvas,ctx:context2d,ratio:Math.min(devicePixelRatio,1.25),setSize(w,h){canvas.width=w*this.ratio;canvas.height=h*this.ratio;canvas.style.width=w+'px';canvas.style.height=h+'px';}};$('renderer-status').textContent='Three.js · software view';
  });
@@ -31,7 +32,7 @@ export async function init(ctx,systems){try{
  },{capture:true,passive:false});
  setupMapMovement(ctx);
  document.addEventListener('visibilitychange',()=>onVisibilityChange(ctx,systems));
- ctx.scene.add(new THREE.HemisphereLight('#fffbe6','#7d8f6a',1.9));ctx.sun=new THREE.DirectionalLight('#fff7d7',2.0);ctx.sun.position.set(-100,250,140);ctx.sun.castShadow=true;ctx.sun.shadow.mapSize.set(2048,2048);ctx.sun.shadow.camera.left=-280;ctx.sun.shadow.camera.right=280;ctx.sun.shadow.camera.top=280;ctx.sun.shadow.camera.bottom=-280;ctx.sun.shadow.camera.near=1;ctx.sun.shadow.camera.far=1700;ctx.sun.shadow.bias=-.0003;ctx.scene.add(ctx.sun);ctx.scene.add(ctx.sun.target);
+ addDaylight(ctx);
  try{const terrainResponse=await fetch(ctx.assets+'terrain-mesh.json');ctx.terrainMeshes=terrainResponse.ok?await terrainResponse.json():null;}catch(error){ctx.terrainMeshes=null;}
  const streetIndex=await (await fetch(ctx.assets+'tiles/index.json')).json();
  ctx.tileIndex=new Set(streetIndex.keys);ctx.streetTileOverrides=streetIndex.overrides??{};
