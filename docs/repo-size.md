@@ -31,6 +31,9 @@ Largest single files: `public/data/portLouis.json` (2.8 MB),
 `public/explorer/roads/index.json` (1.7 MB), `public/explorer/mauritius-osm.json`
 (1.7 MB), `public/explorer/terrain-mesh.json` (1.1 MB).
 
+Since this measurement `terrain-mesh.json` gave way to `public/explorer/island/`
+(1.3 MB raw).
+
 The tile blobs have never changed since they were added (5,550 blobs for 5,550
 files), so history holds one copy of each.
 

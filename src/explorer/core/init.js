@@ -1,10 +1,12 @@
 // Start-up: renderer (WebGL or 2D fallback), controls, input listeners, lights
-// and the map, terrain and tile-index downloads; then the first region and frame.
+// and the map, island and tile-index downloads; then the first region and frame.
 import {goRegion,queueZoom,watchControls} from '../camera/view.js';
 import {vector} from './geometry.js';
 import {onVisibilityChange,tick} from './loop.js';
 import {$} from '../ui/dom.js';
 import {addDaylight} from '../render/daylight.js';
+import {applyRelief,loadIsland} from '../world/island.js';
+import {applyTheme} from '../world/style.js';
 import {setupInteraction} from '../ui/interaction.js';
 import {createWebGLRenderer} from '../../shared/webgl-renderer.js';
 import * as THREE from 'three';
@@ -20,7 +22,8 @@ export async function init(ctx,systems){try{
    if(!response.ok)throw new Error('The OpenStreetMap dataset could not be loaded. Please reload.');
    return response.json();
  });
- [,ctx.data]=await Promise.all([rendererReady,mapReady]);
+ [,ctx.data,ctx.island]=await Promise.all([rendererReady,mapReady,loadIsland(ctx.assets)]);
+ ctx.scene.add(ctx.island.group);applyTheme(ctx,ctx.themeId);
  ctx.renderer.domElement.setAttribute('aria-label','Explore Mauritius: WASD to move, drag to rotate, point and scroll to zoom');ctx.renderer.domElement.tabIndex=0;ctx.host.append(ctx.renderer.domElement);ctx.controls=new OrbitControls(ctx.camera,ctx.renderer.domElement);ctx.controls.enableDamping=false;ctx.controls.screenSpacePanning=false;ctx.controls.maxPolarAngle=Math.PI*.43;ctx.controls.minPolarAngle=.001;ctx.controls.minZoom=.35;ctx.controls.maxZoom=18;ctx.controls.autoRotateSpeed=.4;watchControls(ctx);
  ctx.renderer.domElement.addEventListener('wheel',e=>{
    e.preventDefault();e.stopImmediatePropagation();
@@ -33,7 +36,7 @@ export async function init(ctx,systems){try{
  setupMapMovement(ctx);
  document.addEventListener('visibilitychange',()=>onVisibilityChange(ctx,systems));
  addDaylight(ctx);
- try{const terrainResponse=await fetch(ctx.assets+'terrain-mesh.json');ctx.terrainMeshes=terrainResponse.ok?await terrainResponse.json():null;}catch(error){ctx.terrainMeshes=null;}
+ applyRelief(ctx);
  const streetIndex=await (await fetch(ctx.assets+'tiles/index.json')).json();
  ctx.tileIndex=new Set(streetIndex.keys);ctx.streetTileOverrides=streetIndex.overrides??{};
  setupInteraction(ctx,systems);goRegion(ctx,'port-louis',false);$('world-status').textContent='Building close-up · Port Louis';$('loading').hidden=true;requestAnimationFrame(time=>tick(ctx,systems,time));

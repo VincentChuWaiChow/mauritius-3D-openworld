@@ -7,6 +7,7 @@ import {trackDetail} from '../streaming/track-detail.js';
 import {animateCars} from '../traffic/cars.js';
 import {updateScenery} from '../world/landmark-scenery.js';
 import {groundY} from '../world/primitives.js';
+import {updatePlants} from '../world/vegetation.js';
 // Per-frame systems come in as `systems` (wired in main.js) so tests can replace them.
 export function tick(ctx,systems,time){
  const {updateRoadHover,updateRoadLocator,updateTraffic,animateScenery,updateLabels}=systems;
@@ -27,15 +28,14 @@ export function tick(ctx,systems,time){
   ctx.controls.target.y+=dy;ctx.camera.position.y+=dy;if(Math.abs(dy)>.0001)ctx.markDirty();
  }
  fitCameraDepth(ctx);ctx.controls.update(delta);
- followSun(ctx);
  // Screen-space consumers run before renderer.render refreshes camera matrices.
  ctx.camera.updateMatrixWorld();updateRoadHover(ctx,time);
  if(ctx.dirty||ctx.controls.autoRotate)updateRoadLocator(ctx);
- if(!ctx.animation&&time-ctx.lastCheck>160){ctx.lastCheck=time;trackDetail(ctx,systems);updateScenery(ctx);updateTraffic(ctx);}
+ if(!ctx.animation&&time-ctx.lastCheck>160){ctx.lastCheck=time;trackDetail(ctx,systems);updateScenery(ctx);updatePlants(ctx);updateTraffic(ctx);}
  if(ctx.groups.scenery)ctx.groups.scenery.visible=ctx.groups.nature?.visible??true;
  if(ctx.software&&time-ctx.lastRender<50)return;
  animateCars(ctx,ctx.motionTime);animateScenery(ctx,ctx.motionTime);if(ctx.marineControls?.tick(ctx.motionTime*.001,view(ctx)))ctx.markDirty();
- ctx.drawWeather?.({time,camera:ctx.camera,target:ctx.controls.target,wide:view(ctx)>450,ground:ctx.ground,terrain:ctx.demActive?ctx.surface:null});
- if(ctx.dirty||ctx.controls.autoRotate){if(ctx.software)softwareRender(ctx);else ctx.renderer.render(ctx.scene,ctx.camera);updateLabels(ctx);ctx.dirty=false;}ctx.lastRender=time;
+ ctx.drawWeather?.({time,camera:ctx.camera,target:ctx.controls.target,wide:view(ctx)>450,ground:ctx.ground,terrain:ctx.surface});
+ if(ctx.dirty||ctx.controls.autoRotate){if(ctx.software)softwareRender(ctx);else{followSun(ctx);ctx.renderer.render(ctx.scene,ctx.camera);}updateLabels(ctx);ctx.dirty=false;}ctx.lastRender=time;
 }
 export function onVisibilityChange(ctx,{clearRoadHover,updateTraffic}){ctx.previousFrame=null;ctx.held.clear();clearRoadHover(ctx);updateTraffic(ctx);}

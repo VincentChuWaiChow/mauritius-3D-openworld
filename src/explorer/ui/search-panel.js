@@ -47,7 +47,7 @@ export function setupSearch(ctx){
   clearRoadSelection(ctx);const place=result.item;
   ctx.searchLocation=place;ctx.streetRequest?.abort();ctx.roamGeneration++;ctx.roamKey='';ctx.roamingRegion=null;
   const target=fromGeo(place.center);target.y=groundY(ctx,target);
-  pose(ctx,target,false,!ctx.reducedMotion.matches,'close');if(place.scenery)frameView(ctx,place.view??75);if(place.marine){frameView(ctx,place.view*Math.max(1,ctx.host.clientHeight/ctx.host.clientWidth));void getMarineControls(ctx).then(m=>m.setEnabled(true)).catch(()=>{});}marineSource(place);input.value=place.name;
+  pose(ctx,target,false,!ctx.reducedMotion.matches,'close');if(place.marine){frameView(ctx,place.view*Math.max(1,ctx.host.clientHeight/ctx.host.clientWidth));void getMarineControls(ctx).then(m=>m.setEnabled(true)).catch(()=>{});}else if(place.view)frameView(ctx,place.view,place.from);marineSource(place);input.value=place.name;
   $('region-name').textContent=place.name;$('region-description').textContent=place.description??'Explore the surrounding streets and landscape with WASD or the mouse.';
   renderHotspot(ctx);status.textContent='Exploring '+place.name;
  }

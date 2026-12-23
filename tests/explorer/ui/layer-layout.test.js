@@ -12,7 +12,7 @@ test('layer tiles retain existing bindings and add the opt-in marine layer',()=>
   const labels=[...grid.matchAll(/<label class="layer-tile"><input type="checkbox" ([^>]+)><span>([^<]+)<\/span><\/label>/g)];
   assert.deepEqual(labels.map(([,attrs,text])=>[attrs,text]),[
     ['id="weather-enabled"','Regional weather simulation'],
-    ['id="terrain-enabled" checked','Terrain elevation (online)'],
+    ['id="terrain-enabled" checked','Terrain relief'],
     ['data-layer="buildings" checked','Buildings'],
     ['data-layer="roads" checked','Roads'],
     ['data-layer="nature" checked','Trees &amp; parks'],

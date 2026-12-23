@@ -1,6 +1,5 @@
 import * as THREE from 'three';
 import {normalizeTrafficToken} from '../traffic/traffic-tiles.js';
-import {TerrainCache} from '../world/terrain.js';
 import {THEMES} from '../world/style.js';
 import {TileStore} from '../streaming/tile-store.js';
 import {loadStreetTile} from '../streaming/street-data.js';
@@ -16,7 +15,7 @@ export const BASE_CAMERA_FAR=22000;
 export function createContext(){
  const assets=import.meta.env.BASE_URL+'explorer/';
  const host=$('world');
- const scene=new THREE.Scene();scene.background=new THREE.Color('#82b9c8');
+ const scene=new THREE.Scene();scene.background=new THREE.Color(THEMES.little.water);
  const camera=new THREE.OrthographicCamera(-150,150,120,-120,.1,BASE_CAMERA_FAR),cameraOffset=new THREE.Vector3();
  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
  const root=new THREE.Group();scene.add(root);
@@ -27,13 +26,13 @@ export function createContext(){
   // Scene and frame state.
   current:undefined,overviewMode:false,topMode:false,span:220,dirty:true,lastRender:0,heightScale:1,
   themeId:'little',colors:{...THEMES.little},cameraMode:'close',selectedBuilding:null,
-  // Terrain.
-  surface:null,terrainLoad:null,terrainMeshes:null,demActive:false,demToken:0,elevation:new TerrainCache(),
+  // The baked island, and its relief surface while that is shown (null on a flat map).
+  island:undefined,surface:null,
   // Camera motion and the animation clock.
   held:new Set(),desiredView:null,anchor:null,animation:null,previousFrame:null,motionTime:0,lastCheck:0,
   focusCache:new Map(),
-  // Built world.
-  groups:{},markers:[],buildingHits:[],cars:[],cpuFaces:[],renderedStreet:null,localTraffic:null,lastCarTime:-Infinity,
+  // Built world. Plants outlive the streets around them.
+  streetLayout:null,plants:undefined,groups:{},markers:[],buildingHits:[],cars:[],cpuFaces:[],renderedStreet:null,localTraffic:null,lastCarTime:-Infinity,
   carPoint:new THREE.Vector3(),carTangent:new THREE.Vector3(),
   raycaster:new THREE.Raycaster(),pointer:new THREE.Vector2(),
   // Lazily loaded layers.

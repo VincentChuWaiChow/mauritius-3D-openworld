@@ -9,7 +9,7 @@ function fixture(t){
  const original=globalThis.document;globalThis.document={getElementById:id=>nodes[id]};t.after(()=>{if(original)globalThis.document=original;else delete globalThis.document;});
  const target=fromGeo([57.5,-20.2]),camera=new OrthographicCamera(-50,50,50,-50,.1,1000);
  camera.position.copy(target).add(new Vector3(0,100,.01));camera.lookAt(target);camera.updateMatrixWorld();
- const ctx={camera,host:{clientWidth:390,clientHeight:844},searchLocation:{name:'Named <place>',center:[57.5,-20.2]},demActive:true,surface:{sceneHeight:()=>4},markDirty(){this.dirty=true;}};
+ const ctx={camera,host:{clientWidth:390,clientHeight:844},searchLocation:{name:'Named <place>',center:[57.5,-20.2]},surface:{sceneHeight:()=>4},markDirty(){this.dirty=true;}};
  return {ctx,locator,name,nodes};
 }
 test('selected place projects its coordinate and exposes its name without a footprint claim',t=>{

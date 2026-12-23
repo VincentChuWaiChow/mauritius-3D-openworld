@@ -57,7 +57,7 @@ src/
     main.js           entry: builds the context and the `systems` table, starts the app
     core/             context, start-up (init), frame loop, geometry and projection helpers
     camera/           zoom, depth fitting, framing poses, region changes, building focus
-    world/            scene building, primitives, terrain, vegetation, landmarks, marine
+    world/            scene building, primitives, the baked island, vegetation, landmarks, marine
     roads/            street layout, road ribbons, road data, hover and selection
     traffic/          simulated cars and the optional Mapbox traffic overlay
     streaming/        street-tile streaming and the tile store
@@ -77,12 +77,12 @@ tests/                mirrors src/: tests/explorer/<area>/, tests/classic/, test
                       tests/scripts/data/ (data builders and helpers);
                       pages.test.js checks the build
 scripts/
-  data/               data builders (Python: street tiles, road/place indexes, marine,
-                      scene snapshots, textures) and verify-live-osm.mjs, which checks the
+  data/               data builders (Python: island relief and land cover, street tiles,
+                      road/place indexes, marine, scene snapshots, textures) and verify-live-osm.mjs, which checks the
                       bundled data against live OpenStreetMap
   browser-checks/     CDP browser checks (check-*-browser.mjs) and the classic golden record
 public/               runtime data and textures
-  explorer/           island land and places (also read by map.html), terrain mesh,
+  explorer/           coastline and places (also read by map.html), baked island,
                       street tiles, road index, marine layer, textures
   data/               town snapshots and coastline, with provenance (README.md)
   textures/           classic-view texture atlases and the material reference sheet
@@ -114,17 +114,18 @@ built in `main.js`, so tests can observe or replace them.
 `scripts/browser-checks/classic.golden.json`; after an intended change to that
 page, rerun it with `-- --update` and review the diff.
 
-## Elevation
+## Relief and land cover
 
-With **Real DEM terrain (online)** enabled, the overview and street views share a
-coarse OSM-clipped terrain mesh. Road ribbons are split at terrain triangle
-boundaries and lifted above that same surface; building foundations use its
-heights. A bounded z10 Mapzen DEM request loads on demand and is reused while
-navigating. Where an isolated coastal peak sits beside a deep pit in otherwise
-low terrain, nearby samples replace the suspect height before interpolation.
-Failed requests fall back to flat terrain and can be retried by
-toggling the checkbox. Terrain detail is currently fixed, not a high-resolution
-streaming terrain system; buildings and streets stream independently.
+The explorer draws one baked island from `public/explorer/island/` (1.3 MB, sent as
+0.8 MB by a server that compresses, as GitHub Pages does): a relief mesh, a land-cover
+picture, a lagoon picture and the lakes. No elevation service is called at run time.
+`npm run data:island` rebuilds the files from open satellite data; sources, licences,
+hand-made corrections and limits are in [its README](public/explorer/island/README.md).
+
+Road ribbons are split at the triangle edges of the mesh and lie on it, and buildings
+stand on it. Trees, cane and palms grow where the land cover says forest, cropland,
+garden or beach; single plants are decoration. **Terrain relief** flattens the island.
+The Canvas 2D fallback is always flat.
 
 ## Free-roam explorer
 
@@ -229,8 +230,8 @@ an enabled overlay receives non-empty data. Without a token, the production
 build removes the unused traffic feature.
 
 Place search fetches its index on focus or typing, with cached results and retry
-after failure. Explorer PNGs are cached by material demand (the initial Port Louis
-view currently uses all ten). Classic-view texture atlases load only when
+after failure. Explorer PNGs are cached by material demand (the scene uses five of
+them). Classic-view texture atlases load only when
 **Surface texture** rises above 0%. Public map data and PNGs retain their names;
 they are fetched on demand, not converted into JavaScript chunks.
 
@@ -252,7 +253,8 @@ Browser evidence for this recovery is under `.workflow/ultracode/world-recovery/
 
 - © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright); bundled data is [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), extracted via [Geofabrik](https://download.geofabrik.de/africa/mauritius.html).
 - Live standard tiles follow the [OSMF tile policy](https://operations.osmfoundation.org/policies/tiles/).
-- Live elevation: [Mapzen terrain via AWS Open Data](https://registry.opendata.aws/terrain-tiles/).
+- Explorer relief, land cover and lagoon: Copernicus DEM, ESA WorldCover (CC BY 4.0) and Sentinel-2; full notices in [the island README](public/explorer/island/README.md).
+- Live elevation in the classic view: [Mapzen terrain via AWS Open Data](https://registry.opendata.aws/terrain-tiles/).
 - Application code: MIT. Material PNGs are original procedural textures.
 - Hotspot photos: Wikimedia Commons, each under its own licence (CC0, public domain, CC BY, CC BY-SA or FAL), credited in the app and in `public/explorer/hotspots/index.json`. The AI CGI renders made from them carry the same licence as their photo.
 
@@ -260,43 +262,37 @@ Browser evidence for this recovery is under `.workflow/ultracode/world-recovery/
 
 Search **7 colors**, **Seven Coloured Earth**, or **Chamarel Waterfall** for
 original procedural 3D scenery. Searching **Chamarel** still selects the village;
-choose the named attraction from the results instead. Dunes, cliffs, basin and
-broadleaf forest are artistic reconstructions, not photogrammetry or surveyed
-geology. The waterfall is raised illustrative relief above the shared terrain,
-not a DEM excavation. Locations use OSM way 133131985 and node 248643391 from the
+choose the named attraction from the results instead. Dunes, basalt layers and
+water are artistic reconstructions, not photogrammetry or surveyed geology. The
+waterfall drops 90 m over a wall cut into the baked relief by hand; published heights
+range from 83 m to 127 m. Locations use OSM way 133131985 and node 248643391 from the
 local extract. Reference: https://chamarel7colouredearth.com/experiences/geopark/.
 No Google imagery is embedded or used as textures.
 
 The scenery generator is a separate lazy-loaded bundle. Only nearby detail views
-construct meshes (about 4,000–5,300 triangles per site); leaving the area or returning
+construct meshes (fewer than 6,000 triangles per site); leaving the area or returning
 to island view disposes their GPU geometry/materials. **Trees & parks** also hides
-scenery. WebGL animates small waterfall highlights; software rendering and reduced
-motion retain static water. Native-device frame rate and long-session memory have
-not been benchmarked.
+scenery. WebGL animates small waterfall highlights; reduced motion keeps the water
+still. The falls and the boulder on Pieter Both need the relief, so a flat map and the
+Canvas 2D fallback leave them out. Native-device frame rate and long-session memory
+have not been benchmarked.
 
-### More landmark scenery
+### More landmarks
 
-| Search | Scenery | Verified OSM anchor | Reference |
+| Search | What it shows | OSM anchor | Reference |
 |---|---|---|---|
-| **Le Morne Brabant** | Asymmetric basalt massif and wooded shoulders | Peak `n828423453`, 57.3213024, -20.4540752 | [UNESCO](https://whc.unesco.org/en/list/1259/) |
-| **Trou aux Cerfs** / **Curepipe volcano** | Forested bowl and low central floor; no lava | Volcano `n1891384067`, 57.5114969, -20.3179077 | [Curepipe Municipality](https://www.municipal-curepipe.org/management-of-parks-gardens-and-green-spaces/) |
-| **Ganga Talao** / **Grand Bassin** | Level lake, wooded banks and decorative steps/pavilion | Outer-polygon centroid of lake `r1789151`, 57.4921158, -20.4181020 | [Mauritius Telecom tourism](https://www.myt.mu/tourist-tour/explore-info/grand-bassin-ganga-talao) |
+| **Pieter Both** | Summit raised to its published 820 m, with its boulder | Peak `n1012761263` | [Wikipedia](https://en.wikipedia.org/wiki/Pieter_Both_(mountain)) |
+| **Le Morne Brabant** | Baked relief, bare where satellites see bare rock | Peak `n828423453` | [UNESCO](https://whc.unesco.org/en/list/1259/) |
+| **Trou aux Cerfs** / **Curepipe volcano** | Baked relief: the crater and its green bowl | Volcano `n1891384067` | [Curepipe Municipality](https://www.municipal-curepipe.org/management-of-parks-gardens-and-green-spaces/) |
+| **Ganga Talao** / **Grand Bassin** | Mapped lake with its wooded islet | Lake `r1789151` | [Mauritius Telecom tourism](https://www.myt.mu/tourist-tour/explore-info/grand-bassin-ganga-talao) |
 
-Anchors come from the local OSM extract, not from the model shapes. These are
-original illustrative scenes, not survey-accurate footprints, geology, temples or
-statues. Mountain relief starts at the surrounding foothill datum and takes the
-higher of model relief and existing ground, avoiding double-added summit height.
-The crater and lake sit on level raised foundations with ground-connected skirts;
-they do **not** excavate or replace the DEM. Existing mapped buildings/roads remain.
-
-Each new model has fewer than 6,000 triangles. Nearby scenery can remain visible
-when street tiles fall back to the overview terrain; whole-island zoom unloads it.
-Search **Le Morne Brabant**, not just **Le Morne** (which retains the village result).
+Temples and statues are not modelled. Search **Le Morne Brabant**, not just **Le Morne**
+(which retains the village result).
 
 Checks: `npm test`, `npm run build`, and `scripts/browser-checks/check-scenery-browser.mjs` against
-a local preview with `APP_URL` and `CHROME_DEBUG_URL`. The browser check covers all
-five landmarks, search aliases, distant-scene removal, bounded tile cache, the
-Trees & parks toggle, flat fallback, and whole-island cleanup. It writes inspection
+a local preview with `APP_URL` and `CHROME_DEBUG_URL`. The browser check covers the
+landmarks, search aliases, distant-scene removal, bounded tile cache, the
+Trees & parks toggle, the flat map, and whole-island cleanup. It writes inspection
 screenshots to `/tmp/mu-<osm-id>.png`. This is not a native-GPU performance benchmark.
 
 ## Reefs, lagoons and illustrative waves
@@ -334,8 +330,8 @@ camera animation. This adds no permanent road-name labels or bloom dependency.
 
 The attributed [road index](public/explorer/roads/README.md) contains **6,504
 component records from 9,334 matched named ways**. Names come from OSM tags dated
-2026-11-23, joined by way ID to the existing geometry snapshot. Original street,
-building and terrain files are unchanged. “Near” is an approximate nearest mapped
+2026-11-23, joined by way ID to the existing geometry snapshot. Original street and
+building files are unchanged. “Near” is an approximate nearest mapped
 city/town/village, not an official address. The 33,219 ways absent from the tag
 join are omitted, not proven unnamed; coverage is incomplete. Shared-coordinate
 components are not proof of network connectivity. Bridge-deck heights are not
@@ -348,7 +344,7 @@ buckets are retained. The existing decoded street-tile cache remains capped at
 `node scripts/browser-checks/check-road-browser.mjs` against a production preview on port 4173
 and dedicated Chrome debugger on port 9238. `APP_URL`, `CHROME_DEBUG_URL` and
 `ROAD_SCREENSHOT_PREFIX` override those defaults. The browser check blocks
-external provider fetches; native-device performance and live DEM/traffic
+external provider fetches; native-device performance and live traffic
 accuracy are not established by it.
 
 ## Simulated cars

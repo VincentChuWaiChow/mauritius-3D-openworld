@@ -27,13 +27,13 @@ function streaming(){
  // view(ctx) is span/zoom, so `span` stands for the visible height.
  const ctx={root,markers:[],cars:[],buildingHits:[],cpuFaces:[],
   groups:{},selectedBuilding:null,renderedStreet:null,localTraffic:null,sceneryKey:'',current:emptyRegion,overviewMode:false,
-  roamingRegion:null,streetRequest:null,roamKey:'',roamGeneration:0,demActive:false,demToken:0,surface:null,
-  tileIndex:new Set(keys),terrainMeshes:null,roadTapVersion:0,roadPickPaths:[],selectedRoad:null,trafficLines:[],
+  roamingRegion:null,streetRequest:null,roamKey:'',roamGeneration:0,surface:null,
+  tileIndex:new Set(keys),roadTapVersion:0,roadPickPaths:[],selectedRoad:null,trafficLines:[],
   data:{land:[],regions:[],mainRoads:[]},colors:{...THEMES.little},textures:()=>null,heightScale:1,marineControls:null,themeId:'little',software:false,dirty:false,lastCheck:0,
   controls:{target:new THREE.Vector3()},host:{clientWidth:1440,clientHeight:900},camera:{zoom:1},span:40,
   tileStore:{read:(ks,signal)=>{reads.push({keys:[...ks],signal});return load(ks,signal);}},
   markDirty(){ctx.dirty=true;}};
- const systems={viewportKeys:()=>keys,freeLabel(){},requestElevation(){},
+ const systems={viewportKeys:()=>keys,freeLabel(){},
   buildWorld:(ctx,region,overview=false)=>{builds.push({region,overview});buildWorld(ctx,region,overview);}};
  return {scope:ctx,reads,builds,track:()=>trackDetail(ctx,systems),
   rebuild:region=>systems.buildWorld(ctx,region),clear:()=>clearWorld(ctx),
@@ -101,11 +101,11 @@ test('LOD changes rebuild, while completed terrain/style rebuilds retain their c
  const h=streaming();await h.track();
  h.view=100;await h.track();
  assert.equal(h.builds.length,2);assert.equal(h.scope.renderedStreet.simple,true);
- h.scope.demActive=true;h.rebuild(h.scope.roamingRegion);
+ const surface=h.scope.surface={sceneHeight:()=>1,trace:()=>[],drape(){}};h.rebuild(h.scope.roamingRegion);
  const rebuilt=h.scope.groups.buildings;
  h.keys=['B'];await h.track();
  assert.equal(h.builds.length,3);assert.equal(h.scope.groups.buildings,rebuilt);
- assert.equal(h.scope.demActive,true,'Reuse does not reset newly applied terrain');
+ assert.equal(h.scope.surface,surface,'Reuse does not reset newly applied terrain');
  h.clear();await h.track();
  assert.equal(h.builds.length,4,'A cleared scene must not reuse stale keys');
  h.view=40;await h.track();assert.equal(h.builds.length,5);
@@ -188,7 +188,7 @@ test('tick refreshes camera matrices before every screen-space consumer without 
  const scope={camera,cameraOffset:new THREE.Vector3(),controls,previousFrame:0,
   motionTime:0,reducedMotion:{matches:false},marineControls:null,
   animation:null,desiredView:null,held:new Set(),dirty:true,lastCheck:Infinity,
-  groups:{},scene:new THREE.Scene(),software:false,overviewMode:false,lastRender:0,demActive:false,surface:null,span:40,
+  groups:{},scene:new THREE.Scene(),software:false,overviewMode:false,lastRender:0,surface:null,span:40,
   drawWeather:()=>check('weather'),renderer:{render:()=>check('render')},markDirty(){scope.dirty=true;}};
  const systems={updateRoadHover:()=>check('hover'),updateRoadLocator:()=>check('locator'),
   animateScenery(){},updateLabels(){}};

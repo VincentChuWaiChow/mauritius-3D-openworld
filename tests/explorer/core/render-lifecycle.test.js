@@ -8,6 +8,7 @@ import {addDaylight} from '../../../src/explorer/render/daylight.js';
 import {clearWorld} from '../../../src/explorer/world/build-world.js';
 import {animateScenery,updateScenery} from '../../../src/explorer/world/landmark-scenery.js';
 import {failedTexture} from '../../../src/explorer/world/primitives.js';
+import {THEMES} from '../../../src/explorer/world/style.js';
 
 // The loop reads document.hidden and schedules frames globally.
 globalThis.document={hidden:false,getElementById:()=>({hidden:false})};
@@ -30,7 +31,7 @@ function frames(){
   carPoint:new THREE.Vector3(),carTangent:new THREE.Vector3(),
   animation:null,desiredView:null,held:new Set(),dirty:false,lastCheck:Infinity,
   groups:{traffic:{visible:true}},cars:[car],software:false,overviewMode:false,lastRender:0,
-  demActive:false,surface:null,marineControls:null,host:{clientHeight:900},span:40,drawWeather(){},
+  surface:null,marineControls:null,host:{clientHeight:900},span:40,drawWeather(){},
   renderer:{render:()=>{renders++;}},markDirty(){ctx.dirty=true;}};
  addDaylight(ctx);
  const systems={updateRoadHover(){},updateRoadLocator(){},animateScenery:(_ctx,time)=>times.push(time),updateLabels(){},
@@ -121,7 +122,7 @@ test('car curve samples reuse output vectors across cars and frames',()=>{
 
 test('the frame loop keeps the shadow rig on the focus and then lets a still view rest',()=>{
  const h=frames(),s=h.scope;s.groups.traffic.visible=false;h.frame(0);
- const shift=new THREE.Vector3(1000,0,-800);s.controls.target.add(shift);s.camera.position.add(shift);h.frame(16);
+ const shift=new THREE.Vector3(1000,0,-800);s.controls.target.add(shift);s.camera.position.add(shift);s.markDirty();h.frame(16);
  assert.ok(s.sun.target.position.distanceTo(s.controls.target)<1e-9);
  s.scene.updateMatrixWorld(true);s.sun.shadow.updateMatrices(s.sun);
  assert.ok(s.sun.shadow.getFrustum().containsPoint(s.controls.target.clone().add(new THREE.Vector3(0,10,0))));
@@ -133,7 +134,7 @@ const CHAMAREL_WATERFALL=[57.3859833,-20.4430526];
 function waterfall(){
  const root=new THREE.Group(),reducedMotion={matches:false},{x,z}=project(CHAMAREL_WATERFALL);
  const ctx={root,reducedMotion,software:false,dirty:false,
-  groups:{},sceneryModule,sceneryLoading:null,sceneryKey:'',demActive:false,overviewMode:false,
+  groups:{},colors:{...THEMES.little},textures:()=>null,sceneryModule,sceneryLoading:null,sceneryKey:'',surface:{sceneHeight:()=>0},overviewMode:false,
   controls:{target:new THREE.Vector3(x,0,z)},camera:{zoom:1},span:50,markDirty(){ctx.dirty=true;}};
  updateScenery(ctx);return ctx;
 }

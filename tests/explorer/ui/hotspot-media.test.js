@@ -77,11 +77,11 @@ test('photos are freely licensed, credited and shipped; CGI is labelled and tied
  assert.ok(total<=3_000_000,`hotspot media total ${total} bytes`);
 });
 
-test('hotspots join search by OSM id, keeping landmark scenery and disclaimers',()=>{
+test('hotspots join search by OSM id, keeping landmark disclaimers',()=>{
  const merged=withHotspots(withLandmarks(places),hotspots);
  assert.equal(merged.length,new Set(merged.map(p=>p.id)).size);
  const morne=merged.find(p=>p.id==='n828423453');
- assert.equal(morne.scenery,'mountain');assert.match(morne.description,/illustrative/);assert.equal(morne.hotspot.id,'le-morne-brabant');
+ assert.equal(morne.scenery,undefined);assert.match(morne.description,/illustrative/);assert.equal(morne.hotspot.id,'le-morne-brabant');
  // OSM also has a separate 'Aapravasi Ghat' museum node; both stay searchable.
  const ghat=searchPlaces(merged,'Aapravasi').find(p=>p.hotspot);
  assert.equal(ghat.hotspot.id,'aapravasi-ghat');assert.equal(ghat.kind,'tourist hotspot');assert.match(ghat.description,/1849/);

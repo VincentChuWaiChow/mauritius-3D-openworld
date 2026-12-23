@@ -19,6 +19,6 @@ The material textures in `/public/textures` are **original generated artworks**.
 ### Accuracy and legal treatment
 
 - OpenStreetMap is the geographic base, not an architectural materials survey. Standard OSM raster colors are approximately classified in a fragment shader. Labels are baked into tiles.
-- Elevation uses Mapzen Terrain Tiles in Terrarium format; the rendering intentionally exaggerates vertical heights by default. The terrain URL is loaded dynamically with no key. If terrain requests fail, the app retains the textured flat map.
+- Elevation in the classic view uses Mapzen Terrain Tiles in Terrarium format; the rendering intentionally exaggerates vertical heights by default. The terrain URL is loaded dynamically with no key. If terrain requests fail, the app retains the textured flat map.
 - Photos in the table retain their original photographers' copyrights or licenses; they are linked solely for reference and **none** are redistributed. (The separately credited hotspot photos above are the only photos the project redistributes.)
-- Recreate the original texture PNGs by running `python scripts/generate_textures.py` after installing the optional Python dependencies `Pillow` and `numpy`. You do not need Python to run the app.
+- Recreate the original texture PNGs by running `python scripts/data/generate_textures.py` after installing the optional Python dependencies `Pillow` and `numpy`. You do not need Python to run the app.

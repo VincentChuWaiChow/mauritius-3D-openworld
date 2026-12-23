@@ -1,230 +1,240 @@
 /** Original illustrative landmark meshes, not surveyed geology or photogrammetry.
- * Coordinates are local, in 10-metre world units. The caller anchors these at
- * the mapped landmark and releases the resulting geometry when it leaves view.
- * Plain triangles work with both the WebGL and software renderers.
+ * x and z are local to the mapped landmark, in 10-metre world units; y is absolute, taken
+ * from ground(x,z), the terrain height at a local point. The caller releases the geometry
+ * when it leaves view. Plain triangles work with both the WebGL and software renderers.
  */
-export const EARTH_COLORS=['#a96345','#bd8051','#c19a62','#957359','#887283','#aa777a','#78836a'];
+import {BASALT,boulders,broadleaf,LEAVES} from './world/plants.js';
+// Sunlit clay in band order: terracotta, ochre, violet-grey, brown, yellow, rose, plum.
+export const EARTH_COLORS=['#a9533a','#bb8144','#86707f','#85543f','#c9a25a','#b57569','#935a60'];
 const TAU=Math.PI*2;
 const random=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);};
 function triangle(out,color,a,b,c){out.push({color,a,b,c});}
 function quad(out,color,a,b,c,d){triangle(out,color,a,b,c);triangle(out,color,a,c,d);}
-function ellipse(out,color,x,y,z,rx,rz,segments=32){
- for(let i=0;i<segments;i++){
-  const a=i*TAU/segments,b=(i+1)*TAU/segments;
-  triangle(out,color,[x,y,z],[x+Math.cos(b)*rx,y,z+Math.sin(b)*rz],[x+Math.cos(a)*rx,y,z+Math.sin(a)*rz]);
- }
+const painter=out=>(color,a,b,c)=>triangle(out,color,a,b,c);
+// Two rounds of corner cutting turn the surveyed polygon into an organic edge.
+function soften(points){
+ return points.flatMap((a,i)=>{const b=points[(i+1)%points.length];return [.25,.75].map(t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);});
 }
-function crown(out,color,x,y,z,rx,ry,rz){
- const n=7;
+/** Edge of the Seven Coloured Earths' bare ground, from satellite land cover, local [x,z]. */
+export const EARTH_OUTLINE=soften(soften([[-1.4,-2.6],[-2.3,-.7],[-4,-1.7],[-4,.2],[-1.4,3],[3.8,2],[2.9,-2.6]]));
+// Distance from p to the edge along the unit direction d.
+function toEdge([px,pz],[dx,dz]){
+ let near=Infinity;
+ EARTH_OUTLINE.forEach((a,i)=>{
+  const b=EARTH_OUTLINE[(i+1)%EARTH_OUTLINE.length],ex=b[0]-a[0],ez=b[1]-a[1],det=ex*dz-ez*dx;
+  const t=(ex*(a[1]-pz)-ez*(a[0]-px))/det,u=(dx*(a[1]-pz)-dz*(a[0]-px))/det;
+  if(t>=0&&u>=0&&u<=1&&t<near)near=t;
+ });
+ return near;
+}
+// Bands sweep across the whole site and lift over each dune's shoulders.
+function band(points){
+ const [x,y,z]=[0,1,2].map(k=>points.reduce((sum,p)=>sum+p[k],0)/points.length);
+ return EARTH_COLORS[(Math.floor(x*.85-z*.55+y*3+.8*Math.sin(x*.9+z*1.3))%7+7)%7];
+}
+// One soft ridge: spokes run downhill from its crest line, every other one cut into a rill,
+// fanning round the two ends.
+function dune(out,[x1,z1,x2,z2,width,height],phase){
+ const feet=[0,.15,.3,.45,.6,.74,.87,1],length=Math.hypot(x2-x1,z2-z1),heading=Math.atan2(z2-z1,x2-x1);
+ const cap=Math.PI*width,around=2*(length+cap),n=2*Math.round(around/.4);
+ const spokes=Array.from({length:n},(_,i)=>{
+  // t: place along the crest, a: downhill bearing. Rills sit off-centre, giving one steep wall.
+  let s=(i+(i%2?.45:0))*around/n,t,a;
+  if(s<length){t=s/length;a=heading-Math.PI/2;}
+  else if((s-=length)<cap){t=1;a=heading+(s/cap-.5)*Math.PI;}
+  else if((s-=cap)<length){t=1-s/length;a=heading+Math.PI/2;}
+  else{t=0;a=heading+Math.PI*(.5+(s-length)/cap);}
+  const x=x1+(x2-x1)*t,z=z1+(z2-z1)*t,crest=height*(1+.12*Math.sin(t*7+phase));
+  return feet.map(f=>{
+   const bend=a+.3*Math.sin(f*3+t*4+phase)*f*(1-f),d=[Math.cos(bend),Math.sin(bend)],r=f*Math.min(width,toEdge([x,z],d));
+   const rill=i%2?.06*Math.max(0,Math.min(1,f*3.5-.5)):0;
+   return [x+d[0]*r,Math.max(0,.025+crest*(1-f*f)**1.1-rill),z+d[1]*r];
+  });
+ });
  for(let i=0;i<n;i++){
-  const a=i*TAU/n,b=(i+1)*TAU/n;
-  const p=[x+Math.cos(a)*rx,y,z+Math.sin(a)*rz],q=[x+Math.cos(b)*rx,y,z+Math.sin(b)*rz];
-  triangle(out,color,[x,y+ry,z],p,q);
-  triangle(out,color,[x,y-ry*.65,z],q,p);
- }
-}
-function tree(out,x,y,z,seed){
- const h=.8+random(seed)*.7,r=.5+random(seed+1)*.4;
- for(let i=0;i<5;i++){
-  const a=i*TAU/5,b=(i+1)*TAU/5;
-  quad(out,'#766448',[x+Math.cos(a)*.07,y,z+Math.sin(a)*.07],[x+Math.cos(b)*.07,y,z+Math.sin(b)*.07],[x+Math.cos(b)*.07,y+h,z+Math.sin(b)*.07],[x+Math.cos(a)*.07,y+h,z+Math.sin(a)*.07]);
- }
- const shades=['#356647','#42794d','#548854','#658c52'];
- crown(out,shades[seed%4],x,y+h,z,r,.55,r*.85);
- crown(out,shades[(seed+1)%4],x+r*.4,y+h+.28,z-.1,r*.65,.4,r*.65);
-}
-function dunes(out){
- const rings=14,sectors=48;
- function point(r,i){
-  const angle=i*TAU/sectors,edge=1+.065*Math.sin(angle*3)+.035*Math.cos(angle*7);
-  const x=Math.cos(angle)*r*6*edge,z=Math.sin(angle)*r*4.5*edge;
-  const ridge=.62+.32*Math.sin(x*1.35+z*.65)+.18*Math.cos(z*2-x*.4);
-  return [x,.09+(1-r*r)*Math.max(.14,ridge),z];
- }
- function emit(a,b,c){
-  const x=(a[0]+b[0]+c[0])/3,z=(a[2]+b[2]+c[2])/3;
-  const band=Math.floor((x+6+Math.sin(z*.8)*.7)*.9);
-  triangle(out,EARTH_COLORS[((band%7)+7)%7],a,b,c);
- }
- for(let ring=0;ring<rings;ring++)for(let i=0;i<sectors;i++){
-  const a=point(ring/rings,i),b=point((ring+1)/rings,i),c=point((ring+1)/rings,i+1),d=point(ring/rings,i+1);
-  emit(a,c,b);if(ring)emit(a,d,c);
- }
- // Broadleaf canopy frames the bare earth; no trees grow on the coloured patch.
- for(let i=0;i<72;i++){
-  const a=random(i+400)*TAU,r=7.1+random(i)*3.5;
-  tree(out,Math.cos(a)*r,.08,Math.sin(a)*r*.8,i);
- }
-}
-function waterfall(out){
- // Raised artistic cliff relief keeps the model compatible with flat fallback
- // terrain; it does not claim to reproduce the actual gorge cross section.
- const steps=32,layers=6,rocks=['#77765c','#a3936c','#827c61','#b3a077','#78735b','#9e926d'];
- function cliff(i,layer){
-  const angle=Math.PI+(i/steps)*Math.PI;
-  const r=9.5+.4*Math.sin(i*1.7),y=.12+layer/layers*9.88;
-  return [Math.cos(angle)*r,y,-.5+Math.sin(angle)*(layer===layers?4:4.6)];
- }
- for(let i=0;i<steps;i++)for(let layer=0;layer<layers;layer++){
-  quad(out,rocks[(layer+Math.floor(i/4))%rocks.length],cliff(i,layer),cliff(i+1,layer),cliff(i+1,layer+1),cliff(i,layer+1));
- }
- // The woodland follows an irregular curved shoulder rather than a rectangular
- // block. The back and side skirts taper into the surrounding ground.
- const lerp=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
- function rear(i){
-  const a=Math.PI+i/steps*Math.PI;
-  return [Math.cos(a)*(9.5+.35*Math.sin(i*1.7)),10+.12*Math.sin(i*.8),-5.8+Math.sin(a)*(5.5+.3*Math.cos(i))];
- }
- for(let i=0;i<steps;i++){
-  const a=cliff(i,layers),b=cliff(i+1,layers);
-  quad(out,i%3?'#64844d':'#718f57',a,rear(i),rear(i+1),b);
- }
- const edge=[cliff(0,layers),...Array.from({length:steps+1},(_,i)=>rear(i)),cliff(steps,layers)];
- const toe=edge.map((p,i)=>[p[0]*(1.3+.05*Math.sin(i*1.2)),.08,p[2]-2.5-.7*Math.cos(i*.8)]);
- for(let i=0;i<edge.length-1;i++)for(let j=0;j<4;j++){
-  const t=j/4,u=(j+1)/4;
-  quad(out,j%2?'#77855d':rocks[(i+j)%rocks.length],lerp(edge[i],toe[i],t),lerp(edge[i+1],toe[i+1],t),lerp(edge[i+1],toe[i+1],u),lerp(edge[i],toe[i],u));
- }
- ellipse(out,'#5e8b78',0,.16,1,7,5);
- ellipse(out,'#508e8d',0,.22,.4,4.8,3.3);
- ellipse(out,'#6faeaa',0,.25,-.2,3.2,2.2);
- // Opaque sheet is intentionally present even if animations are disabled.
- for(let j=0;j<18;j++){
-  const t=j/18,u=(j+1)/18;
-  const point=(v,side)=>[side*(.55+v*.3),10-v*9.55,-4.52+v*v*3.3];
-  quad(out,j%3?'#d8eee5':'#a8d5cf',point(t,-1),point(t,1),point(u,1),point(u,-1));
- }
- // River arriving at the lip, and foam at the foot.
- quad(out,'#70aba3',[-.45,10.035,-10],[.45,10.035,-10],[.55,10.035,-4.52],[-.55,10.035,-4.52]);
- ellipse(out,'#d6e9df',0,.29,-.9,1.7,.75,24);
- for(let i=0;i<58;i++){
-  const index=1+Math.floor(random(i+80)*(steps-2));
-  const p=lerp(cliff(index,layers),rear(index),.15+random(i+180)*.75);
-  // Keep the narrow upstream channel legible through the forest canopy.
-  if(Math.abs(p[0])>.65)tree(out,p[0],p[1],p[2],i);
- }
- for(let i=0;i<32;i++){
-  const index=Math.floor(random(i+500)*edge.length),t=.2+random(i+600)*.65;
-  const p=lerp(edge[index],toe[index],t);
-  tree(out,p[0],p[1],p[2],i+80);
- }
- // Irregular valley-side clusters leave the basin and falling water open.
- for(let i=0;i<28;i++){
-  const x=(i%2?1:-1)*(7.7+random(i+200)*3.5),z=-.2+random(i+300)*7;
-  tree(out,x,.08,z,i+120);
- }
-}
-function mountain(out){
- // A broad, offset basalt crown and abrupt walls, not a conical volcano.
- // These heights are relief above the foothill datum, NOT summit DEM offsets.
- const sectors=64,radii=[0,.2,.4,.52,.61,.78,1],heights=[51,48,43,39,11,5,0];
- function point(ring,i){
-  if(!ring)return [-10,51,-3];
-  const a=i*TAU/sectors,r=radii[ring],rough=1+.065*Math.sin(a*5)+.035*Math.cos(a*9);
-  const cx=Math.cos(a),sz=Math.sin(a);
-  const x=-10*(1-r)+Math.sign(cx)*Math.pow(Math.abs(cx),.75)*66*r*rough;
-  const z=-3*(1-r)+Math.sign(sz)*Math.pow(Math.abs(sz),.8)*43*r*rough;
-  const ridge=ring===6?0:(1-r)*3.2*Math.sin(a*2+.7)+Math.sin(a*7)*.55;
-  return [x,Math.max(0,heights[ring]+ridge),z];
- }
- const rocks=['#777766','#8a8673','#6c7365','#9b937d'],greens=['#597b50','#658452','#718a58'];
- for(let ring=0;ring<radii.length-1;ring++)for(let i=0;i<sectors;i++){
-  const a=point(ring,i),b=point(ring+1,i),c=point(ring+1,i+1),d=point(ring,i+1);
-  const color=ring===3?rocks[Math.floor(i/3)%rocks.length]:greens[ring%greens.length];
-  triangle(out,color,a,c,b);if(ring)triangle(out,color,a,d,c);
- }
- for(let i=0;i<80;i++){
-  const index=Math.floor(random(i+900)*sectors),t=.12+random(i+1000)*.8;
-  const a=point(5,index),b=point(6,index),p=a.map((v,j)=>v+(b[j]-v)*t);
-  tree(out,p[0],p[1],p[2],i+200);
- }
-}
-function crater(out){
- // Forested volcanic crater: a low interior, steep inner bowl and wooded rim.
- // The entire model is nonnegative so it can sit on a level terrain plinth.
- const sectors=56,radii=[0,3,7,12,16,21],heights=[.08,.2,1.1,4.8,6.4,0];
- function point(ring,i){
-  if(!ring)return [0,.08,0];
-  const a=i*TAU/sectors,edge=1+.035*Math.sin(a*3)+.025*Math.cos(a*5),r=radii[ring];
-  return [Math.cos(a)*r*edge,Math.max(0,heights[ring]+(ring===5?0:.22*Math.sin(a*3))),Math.sin(a)*r*.86*edge];
- }
- const ground=['#576b46','#6d7650','#657b4c','#577847','#6b8652'];
- for(let ring=0;ring<radii.length-1;ring++)for(let i=0;i<sectors;i++){
-  const a=point(ring,i),b=point(ring+1,i),c=point(ring+1,i+1),d=point(ring,i+1);
-  triangle(out,ground[ring],a,c,b);if(ring)triangle(out,ground[ring],a,d,c);
- }
- // Uneven clusters preserve sightlines into the central depression.
- for(let i=0;i<112;i++){
-  const ring=i%3===0?2:3+(i%2),index=Math.floor(random(i+1100)*sectors),t=random(i+1200);
-  const a=point(ring,index),b=point(ring+1,index),p=a.map((v,j)=>v+(b[j]-v)*t);
-  tree(out,p[0],p[1],p[2],i+300);
- }
-}
-function cuboid(out,color,x,y,z,w,h,d){
- const a=[x-w/2,y,z-d/2],b=[x+w/2,y,z-d/2],c=[x+w/2,y,z+d/2],e=[x-w/2,y,z+d/2];
- const top=p=>[p[0],p[1]+h,p[2]],points=[a,b,c,e];
- for(let i=0;i<4;i++)quad(out,color,points[i],points[(i+1)%4],top(points[(i+1)%4]),top(points[i]));
- quad(out,color,top(a),top(e),top(c),top(b));
-}
-function pavilion(out,x,y,z){
- cuboid(out,'#c8bea1',x,y,z,2.5,.22,2.1);
- for(const dx of [-.85,.85])for(const dz of [-.65,.65])cuboid(out,'#ddd2b6',x+dx,y+.22,z+dz,.15,1.5,.15);
- const corners=[[-1.4,-1.2],[1.4,-1.2],[1.4,1.2],[-1.4,1.2]];
- for(let i=0;i<4;i++){
-  const a=corners[i],b=corners[(i+1)%4];
-  triangle(out,'#a76d52',[x+a[0],y+1.75,z+a[1]],[x,y+2.35,z],[x+b[0],y+1.75,z+b[1]]);
- }
-}
-function lake(out){
- // Original calm-water illustration of a sacred lake. Small generic pavilions
- // and access steps are decorative, not replicas of religious structures.
- const sectors=64;
- function bank(r,i,y){
-  const a=i*TAU/sectors,edge=1+.075*Math.sin(a*3)+.045*Math.cos(a*5);
-  return [Math.cos(a)*18*r*edge,y,Math.sin(a)*13*r*edge];
- }
- const rings=[1,1.12,1.35],levels=[.2,.7,0],shades=['#94a177','#6f8958'];
- for(let i=0;i<sectors;i++){
-  triangle(out,i%7?'#52908c':'#579591',[0,.2,0],bank(1,i+1,.2),bank(1,i,.2));
-  for(let ring=0;ring<2;ring++){
-   const a=bank(rings[ring],i,levels[ring]),b=bank(rings[ring+1],i,levels[ring+1]),c=bank(rings[ring+1],i+1,levels[ring+1]),d=bank(rings[ring],i+1,levels[ring]);
-   quad(out,shades[ring],a,d,c,b);
+  const a=spokes[i],b=spokes[(i+1)%n];
+  for(let j=0;j<feet.length-1;j++){
+   const corners=[a[j],b[j],b[j+1],a[j+1]],color=band(corners);
+   // The crest of an end fan is a single point, so its first cell is one triangle.
+   if(Math.hypot(a[0][0]-b[0][0],a[0][2]-b[0][2])<1e-9&&!j)triangle(out,color,a[0],b[1],a[1]);
+   else quad(out,color,...corners);
   }
  }
- // Subtle short glints, not a noisy texture or ocean waves.
- for(let i=0;i<20;i++){
-  const x=(random(i+1300)-.5)*23,z=(random(i+1400)-.5)*14,w=.3+random(i)*.8;
-  quad(out,'#70aaa2',[x-w,.205,z],[x+w,.205,z],[x+w*.7,.205,z+.045],[x-w*.7,.205,z+.045]);
- }
- for(let i=0;i<96;i++){
-  const index=Math.floor(random(i+1500)*sectors),r=1.14+random(i+1600)*.16;
-  const p=bank(r,index,.7*(1-(r-1.12)/.23));
-  if(p[0]>16&&Math.abs(p[2])<4)continue;
-  tree(out,p[0],p[1],p[2],i+420);
- }
- pavilion(out,21.5,.7,0);
- for(let i=0;i<4;i++)cuboid(out,'#c5bda5',18.9+i*.4,.19,0,.42,.13+i*.12,2.2);
 }
-export function sceneryTriangles(kind){
+// Signed distance outside the edge: negative on the coloured ground.
+function clearance(x,z){
+ let near=Infinity,inside=false;
+ EARTH_OUTLINE.forEach((a,i)=>{
+  const b=EARTH_OUTLINE[(i+1)%EARTH_OUTLINE.length],ex=b[0]-a[0],ez=b[1]-a[1];
+  const t=Math.max(0,Math.min(1,((x-a[0])*ex+(z-a[1])*ez)/(ex*ex+ez*ez)));
+  near=Math.min(near,Math.hypot(x-a[0]-ex*t,z-a[1]-ez*t));
+  if(a[1]>z!==b[1]>z&&x<a[0]+(z-a[1])/ez*ex)inside=!inside;
+ });
+ return inside?-near:near;
+}
+function dunes(out){
+ // Low flat floor of the clearing, showing in the gullies between the dunes.
+ EARTH_OUTLINE.forEach((a,i)=>{
+  const b=EARTH_OUTLINE[(i+1)%EARTH_OUTLINE.length],rim=[[a[0],.015,a[1]],[b[0],.015,b[1]]],centre=[0,.015,0];
+  const mid=rim.map(p=>[p[0]/2,.015,p[2]/2]);
+  quad(out,band([...mid,...rim]),mid[0],rim[0],rim[1],mid[1]);triangle(out,band([centre,...mid]),centre,...mid);
+ });
+ [[-.3,.4,2.4,-.2,1.55,.9],[-3.1,0,-1.6,1.3,1.1,.62],[1.4,-1.8,2.3,-1.4,1,.7],[-1.4,-1.7,0,-.9,.95,.55],[-1,2,1.7,1.7,.85,.45],[-3.4,-.9,-2.6,-.4,.75,.35],[2.2,.9,3.1,.4,.8,.4]]
+  .forEach((d,i)=>dune(out,d,i*1.7));
+ // Broad umbrella crowns frame the clearing. The south-east, facing the default camera,
+ // gets only a low fringe so the dunes stay in view.
+ const placed=[],emit=painter(out);
+ for(const [gap,shift] of [[.6,0],[1.65,.5]]){
+  EARTH_OUTLINE.forEach((a,i)=>{
+   const b=EARTH_OUTLINE[(i+1)%EARTH_OUTLINE.length],ex=b[0]-a[0],ez=b[1]-a[1],length=Math.hypot(ex,ez),nx=-ez/length,nz=ex/length;
+   const seed=i+gap*100,open=nx*.57+nz*.82>.55,size=open?.7:1.3+random(seed+2)*.35;
+   if(open&&gap>1)return;
+   // Stand off along the edge normal until no part of the crown hangs over the clay.
+   let x,z,crown,off=gap+random(seed)*.2;
+   do{
+    x=a[0]+ex*shift+nx*off;z=a[1]+ez*shift+nz*off;off+=.1;crown=[];
+    // Widened and flattened into the umbrella shape of the trees around the site.
+    broadleaf((color,...points)=>crown.push([color,...points.map(p=>[x+(p[0]-x)*1.25,.02+(p[1]-.02)*.85,z+(p[2]-z)*1.25])]),x,.02,z,size,seed,LEAVES.slice(0,4));
+   }while(crown.some(([,...points])=>points.some(p=>clearance(p[0],p[2])<0)));
+   if(placed.some(p=>Math.hypot(p[0]-x,p[1]-z)<(open?.6:1.05)))return;
+   placed.push([x,z]);
+   for(const t of crown)emit(...t);
+  });
+ }
+}
+// Chamarel falls in the gorge that the terrain already holds. Plan positions follow the rim
+// and river that scripts/data/build-island.py cuts; every height comes from ground().
+const RIM=[[-2,8],[-1.4,1],[-3,-3.5],[-7,-6.8]];
+const RIVER_ABOVE=[[6,-8],[3.6,-6],[1.6,-4.6],[.2,-2.6],[-1.2,-1.4]];
+const RIVER_BELOW=[[-6.2,1.8],[-7,14],[-9,28],[-14,42]];
+const POOL=[-5.8,.5],FLOOR=[-7,1],THROW=3.2,WHITE='#eef6f2',SPRAY='#cfe4e2';
+/** White water, which the caller lets glow a little: its falling faces are turned from the sun. */
+export const FOAM=[WHITE,SPRAY,'#ffffff'];
+export const POOL_WATER=['#2f6664','#417e78','#62998a'],RIVER_WATER='#4f8a84';
+const HOLLOW=['#7b3f30','#92503a','#68392f'],MOSS=['#4f6f2c','#668534'];
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+const rimPoint=(i,t)=>mix(RIM[i],RIM[i+1],t);
+const EDGES=[rimPoint(1,.34),rimPoint(1,.55)],middle=mix(...EDGES,.5),reach=Math.hypot(POOL[0]-middle[0],POOL[1]-middle[1]);
+const OUT=[(POOL[0]-middle[0])/reach,(POOL[1]-middle[1])/reach],SIDE=[-OUT[1],OUT[0]];
+// The water leaves from just behind the edge, so it starts on the ground and not in the air.
+const LIPS=EDGES.map(([x,z])=>[x-OUT[0]*.3,z-OUT[1]*.3]),head=mix(...LIPS,.5);
+const poolLevel=ground=>ground(...POOL)+.14;
+// A point of one stream: thrown clear of the ledge, falling as a parabola from the lip to the pool.
+function fall(ground,lip,t,side,out){
+ const top=ground(...lip)+.1,width=.3+.2*t;
+ const x=lip[0]+OUT[0]*(THROW*t+out)+SIDE[0]*side*width,z=lip[1]+OUT[1]*(THROW*t+out)+SIDE[1]*side*width;
+ return [x,Math.max(ground(x,z)+.06,top-(top-poolLevel(ground))*t*t),z];
+}
+// A ribbon of water lying on the ground along a line, widening downstream.
+function stream(out,ground,line,from,to,step){
+ const points=line.slice(1).flatMap((b,i)=>{
+  const a=line[i],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/step);
+  return Array.from({length:n},(_,k)=>mix(a,b,k/n));
+ }).concat([line.at(-1)]);
+ const banks=points.map((p,i)=>{
+  const a=points[Math.max(0,i-1)],b=points[Math.min(points.length-1,i+1)],length=Math.hypot(b[0]-a[0],b[1]-a[1]);
+  const half=(from+(to-from)*i/(points.length-1))/2,nx=(a[1]-b[1])/length*half,nz=(b[0]-a[0])/length*half;
+  return [-1,0,1].map(s=>[p[0]+nx*s,ground(p[0]+nx*s,p[1]+nz*s)+.18,p[1]+nz*s]);
+ });
+ for(let i=1;i<banks.length;i++)for(let j=0;j<2;j++)quad(out,RIVER_WATER,banks[i-1][j],banks[i-1][j+1],banks[i][j+1],banks[i][j]);
+}
+// Where the wall behind the lips stands at a given height: s runs along the rim, 1 per
+// segment, seen from a point on the gorge floor. stand holds the result off the rock.
+function onWall(ground,s,height,stand){
+ const i=Math.min(RIM.length-2,Math.floor(s)),[x,z]=rimPoint(i,s-i),length=Math.hypot(x-FLOOR[0],z-FLOOR[1]);
+ let near=0,far=1;
+ for(let k=0;k<16;k++){const mid=(near+far)/2;if(ground(...mix(FLOOR,[x,z],mid))<height)near=mid;else far=mid;}
+ const [px,pz]=mix(FLOOR,[x,z],near-stand/length);
+ return [px,height,pz];
+}
+function waterfall(out,ground){
+ const level=poolLevel(ground),drop=ground(...head)-level;
+ // The gorge build cuts the wall in two straight faces with a ledge between, at 0.46 to 0.5 of
+ // the height. Each skin below stays on one face, so it lies on the rock without cutting it.
+ const skin=(s0,s1,low,high,color,stand=.12)=>{
+  const at=(s,v)=>onWall(ground,s,level+drop*v,stand);
+  quad(out,color,at(s0,low[0]),at(s1,low[1]),at(s1,high[1]),at(s0,high[0]));
+ };
+ const ragged=(k,size)=>(random(k)-.5)*size;
+ for(let i=0;i<14;i++){
+  const s=.3+i*.17,next=s+.17,edge=Math.max(0,1-((s-1.45)/1.3)**2);
+  // Dark columns of basalt above the ledge, a red-brown hollow weathered in below it.
+  const brow=k=>.64+.2*Math.min(1,Math.min(k,14-k)/3)+ragged(k,.14);
+  skin(s,next,[.53,.53],[brow(i),brow(i+1)],BASALT[i%2]);
+  const roof=k=>.1+.33*Math.max(0,1-((.3+k*.17-1.45)/1.2)**2)+ragged(k+30,.07);
+  if(edge>.3)skin(s,next,[.02,.02],[roof(i),roof(i+1)],HOLLOW[i%3]);
+  // Wet moss along the ledge, hanging over its lip and over the rim.
+  skin(s,next,[.465,.465],[.497,.497],MOSS[i%2],.04);
+  skin(s,next,[.455-random(i+50)*.09,.455-random(i+51)*.09],[.462,.462],MOSS[(i+1)%2],.2);
+  // Ragged teeth of green from the rim, parting where the water leaves it.
+  if(Math.abs(s+.08-1.45)>.3){
+   const tip=.93-random(i+70)*.13,mid=s+.085,at=(u,v)=>onWall(ground,u,level+drop*v,.14);
+   triangle(out,MOSS[i%2],at(s,.975),at(mid,tip),at(next,.975));triangle(out,MOSS[(i+1)%2],at(mid,.975),at(next,.9+ragged(i+90,.08)),at(next+.08,.975));
+  }
+ }
+ stream(out,ground,[...RIVER_ABOVE,head],.6,1.2,.5);
+ stream(out,ground,RIVER_BELOW,1.1,1.8,1);
+ // Two free-falling streams, each creased down the middle so it shows from the side too.
+ for(const lip of LIPS)for(let i=0;i<16;i++){
+  const at=(t,side)=>fall(ground,lip,t,side,side?0:.14),t=i/16,u=(i+1)/16;
+  quad(out,WHITE,at(t,-.5),at(t,0),at(u,0),at(u,-.5));quad(out,SPRAY,at(t,0),at(t,.5),at(u,.5),at(u,0));
+ }
+ // The pool, held back from any rock that stands above its surface.
+ const bank=(r,i)=>{
+  const a=i*TAU/24,edge=r*(1+.09*Math.sin(a*3)+.06*Math.cos(a*5));
+  let k=1,x,z;
+  do{x=POOL[0]+Math.cos(a)*2.3*edge*k;z=POOL[1]+Math.sin(a)*1.8*edge*k;k-=.08;}while(k>.1&&ground(x,z)>level-.03);
+  return [x,level,z];
+ };
+ for(let i=0;i<24;i++){
+  triangle(out,POOL_WATER[0],[POOL[0],level,POOL[1]],bank(.45,i+1),bank(.45,i));
+  quad(out,POOL_WATER[1],bank(.45,i),bank(.45,i+1),bank(.75,i+1),bank(.75,i));
+  quad(out,POOL_WATER[2],bank(.75,i),bank(.75,i+1),bank(1,i+1),bank(1,i));
+ }
+ // Foam and spray where each stream lands.
+ LIPS.forEach((lip,n)=>{
+  const [x,,z]=fall(ground,lip,1,0,0);
+  for(let i=0;i<9;i++){
+   const rim=(k,y)=>{const a=k*TAU/9,r=.55+random(n*20+k%9)*.35;return [x+Math.cos(a)*r,level+y,z+Math.sin(a)*r];};
+   triangle(out,SPRAY,[x,level+.05,z],rim(i+1,.02),rim(i,.02));
+   triangle(out,WHITE,[x,level+.45+random(n*9+i)*.3,z],mix([x,level+.05,z],rim(i+1,.05),.5),mix([x,level+.05,z],rim(i,.05),.5));
+  }
+ });
+ [[-4,2.3],[-5.2,2.7],[-7.9,1.9],[-8.3,.2],[-7.4,-1.4],[-5.6,-1.8],[-4.1,-1.9],[-4.1,1.6],[-7.9,3.6],[-5.6,4.4]].forEach(([x,z],i)=>
+  boulders(painter(out),x,ground(x,z)-.06,z,.6+random(i+7)*.6,i));
+}
+// The head of Pieter Both: a boulder about 9 m across, on the tip of the spire that the relief holds.
+export const SPIRE_TIP=[-5,2.2];
+function boulder(out,ground){
+ const [x,z]=SPIRE_TIP,foot=ground(x,z)-.12,sides=7;
+ const at=([r,y],i)=>{const a=i*TAU/sides+r*3,w=r*(.85+random(i%sides+r*10)*.3);return [x+Math.cos(a)*w,foot+y,z+Math.sin(a)*w];};
+ const rings=[[.24,0],[.45,.3],[.42,.62],[.2,.9]];
+ for(let i=0;i<sides;i++){
+  for(let j=1;j<rings.length;j++)quad(out,BASALT[(i+j)%2],at(rings[j-1],i),at(rings[j],i),at(rings[j],i+1),at(rings[j-1],i+1));
+  triangle(out,BASALT[1],at(rings[3],i),[x,foot+.93,z],at(rings[3],i+1));
+ }
+}
+export function sceneryTriangles(kind,ground){
  const out=[];
- if(kind==='dunes')dunes(out);
- else if(kind==='waterfall')waterfall(out);
- else if(kind==='mountain')mountain(out);
- else if(kind==='crater')crater(out);
- else if(kind==='lake')lake(out);
- else throw new RangeError('Unknown scenery kind: '+kind);
+ if(kind==='waterfall')waterfall(out,ground);
+ else if(kind==='boulder')boulder(out,ground);
+ else if(kind==='dunes'){
+  // The dunes are modelled as relief above the ground they lie on.
+  dunes(out);
+  const lift=([x,y,z])=>[x,ground(x,z)+.12+y,z];
+  return out.map(f=>({color:f.color,a:lift(f.a),b:lift(f.b),c:lift(f.c)}));
+ }else throw new RangeError('Unknown scenery kind: '+kind);
  return out;
 }
-/** Small moving highlights over the static waterfall. Time is in seconds.
+/** Small moving highlights down both streams. Time is in seconds.
  * Reuse a fixed-size position buffer rather than allocate meshes every frame.
  */
-export function waterTriangles(time=0){
+export function waterTriangles(time,ground){
  const out=[];if(!Number.isFinite(time))time=0;
- for(let i=0;i<16;i++){
-  const t=((time*.35+i/16)%1+1)%1,u=Math.min(.995,t+.045);
-  const start=Math.min(t,.95),x=(random(i+50)-.5)*.8;
-  const p=(v,s)=>[x+s*.025,10-v*9.55,-4.49+v*v*3.3];
-  quad(out,'#f4faf0',p(start,-1),p(start,1),p(u,1),p(u,-1));
+ for(let i=0;i<20;i++){
+  const t=((time*.55+Math.floor(i/2)/10+(i%2)*.05)%1+1)%1,u=Math.min(1,t+.05),start=Math.min(t,.95);
+  const p=(v,s)=>fall(ground,LIPS[i%2],v,(random(i+50)-.5)*.4+s*.08,.18);
+  quad(out,'#ffffff',p(start,-1),p(start,1),p(u,1),p(u,-1));
  }
  return out;
 }

@@ -1,4 +1,4 @@
-// Streams street tiles for the visible area and manages shared elevation.
+// Streams street tiles for the visible area.
 import {pose,view} from '../camera/view.js';
 import {unproject} from '../core/geo.js';
 import {vector} from '../core/geometry.js';
@@ -6,25 +6,7 @@ import {visibleTileKeys} from './tile-store.js';
 import {retargetLocalTraffic} from '../traffic/cars.js';
 import {$} from '../ui/dom.js';
 import {buildWorld} from '../world/build-world.js';
-import {TerrainSurface} from '../world/surface.js';
 import * as THREE from 'three';
-export function setTerrainStatus(text){$('terrain-status').textContent=text;}
-export async function requestElevation(ctx){
- const token=++ctx.demToken;
- if(!$('terrain-enabled').checked){ctx.demActive=false;setTerrainStatus('Elevation off · flat map');buildWorld(ctx,ctx.roamingRegion??ctx.current,ctx.overviewMode);return;}
- setTerrainStatus('Loading island elevation…');
- try{
-  // One bounded coarse island surface. Sharing it avoids cracks when streaming
-  // streets and avoids downloading new DEM images on every camera movement.
-  ctx.terrainLoad??=ctx.elevation.prime({minLon:57.25,maxLon:57.85,minLat:-20.55,maxLat:-19.95},10).then(result=>{
-   if(!result.requested||result.received!==result.requested||!ctx.terrainMeshes)throw Error('DEM unavailable');
-   ctx.surface=new TerrainSurface(ctx.terrainMeshes.overview,p=>ctx.elevation.sceneHeight(p));
-  }).catch(e=>{ctx.terrainLoad=null;throw e;});
-  await ctx.terrainLoad;if(token!==ctx.demToken)return;
-  ctx.demActive=true;setTerrainStatus('Mapzen elevation · shared terrain');
- }catch{if(token!==ctx.demToken)return;ctx.demActive=false;setTerrainStatus('Flat fallback · DEM unavailable');}
- buildWorld(ctx,ctx.roamingRegion??ctx.current,ctx.overviewMode);ctx.markDirty();
-}
 export function viewportKeys(ctx){
  ctx.camera.updateMatrixWorld();
  const points=[];
@@ -38,17 +20,17 @@ export function viewportKeys(ctx){
  minLat:Math.min(...points.map(p=>p[1])),maxLat:Math.max(...points.map(p=>p[1]))},ctx.tileIndex);
 }
 export function localFrame(ctx,mode){pose(ctx,ctx.controls.target.clone(),false,true,mode);}
-// Rebuilds, the viewport query and the elevation/label updates come in as
+// Rebuilds, the viewport query and the label updates come in as
 // `systems` so tests can count rebuilds and fake the visible tiles.
 export async function trackDetail(ctx,systems){
- const {buildWorld,viewportKeys,freeLabel,requestElevation}=systems;
+ const {buildWorld,viewportKeys,freeLabel}=systems;
  const v=view(ctx), p=ctx.controls.target;
  if(!ctx.tileIndex)return;
  const keys=v<=240?viewportKeys(ctx):null;
  if(v>(ctx.overviewMode?180:240)||keys===null){
    ctx.streetRequest?.abort();
    if(ctx.overviewMode&&ctx.roamKey){ctx.roamGeneration++;ctx.roamKey='';}
-   if(!ctx.overviewMode){ctx.roamGeneration++;ctx.roamKey='';ctx.roamingRegion=null;ctx.demActive=false;ctx.demToken++;buildWorld(ctx,ctx.current,true);freeLabel(ctx,true);void requestElevation(ctx);}
+   if(!ctx.overviewMode){ctx.roamGeneration++;ctx.roamKey='';ctx.roamingRegion=null;buildWorld(ctx,ctx.current,true);freeLabel(ctx,true);}
    return;
  }
  const [lon,lat]=unproject(p);
@@ -72,7 +54,6 @@ export async function trackDetail(ctx,systems){
    buildings:parts.flatMap(t=>t.buildings.map(b=>t.schemaVersion===2?{...b,datasetSource:t.source}:b)),
    parks:parts.flatMap(t=>t.parks??[]),pilotTileCount:parts.filter(t=>t.schemaVersion===2).length,
    pilotFallbackCount:parts.filter(t=>t.pilotFallback).length,simple:lod==='simple',tileKeys:new Set(keys)};
-  ctx.demActive=!!ctx.surface&&$('terrain-enabled').checked;setTerrainStatus(ctx.demActive?'Mapzen elevation · shared terrain':'Flat fallback · elevation off or unavailable');
   buildWorld(ctx,ctx.roamingRegion);freeLabel(ctx,false);
   if(ctx.roamingRegion.pilotFallbackCount)$('world-status').textContent+=' · pilot data fallback';
  }catch{if(token===ctx.roamGeneration&&!signal.aborted){ctx.roamKey='';$('world-status').textContent='Street data unavailable';ctx.lastCheck=performance.now()+3000;}}

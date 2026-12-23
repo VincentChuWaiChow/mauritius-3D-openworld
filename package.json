@@ -19,6 +19,7 @@
     "check:road": "node scripts/browser-checks/check-road-browser.mjs",
     "check:scenery": "node scripts/browser-checks/check-scenery-browser.mjs",
     "check:traffic": "node scripts/browser-checks/check-traffic-browser.mjs",
+    "data:island": "python3 scripts/data/build-island.py",
     "data:streets": "python3 scripts/data/build_street_tiles.py",
     "data:roads": "python3 scripts/data/build-road-index.py",
     "data:places": "python3 scripts/data/build-place-index.py",

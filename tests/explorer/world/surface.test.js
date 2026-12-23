@@ -3,9 +3,14 @@ import assert from 'node:assert/strict';
 import {TerrainSurface} from '../../../src/explorer/world/surface.js';
 import {OrthographicCamera,Vector3} from 'three';
 import {pickRoad} from '../../../src/explorer/roads.js';
-const mesh={triangles:[[[0,0],[10,0],[0,10]],[[10,0],[10,10],[0,10]]]};
+// Three corners per triangle, as the flat positions and index the class reads.
+function terrain(triangles,height,cell){
+ const positions=triangles.flat().flatMap(([x,z])=>[x,height({x,z}),z]);
+ return new TerrainSurface(positions,[...triangles.flat().keys()],cell);
+}
+const mesh=[[[0,0],[10,0],[0,10]],[[10,0],[10,10],[0,10]]];
 test('roads are split at terrain edges and remain above the rendered planes',()=>{
- const s=new TerrainSurface(mesh,({x,z})=>x===10&&z===10?10:0,5),out=[];
+ const s=terrain(mesh,({x,z})=>x===10&&z===10?10:0,5),out=[];
  s.drape([[2,2],[8,2],[8,8],[2,8]],.055,(...tri)=>out.push(tri));
  assert.equal(out.length,2); // The square straddles exactly two terrain triangles.
  for(const tri of out){
@@ -16,13 +21,21 @@ test('roads are split at terrain edges and remain above the rendered planes',()=
  assert.equal(s.sceneHeight({x:1,z:1}),0);
 });
 test('surface handles clockwise triangles and ignores degenerate terrain',()=>{
- const s=new TerrainSurface({triangles:[[[0,10],[10,0],[0,0]],[[0,0],[0,0],[0,0]]]},()=>12);
- assert.equal(s.sceneHeight({x:1,z:1}),12);assert.equal(s.faces.length,1);
+ const s=terrain([[[0,10],[10,0],[0,0]],[[20,0],[30,0],[40,0]]],()=>12);
+ assert.equal(s.sceneHeight({x:1,z:1}),12);
+ assert.equal(s.under({x:25,z:0}),undefined);assert.equal(s.sceneHeight({x:25,z:0}),0);
+ assert.deepEqual(s.trace([[18,0],[42,0]]),[]);
+});
+test('gradient gives the rise toward the east and toward the south',()=>{
+ const s=terrain(mesh,({x,z})=>3+x*.5-z*.25);
+ const [east,south]=s.gradient({x:2,z:3});
+ assert.ok(Math.abs(east-.5)<1e-9&&Math.abs(south+.25)<1e-9,`${east}, ${south}`);
+ assert.deepEqual(s.gradient({x:50,z:50}),[0,0]);
 });
 test('road hit proxy follows exact terrain facets over a ridge, not the endpoint chord',()=>{
  const triangles=[];
  for(const x of [0,10])triangles.push([[x,0],[x+10,0],[x,10]],[[x+10,0],[x+10,10],[x,10]]);
- const s=new TerrainSurface({triangles},({x})=>x===10?8:0,5),line=[[2,5],[18,5]];
+ const s=terrain(triangles,({x})=>x===10?8:0,5),line=[[2,5],[18,5]];
  const pieces=s.trace(line,.06);
  assert(pieces.length>=2);
  assert(pieces.flat().some(p=>Math.abs(p[0]-10)<1e-8&&Math.abs(p[1]-8.06)<1e-8));
@@ -38,7 +51,7 @@ test('road hit proxy follows exact terrain facets over a ridge, not the endpoint
  assert.equal(pickRoad(pieces.map(p=>({wayId:1,points:p.map(screen)})),ridge).wayId,1);
 });
 test('terrain traces clip outside areas, preserve gaps and ignore zero-length segments',()=>{
- const s=new TerrainSurface({triangles:[[[0,0],[2,0],[0,2]],[[4,0],[6,0],[4,2]]]},()=>3,2);
+ const s=terrain([[[0,0],[2,0],[0,2]],[[4,0],[6,0],[4,2]]],()=>3,2);
  const line=[[-1,.5],[-1,.5],[7,.5]],before=structuredClone(line),out=s.trace(line,.06);
  assert.equal(out.length,2);
  for(const segment of out){

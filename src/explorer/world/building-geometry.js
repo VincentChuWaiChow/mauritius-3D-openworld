@@ -34,10 +34,8 @@ export function featurePolygons(feature,convert=fromGeo){
   const points=ring.slice(0,-1).map(convert);
   // Reverse only rendering order, never source coordinates. Exterior wall
   // normals face out; hole walls face the courtyard.
-  if(geometry){
-   const area=points.reduce((sum,p,i)=>{const q=points[(i+1)%points.length];return sum+(p.x-points[0].x)*(q.z-points[0].z)-(q.x-points[0].x)*(p.z-points[0].z);},0);
-   if((index===0&&area>0)||(index>0&&area<0))points.reverse();
-  }
+  const area=points.reduce((sum,p,i)=>{const q=points[(i+1)%points.length];return sum+(p.x-points[0].x)*(q.z-points[0].z)-(q.x-points[0].x)*(p.z-points[0].z);},0);
+  if((index===0&&area>0)||(index>0&&area<0))points.reverse();
   return points;
   });
  });
@@ -67,7 +65,8 @@ export function pickBuilding(entries,point,intersection){
 }
 export function buildingDimensions(building,heightScale=1){
  const tags=building.tags??{},rawHeight=heightMeters(tags.height??building.height),levels=parseFloat(tags['building:levels']??building.levels);
- const mapped=Number.isFinite(rawHeight)&&rawHeight>0,converted=!mapped&&Number.isFinite(levels)&&levels>0;
+ // A height no building has is a typing error: two houses are tagged 6500 m.
+ const mapped=rawHeight>0&&rawHeight<=300,converted=!mapped&&Number.isFinite(levels)&&levels>0;
  const roofHeight=heightMeters(tags['roof:height']);
  const natural=mapped?rawHeight:converted?levels*3+(building.geometry&&Number.isFinite(roofHeight)?roofHeight:0):5+seeded(stableId(building.id))*5;
  const metres=Math.min(300,Math.max(1.5,natural));

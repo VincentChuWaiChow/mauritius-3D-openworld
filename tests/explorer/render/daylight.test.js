@@ -45,15 +45,25 @@ test('shadows cover every corner of the view at any zoom and tilt',()=>{
  }
 });
 
-test('a street gets sharp shadows: under a metre per shadow texel',()=>{
- const {sun}=rig(34.6),shadow=sun.shadow;
- assert.ok((shadow.camera.right-shadow.camera.left)/shadow.mapSize.x*10<1);
+test('towers that rise into the view and summits that shade it are in the shadow map',()=>{
+ for(const span of [12,35,240]){
+  const {camera,controls:{target},sun}=rig(span),inside=p=>sun.shadow.getFrustum().containsPoint(p),ray=new THREE.Raycaster();
+  assert.ok(inside(target.clone().addScaledVector(TO_SUN,(82.8-target.y)/TO_SUN.y)),`An 828 m summit between the sun and a view of ${span}`);
+  for(const x of [-1,1]){
+   ray.setFromCamera(new THREE.Vector2(x,-1),camera);const {origin,direction}=ray.ray;
+   assert.ok(inside(origin.clone().addScaledVector(direction,(origin.y-target.y-12)/-direction.y)),`The roof of a 120 m tower at the lower edge of a view of ${span}`);
+  }
+ }
+});
+test('a street gets sharp shadows without stripes: under a metre per shadow texel, offset by one to three',()=>{
+ for(const span of [12,34.6,240]){
+  const {shadow,castShadow}=rig(span).sun,texel=(shadow.camera.right-shadow.camera.left)/shadow.mapSize.x;
+  assert.ok(castShadow&&(span>35||texel*10<1)&&shadow.normalBias>texel&&shadow.normalBias<texel*3);
+ }
 });
 
-test('a settled view asks for no more frames',()=>{
- const ctx=rig(35);ctx.dirty=false;followSun(ctx);assert.equal(ctx.dirty,false);
- // The camera target approaches the ground by ever smaller steps.
- ctx.controls.target.y+=1e-5;ctx.camera.position.y+=1e-5;followSun(ctx);assert.equal(ctx.dirty,false);
- ctx.controls.target.x+=1;followSun(ctx);assert.equal(ctx.dirty,true);
+test('the sun follows the view, keeps its direction and asks for no frame of its own',()=>{
+ const ctx=rig(35);ctx.controls.target.x+=50;ctx.camera.position.x+=50;followSun(ctx);
+ assert.ok(ctx.sun.target.position.distanceTo(ctx.controls.target)<1e-9);assert.equal(ctx.dirty,false);
  assert.ok(ctx.sun.position.clone().sub(ctx.sun.target.position).normalize().distanceTo(TO_SUN)<1e-9);
 });

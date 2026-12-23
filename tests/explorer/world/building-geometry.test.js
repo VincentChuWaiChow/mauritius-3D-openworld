@@ -36,7 +36,10 @@ test('height provenance distinguishes mapped, levels conversion and representati
  assert.ok(Math.abs(buildingDimensions({id:1,height:'30 ft'}).metres-9.144)<1e-10);
  const levels=buildingDimensions({id:1,height:'bad',levels:'3'});assert.equal(levels.metres,9);assert.equal(levels.heightStatus,'estimated');
  const fallback=buildingDimensions({id:'r99',height:'Infinity',levels:'-2'});assert.equal(fallback.heightStatus,'representative');assert(fallback.metres>=5&&fallback.metres<=10);
- assert.equal(buildingDimensions({id:1,height:'500'}).clamped,true);
+ assert.equal(buildingDimensions({id:1,height:'120'}).metres,120);
+ // No building is 6500 m high: the typing error gives way to the mapped levels.
+ const typo=buildingDimensions({id:1,height:'6500',levels:'2'});assert.equal(typo.metres,6);assert.equal(typo.heightStatus,'estimated');
+ const low=buildingDimensions({id:1,height:'1'});assert.equal(low.metres,1.5);assert.equal(low.clamped,true);
 });
 test('minimum height stays explicit; contradictory tags retain observations and disclose illustrative placement',()=>{
  const d=buildingDimensions({id:1,tags:{height:'12',min_height:'6'}},2);assert.equal(d.height,2.4);assert.equal(d.minimum,1.2);
@@ -61,6 +64,11 @@ test('simple mapped gable stays within total height and unsupported shapes remai
  assert.equal(roof.eave,.8);assert.equal(Math.max(...roof.roof.flat().map(v=>v[1])),1);assert.equal(roof.gables.length,2);
  const unsupported=buildingRoof(rings,d,selectLook(b),false,{'roof:shape':'hipped'});assert.match(unsupported.approximation,/Flat approximation/);
 });
+test('only a rectangle carries the gable of an iron roof',()=>{
+ const look={...selectLook({id:1}),pitched:true},gables=(...rings)=>buildingRoof(rings.map(shape=>shape.map(([x,z])=>cartesian([x,z]))),{height:1,roofHeight:null},look,false,{}).gables.length;
+ assert.equal(gables([[0,0],[4,0],[4,2],[0,2]]),2);assert.equal(gables([[0,0],[4,0],[4,4],[0,4]],[[1,1],[1,3],[3,3],[3,1]]),0,'courtyard');
+ for(const shape of [[[0,0],[4,0],[3,2],[1,2]],[[0,0],[4,0],[4,1],[2,1],[2,3],[0,3]]])assert.equal(gables(shape),0);
+});
 test('courtyard roads remain open and canopy clearance uses the inner wall',()=>{
  const [outer,...holes]=featurePolygons(courtyard,cartesian)[0],layout=createStreetLayout([{outer,holes}],[]);
  const holeRoad=layout.clipRoad([[4,0,4],[6,0,4],[6,0,6],[4,0,6]]);
@@ -72,7 +80,7 @@ test('courtyard roads remain open and canopy clearance uses the inner wall',()=>
 function scene(){
  const nodes=new Map();globalThis.document={getElementById:id=>{if(!nodes.has(id))nodes.set(id,{append(){}});return nodes.get(id);},querySelectorAll:()=>[],createElement:()=>({setAttribute(){},querySelector:()=>({}),remove(){}})};
  const ctx={root:new Group(),markers:[],buildingHits:[],cars:[],cpuFaces:[],groups:{},selectedBuilding:null,roadTapVersion:0,
-  data:{land:[],mainRoads:[],regions:[]},colors:{...THEMES.little},heightScale:1,demActive:false,terrainMeshes:null,software:false,
+  data:{land:[],mainRoads:[],regions:[]},colors:{...THEMES.little},heightScale:1,software:false,
   controls:{target:new Vector3()},textures:()=>null,trafficLines:[],selectedRoad:null,marineControls:null,markDirty(){}};
  return {ctx,nodes};
 }
@@ -83,7 +91,7 @@ function meshTriangles(group,color){
  });
 }
 test('production world meshes preserve courtyard caps and raised foundations on sloped terrain',()=>{
- const {ctx}=scene();ctx.demActive=true;ctx.surface={sceneHeight:p=>p.x*.1};
+ const {ctx}=scene();ctx.surface={sceneHeight:p=>p.x*.1};
  const b={...courtyard,tags:{height:'10',min_height:'2','roof:shape':'flat'},geometry:{type:'Polygon',coordinates:geographic([outer,hole])}};
  buildWorld(ctx,{id:'free',roads:[],parks:[],buildings:[b],simple:false});
  assert.equal(ctx.buildingHits.length,1);const hit=ctx.buildingHits[0];
@@ -104,14 +112,29 @@ test('production inferred gable never creates geometry below its minimum height'
  const vertices=meshTriangles(ctx.groups.buildings).flat();
  assert(vertices.every(v=>v[1]>=.9-1e-6&&v[1]<=1+1e-6));
 });
-test('actual Bank of Mauritius compiled equipment and every first-hit window retain their owner',()=>{
+test('roof equipment belongs to its building',()=>{
+ const tanked=[];for(let id=1;tanked.length<2;id++){const look=selectLook({id});if(look.tank&&!look.pitched)tanked.push(id);}
+ const {ctx}=scene(),buildings=tanked.map((id,i)=>({id,tags:{height:'10'},geometry:{type:'Polygon',coordinates:geographic([ring(i*20,0,10,10)])}}));
+ buildWorld(ctx,{id:'free',roads:[],parks:[],buildings,simple:false});ctx.root.updateMatrixWorld(true);
+ const meshes=ctx.groups.buildings.children,tank=meshes.find(mesh=>mesh.userData.color===ctx.colors.tank);assert(tank);
+ const a=tank.geometry.attributes.position.array;
+ for(const entry of ctx.buildingHits){
+  // Straight down onto the middle of this building's tank.
+  const xs=[],zs=[];for(let i=0;i<a.length;i+=3)if(Math.abs(a[i]-entry.center.x)<5){xs.push(a[i]);zs.push(a[i+2]);}
+  const middle=v=>(Math.min(...v)+Math.max(...v))/2;
+  const [hit]=new Raycaster(new Vector3(middle(xs),10,middle(zs)),new Vector3(0,-1,0)).intersectObjects(meshes,false);
+  assert.equal(hit.object,tank);assert(hit.point.y>entry.topY);
+  assert.equal(pickBuilding(ctx.buildingHits,hit.point,hit),entry);
+ }
+});
+test('actual Bank of Mauritius compiled roof and every first-hit window retain their owner',()=>{
  const tile=JSON.parse(readFileSync(new URL('../../../public/explorer/pilot/port-louis/tiles/100_167.json',import.meta.url),'utf8'));
  const b=tile.buildings.find(b=>b.id===495749401),{ctx}=scene();assert(b);
  buildWorld(ctx,{id:'free',roads:[],parks:[],buildings:[b],simple:false});ctx.root.updateMatrixWorld(true);
  const entry=ctx.buildingHits[0],meshes=ctx.groups.buildings.children;
- const [equipment]=new Raycaster(entry.center.clone().add(new Vector3(0,10,0)),new Vector3(0,-1,0)).intersectObjects(meshes,false);
- assert.equal(equipment.object.userData.color,'#a7ad9b');assert(equipment.point.y>entry.topY);
- assert.equal(pickBuilding(ctx.buildingHits,equipment.point,equipment),entry);
+ const [roof]=new Raycaster(entry.center.clone().add(new Vector3(0,10,0)),new Vector3(0,-1,0)).intersectObjects(meshes,false);
+ assert.equal(roof.object.userData.color,'#bdb9ae');
+ assert.equal(pickBuilding(ctx.buildingHits,roof.point,roof),entry);
  const windows=meshes.find(mesh=>mesh.userData.color==='#456665'),positions=windows.geometry.attributes.position.array;
  let tested=0;
  for(let i=0;i<positions.length;i+=9){
