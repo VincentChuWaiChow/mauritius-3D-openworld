@@ -15,8 +15,12 @@ test('canceled requests never populate cache',async()=>{
  await assert.rejects(store.get('x',ctl.signal),{name:'AbortError'});
  assert.equal(store.cache.size,0);
 });
-test('viewport selects padded tiles, horizon coverage falls back instead of overloading',()=>{
+test('viewport selects padded tiles, and only more than 100 existing tiles fall back to the overview',()=>{
  const index=new Set(['100_100','101_100','99_99']);
  assert.deepEqual(visibleTileKeys({minLon:57.5,maxLon:57.501,minLat:-20.5,maxLat:-20.499},index),['99_99','100_100','101_100']);
- assert.equal(visibleTileKeys({minLon:57,maxLon:58,minLat:-21,maxLat:-20},index),null);
+ // A wide view over a coast: mostly sea, which has no tiles.
+ const wide={minLon:57,maxLon:58,minLat:-21,maxLat:-20},tiles=n=>new Set(Array.from({length:n},(_,i)=>(100+i%10)+'_'+(100+Math.floor(i/10))));
+ assert.equal(visibleTileKeys(wide,index).length,3);
+ assert.equal(visibleTileKeys(wide,tiles(100)).length,100);
+ assert.equal(visibleTileKeys(wide,tiles(101)),null);
 });

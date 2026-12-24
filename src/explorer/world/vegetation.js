@@ -41,8 +41,8 @@ export function plantAt(i,j,step,{coverAt,canPlant,surface}){
  const y=surface.sceneHeight(p),[east,south]=surface.gradient(p),slope=Math.hypot(east,south),flat=1-Math.min(1,slope)*.6;
  if(slope>1||random(1)>green(rule.share)*(rule.clump?1:step*step)*flat)return null;
  size*=flat;const wide=size*(rule.clump?step:1);
- // Nor any in the sea, in a lake, in a building or on a road.
- if(y<.05||coverAt(p).kind==='lake'||!canPlant(p,rule.crown*wide)||sceneryVegetationArea(p))return null;
+ // Nor any in the sea, in a lake, in a building, on a road or where the waves reach up a beach.
+ if(!surface.under(p)||kind==='sand'&&y<.05||coverAt(p).kind==='lake'||!canPlant(p,rule.crown*wide)||sceneryVegetationArea(p))return null;
  // A canopy is as bright as the slope under it, or a forest would hide the shape of its mountain.
  const light=(TO_SUN.y-east*TO_SUN.x-south*TO_SUN.z)/(TO_SUN.y*Math.hypot(1,slope));
  return {grow,variant:Math.floor(random(7)*VARIANTS),x:p.x,y,z:p.z,turn,wide,tall:size*(rule.clump?step**.6:1),dry:grow===cane?1-tone:0,shade:shade*(.4+.6*Math.max(0,light))};
@@ -78,7 +78,7 @@ export function updatePlants(ctx){
  const layout=ctx.streetLayout,state=ctx.plants??={sites:new Map()};
  const visible=!!layout&&(ctx.groups.nature?.visible??true),shown=ctx.software?ctx.groups.plants:state.all;
  if(shown&&shown.visible!==visible){shown.visible=visible;ctx.markDirty();}
- if(!layout)return;
+ if(!visible)return;
  // Radius and centre move in steps with a margin, so small moves and zooms change nothing.
  const radius=1.1*1.15**Math.ceil(Math.log(groundReach(ctx))/Math.log(1.15)),hop=radius*.08;
  const step=2**(Math.max(0,Math.ceil(2*Math.log2(radius/(ctx.software?SOFTWARE_REACH:REACH))))/2),{x,z}=ctx.controls.target;
@@ -87,8 +87,8 @@ export function updatePlants(ctx){
  if(same&&state.key===key)return;
  if(!same)state.sites.clear();
  Object.assign(state,{layout,step,key});
- // On a flat map the relief only tells land from sea.
- const relief=ctx.island.surface,surface=ctx.surface??{sceneHeight:p=>relief.sceneHeight(p),gradient:()=>[0,0]};
+ // On a flat map the relief only tells land and beach from sea.
+ const relief=ctx.island.surface,surface=ctx.surface??{under:p=>relief.under(p),sceneHeight:p=>relief.sceneHeight(p),gradient:()=>[0,0]};
  const plants=plantsAround({x,z},radius,step,{coverAt:ctx.island.coverAt,canPlant:layout.canPlant,surface},state.sites);
  const stand=p=>pose.compose(place.set(p.x,ctx.surface?p.y:0,p.z),spin.setFromAxisAngle(UP,p.turn),size.set(p.wide,p.tall,p.wide));
  if(ctx.software){

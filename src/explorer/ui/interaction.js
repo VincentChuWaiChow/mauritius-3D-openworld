@@ -10,7 +10,7 @@ import {showBuilding} from './building-detail.js';
 import {mountVisibleBuildings} from './visible-buildings.js';
 import {pickBuilding} from '../world/building-geometry.js';
 import {$} from './dom.js';
-import {marineSource} from './labels.js';
+import {clearPlaceSelection} from './labels.js';
 import {setupSearch} from './search-panel.js';
 import {mountWeather} from './weather.js';
 import {buildWorld} from '../world/build-world.js';
@@ -40,7 +40,7 @@ export function setupInteraction(ctx,systems){
  };
  $('clear-road').onclick=()=>{clearRoadSelection(ctx);$('search-status').textContent='Road selection cleared. Search another road or place.';};
  $('destinations').innerHTML=ctx.data.regions.map(r=>`<button class="destination" data-region="${r.id}"><span class="destination-icon">${r.icon}</span><span><strong>${r.name}</strong><small>${r.tag}</small></span></button>`).join('');document.querySelectorAll('.destination').forEach(b=>b.onclick=()=>goRegion(ctx,b.dataset.region));
- $('overview').onclick=()=>{clearRoadSelection(ctx);ctx.dismissSearch();ctx.searchLocation=null;marineSource(null);ctx.streetRequest?.abort();ctx.roamingRegion=null;ctx.roamGeneration++;ctx.roamKey='';buildWorld(ctx,ctx.current,true);$('region-name').innerHTML='Mauritius<span>.</span>';$('region-description').textContent='Point at any part of the island and scroll into its streets. This is the main island, shaped by OpenStreetMap.';$('world-status').textContent='The whole island';$('overview').classList.add('active');document.querySelectorAll('.destination').forEach(b=>b.classList.remove('active'));pose(ctx,fromGeo([57.565,-20.265]),true,true);};
+ $('overview').onclick=()=>{clearRoadSelection(ctx);ctx.dismissSearch();clearPlaceSelection(ctx);ctx.streetRequest?.abort();ctx.roamingRegion=null;ctx.roamGeneration++;ctx.roamKey='';buildWorld(ctx,ctx.current,true);$('region-name').innerHTML='Mauritius<span>.</span>';$('region-description').textContent='Point at any part of the island and scroll into its streets. This is the main island, shaped by OpenStreetMap.';$('world-status').textContent='The whole island';$('overview').classList.add('active');document.querySelectorAll('.destination').forEach(b=>b.classList.remove('active'));pose(ctx,fromGeo([57.565,-20.265]),true,true);};
  $('reset').onclick=()=>ctx.roamingRegion?localFrame(ctx,'close'):pose(ctx,ctx.overviewMode?fromGeo([57.565,-20.265]):ctx.cameraMode==='district'?fromGeo(ctx.current.center):closeFocus(ctx,ctx.current),ctx.overviewMode,true,ctx.overviewMode?'overview':ctx.cameraMode==='district'?'district':'close');
  $('close-view').onclick=()=>{if(ctx.overviewMode||ctx.roamingRegion){localFrame(ctx,'close');return;}pose(ctx,closeFocus(ctx,ctx.current),false,true,'close');$('world-status').textContent='Building close-up · '+ctx.current.name;};
  $('district-view').onclick=()=>{if(ctx.overviewMode||ctx.roamingRegion){localFrame(ctx,'district');return;}pose(ctx,fromGeo(ctx.current.center),false,true,'district');$('world-status').textContent='District view · '+ctx.current.name;};

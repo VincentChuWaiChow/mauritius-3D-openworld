@@ -131,10 +131,10 @@ test('the frame loop keeps the shadow rig on the focus and then lets a still vie
 
 // The real Chamarel Waterfall. At view 50 the nearby 7 Coloured Earth dunes load too.
 const CHAMAREL_WATERFALL=[57.3859833,-20.4430526];
-function waterfall(){
+function waterfall(surface={sceneHeight:()=>0}){
  const root=new THREE.Group(),reducedMotion={matches:false},{x,z}=project(CHAMAREL_WATERFALL);
  const ctx={root,reducedMotion,software:false,dirty:false,
-  groups:{},colors:{...THEMES.little},textures:()=>null,sceneryModule,sceneryLoading:null,sceneryKey:'',surface:{sceneHeight:()=>0},overviewMode:false,
+  groups:{},colors:{...THEMES.little},textures:()=>null,sceneryModule,sceneryLoading:null,sceneryKey:'',surface,overviewMode:false,
   controls:{target:new THREE.Vector3(x,0,z)},camera:{zoom:1},span:50,markDirty(){ctx.dirty=true;}};
  updateScenery(ctx);return ctx;
 }
@@ -156,6 +156,12 @@ test('scenery reconciles reduced-motion changes without requiring departure and 
  s.reducedMotion.matches=false;updateScenery(s);
  assert.ok(s.groups.scenery.children.some(g=>g.name==='water-flow'));
  const restored=s.groups.scenery;updateScenery(s);assert.equal(s.groups.scenery,restored);
+});
+
+test('a flat map draws the Coloured Earth dunes but no waterfall, which has no gorge to fall into',()=>{
+ const {scenery}=waterfall(null).groups;
+ assert.deepEqual(scenery.userData.sites,['w133131985']);
+ assert.ok(!scenery.children.some(g=>g.name==='water-flow'));
 });
 
 test('a failed texture detaches only its current material maps and retains solid colors',()=>{

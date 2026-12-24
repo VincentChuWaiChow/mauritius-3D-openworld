@@ -97,6 +97,11 @@ try{
  assert.match(await ev('document.querySelector("#place-locator").textContent'),/Royal Flo Residence/);
  await shot('desktop-place-locator');
  checks.push('named place has a visible point locator');
+ await send('Emulation.setDeviceMetricsOverride',{width:390,height:664,deviceScaleFactor:1,mobile:true});
+ await wait('document.querySelector("#place-locator").getBoundingClientRect().top>=document.querySelector(".explore-rail").getBoundingClientRect().bottom');
+ assert.equal(await ev('getComputedStyle(document.querySelector("footer")).display'),'none','The town dock makes way for a selected place');
+ await shot('390x664-place');
+ checks.push('on a phone it lies below the search rail');
 
  for(const [width,height] of [[390,844],[320,568],[960,540]]){
   await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<600});

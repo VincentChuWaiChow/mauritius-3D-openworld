@@ -18,13 +18,13 @@ export function unpackRelief({vertices,triangles},file){
  for(let i=0,fresh=0;i<faces.length;i++){const back=faces[i];faces[i]=fresh-back;if(!back)fresh++;}
  return {position:Float32Array.from(steps,(v,i)=>i%3===1?v/100:v/10),faces};
 }
-// A grey image holding one code per pixel, painted through a table of 256 colours.
-async function raster(url){
+// An image holding one code per pixel, painted through a table of 256 colours. `code` makes it from red and green.
+async function raster(url,code=red=>red){
  const image=new Image();image.src=url;await image.decode();
  const canvas=document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
  const pen=canvas.getContext('2d',{willReadFrequently:true});pen.drawImage(image,0,0);
  const pixels=pen.getImageData(0,0,canvas.width,canvas.height),rgba=new Uint32Array(pixels.data.buffer);
- const codes=new Uint8Array(rgba.length);for(let i=0;i<codes.length;i++)codes[i]=pixels.data[i*4];
+ const codes=new Uint8Array(rgba.length);for(let i=0;i<codes.length;i++)codes[i]=code(pixels.data[i*4],pixels.data[i*4+1]);
  const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;
  return {canvas,pen,codes,texture,paint(colorOf){
   const table=Uint32Array.from({length:256},(_,code)=>{const c=colorOf(code).getHex();return (255<<24|(c&255)<<16|c&0xff00|c>>16)>>>0;});
@@ -37,13 +37,25 @@ const outline=rings=>{
  for(const ring of rings){ring.forEach((p,i)=>i?path.lineTo(p.x,p.z):path.moveTo(p.x,p.z));path.closePath();}
  return path;
 };
+// Draw as much of a picture as can be seen; it covers the ground from x0,z0 to x1,z1. WebKitGTK 2.52 leaves holes when
+// the whole picture is stretched over a few streets.
+function drawPart(pen,canvas,[x0,z0,x1,z1],[west,north,east,south]){
+ const width=(x1-x0)/canvas.width,height=(z1-z0)/canvas.height; // Of a cell.
+ const left=Math.max(0,Math.floor((west-x0)/width)),right=Math.min(canvas.width,Math.ceil((east-x0)/width));
+ const top=Math.max(0,Math.floor((north-z0)/height)),bottom=Math.min(canvas.height,Math.ceil((south-z0)/height)),across=right-left,down=bottom-top;
+ if(across>0&&down>0)pen.drawImage(canvas,left,top,across,down,x0+left*width,z0+top*height,across*width,down*height);
+}
 // Missing, cut off or unreadable: the visitor can do the same about each, the console names the cause.
 export const loadIsland=assets=>readIsland(assets).catch(cause=>{throw new Error('The island could not be loaded. Please reload.',{cause});});
 async function readIsland(assets){
  const url=assets+'island/';
+ // Against fingerprinting, browsers change what a page reads back from a canvas: Safari's private windows by up to 3 per
+ // value. So the land picture keeps kind and tone in a channel each, 32 apart.
  const [index,relief,land,sea]=await Promise.all([request(url+'index.json').then(r=>r.json()),
-  request(url+'relief.bin').then(r=>r.arrayBuffer()),raster(url+'land.webp'),raster(url+'sea.webp')]);
+  request(url+'relief.bin').then(r=>r.arrayBuffer()),raster(url+'land.webp',(kind,tone)=>(kind>>5)*8+(tone>>5)),raster(url+'sea.webp')]);
  const {kinds,levels,vertices,triangles,cliffs,seaMargin}=index,[x0,z0,x1,z1]=index.bounds;
+ // Others return nothing but noise. Both pictures start with open sea; if that is not what came back, use one plain green and blue.
+ if(land.codes.subarray(0,8).some(Boolean)){land.codes.fill((kinds.indexOf('grass')+.5)*levels);sea.codes.fill(0);}
  const {position,faces}=unpackRelief(index,relief),uv=new Float32Array(vertices*2);
  for(let i=0;i<vertices;i++){uv[i*2]=(position[i*3]-x0)/(x1-x0);uv[i*2+1]=(z1-position[i*3+2])/(z1-z0);}
 
@@ -62,7 +74,8 @@ async function readIsland(assets){
  water.setAttribute('position',new THREE.Float32BufferAttribute(shores.flatMap(({level,rings})=>triangulateRings(rings).flat().flatMap(p=>[p.x,level+.03,p.z])),3));
  const lakes=new THREE.Mesh(water,new THREE.MeshBasicMaterial({side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
 
- const ocean=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0+seaMargin*2,z1-z0+seaMargin*2).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:sea.texture}));
+ // Drawn first and below everything, so it needs no depth. With depth it would cut through the waves just above it.
+ const ocean=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0+seaMargin*2,z1-z0+seaMargin*2).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:sea.texture,depthWrite:false}));
  ocean.position.set((x0+x1)/2,-.1,(z0+z1)/2);ocean.renderOrder=-3;
  const group=new THREE.Group();group.name='island';group.add(ocean,terrain,lakes);
  return {group,surface:new TerrainSurface(position,faces),
@@ -83,9 +96,9 @@ async function readIsland(assets){
   },
   flatten(flat){terrain.scale.y=lakes.scale.y=flat?FLAT:1;lakes.position.y=flat?.03:0;},
   // The same flat map for the Canvas 2D renderer, whose pen is already in world x,z.
-  drawSea(pen){pen.drawImage(sea.canvas,x0-seaMargin,z0-seaMargin,x1-x0+seaMargin*2,z1-z0+seaMargin*2);},
-  drawLand(pen,coast){
-   pen.save();pen.clip(this.coast??=outline(coast.map(ring=>ring.map(fromGeo))));pen.drawImage(land.canvas,x0,z0,x1-x0,z1-z0);pen.restore();
+  drawSea(pen,seen){drawPart(pen,sea.canvas,[x0-seaMargin,z0-seaMargin,x1+seaMargin,z1+seaMargin],seen);},
+  drawLand(pen,coast,seen){
+   pen.save();pen.clip(this.coast??=outline(coast.map(ring=>ring.map(fromGeo))));drawPart(pen,land.canvas,index.bounds,seen);pen.restore();
    pen.fillStyle='#'+lakes.material.color.getHexString();pen.fill(this.shores??=outline(shores.flatMap(({rings})=>rings)),'evenodd');
   },
  };

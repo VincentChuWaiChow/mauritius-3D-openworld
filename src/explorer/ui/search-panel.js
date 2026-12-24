@@ -6,6 +6,7 @@ import {clearRoadSelection,selectRoad} from '../roads/road-selection.js';
 import {$} from './dom.js';
 import {clearPlaceSelection,freeLabel,marineSource} from './labels.js';
 import {panelAlpha,searchPlaces} from './search.js';
+import {STREET_VIEW} from '../streaming/track-detail.js';
 import {withLandmarks} from '../world/landmarks.js';
 import {loadHotspots,renderHotspot,setupHotspotMedia,withHotspots} from './hotspot-media.js';
 import {getMarineControls} from '../world/marine-layer.js';
@@ -46,14 +47,18 @@ export function setupSearch(ctx){
   if(result.type==='road'){void selectRoad(ctx,result.item);return;}
   clearRoadSelection(ctx);const place=result.item;
   ctx.searchLocation=place;ctx.streetRequest?.abort();ctx.roamGeneration++;ctx.roamKey='';ctx.roamingRegion=null;
-  const target=fromGeo(place.center);target.y=groundY(ctx,target);
-  pose(ctx,target,false,!ctx.reducedMotion.matches,'close');if(place.marine){frameView(ctx,place.view*Math.max(1,ctx.host.clientHeight/ctx.host.clientWidth));void getMarineControls(ctx).then(m=>m.setEnabled(true)).catch(()=>{});}else if(place.view)frameView(ctx,place.view,place.from);marineSource(place);input.value=place.name;
+  // The card first: on a phone the camera makes room for it.
   $('region-name').textContent=place.name;$('region-description').textContent=place.description??'Explore the surrounding streets and landscape with WASD or the mouse.';
-  renderHotspot(ctx);status.textContent='Exploring '+place.name;
+  renderHotspot(ctx);$('clear-place').hidden=false;marineSource(place);input.value=place.name;status.textContent='Exploring '+place.name;
+  const target=fromGeo(place.center),[x,z]=place.middle??[0,0];target.x+=x;target.z+=z;target.y=groundY(ctx,target);
+  // A view is a height, so an upright phone needs more of it for the same width; on land no more than still shows streets.
+  const tall=place.view*Math.max(1,ctx.host.clientHeight/ctx.host.clientWidth);
+  pose(ctx,target,false,!ctx.reducedMotion.matches,'close');if(place.marine){frameView(ctx,tall);void getMarineControls(ctx).then(m=>m.setEnabled(true)).catch(()=>{});}else if(place.view)frameView(ctx,Math.min(STREET_VIEW,tall),place.from);
  }
  async function update(){
   const token=++queryVersion,q=input.value.trim();
   matches=[];results.replaceChildren();results.hidden=true;
+  if(!q&&ctx.clearPlaceSelection())return; // An empty field lets go of the place. On a phone that also brings back the town shortcuts.
   if(q.length<2){closeResults();status.textContent=q?'Type at least two characters':'Search a road by name and nearby town';return;}
   document.body.classList.add('search-active');dismiss.hidden=false;
   let ready=false,marinePlaces=[],marineFailed=false,lastSignature=null;

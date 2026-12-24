@@ -107,7 +107,7 @@ def fetch(cache, name, url):
 def sentinel(cache):
     """Medians over near-cloudless scenes at 20 m: red, near infrared, their mean with green
     and blue, and green minus infrared, which removes most sun glint from the lagoon."""
-    path = cache / 'sentinel2-median.npz'
+    path = cache / f'sentinel2-{hashlib.sha256(repr((SCENES, REGION)).encode()).hexdigest()[:8]}.npz'   # other inputs, other file
     if not path.exists():
         def read(job):
             scene, band = job
@@ -120,8 +120,9 @@ def sentinel(cache):
         stack[np.broadcast_to(stack[:, :1] == 0, stack.shape)] = np.nan
         blue, green, red, nir = np.moveaxis(stack, 1, 0)
         median = lambda a: np.nan_to_num(np.nanmedian(a, 0))
-        np.savez(path, transform=list(reads[0][1])[:6], red=median(red), nir=median(nir),
+        np.savez(part := path.with_suffix('.part.npz'), transform=list(reads[0][1])[:6], red=median(red), nir=median(nir),
                  light=median((blue + green + red) / 3), glint_free=median(green - nir))
+        part.rename(path)
     data = np.load(path)
     return Raster(np.stack([data[k] for k in ('red', 'nir', 'light', 'glint_free')]), Affine(*data['transform']), 32740)
 
@@ -359,7 +360,9 @@ def main(cache):
     with ThreadPoolExecutor() as pool:
         mesh = pool.submit(relief, dem, s2, rings, water, land)
         pixels, inland = land_raster(cover, at, dem, s2, land, water)
-        images = {'land.webp': pool.submit(webp, pixels, lossless=True, quality=50),
+        # Kind in red, tone in green, 32 apart: the app reads them back from a canvas, to which Safari's private windows add noise.
+        split = np.dstack([pixels // LEVELS * 32 + 16, pixels % LEVELS * 32 + 16, pixels * 0])
+        images = {'land.webp': pool.submit(webp, split, lossless=True, quality=50),
                   'sea.webp': pool.submit(webp, sea_raster(s2, land), quality=80)}
         vertices, faces, cliffs, area = mesh.result()
         files = {'relief.bin': pack(vertices, faces, cliffs),

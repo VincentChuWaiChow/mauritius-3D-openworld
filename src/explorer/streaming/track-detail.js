@@ -19,6 +19,8 @@ export function viewportKeys(ctx){
  return visibleTileKeys({minLon:Math.min(...points.map(p=>p[0])),maxLon:Math.max(...points.map(p=>p[0])),
  minLat:Math.min(...points.map(p=>p[1])),maxLat:Math.max(...points.map(p=>p[1]))},ctx.tileIndex);
 }
+// Coming closer, streets appear at this view. Moving away, they stay up to a wider one, so they do not flicker.
+export const STREET_VIEW=180;
 export function localFrame(ctx,mode){pose(ctx,ctx.controls.target.clone(),false,true,mode);}
 // Rebuilds, the viewport query and the label updates come in as
 // `systems` so tests can count rebuilds and fake the visible tiles.
@@ -27,7 +29,7 @@ export async function trackDetail(ctx,systems){
  const v=view(ctx), p=ctx.controls.target;
  if(!ctx.tileIndex)return;
  const keys=v<=240?viewportKeys(ctx):null;
- if(v>(ctx.overviewMode?180:240)||keys===null){
+ if(v>(ctx.overviewMode?STREET_VIEW+.01:240)||keys===null){ // A view framed at the limit can round to just above it.
    ctx.streetRequest?.abort();
    if(ctx.overviewMode&&ctx.roamKey){ctx.roamGeneration++;ctx.roamKey='';}
    if(!ctx.overviewMode){ctx.roamGeneration++;ctx.roamKey='';ctx.roamingRegion=null;buildWorld(ctx,ctx.current,true);freeLabel(ctx,true);}

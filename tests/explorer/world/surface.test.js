@@ -59,4 +59,5 @@ test('terrain traces clip outside areas, preserve gaps and ignore zero-length se
   assert(segment.every(p=>p[0]<=1.5+1e-8)||segment.every(p=>p[0]>=4-1e-8),'Never bridge unmapped terrain');
  }
  assert.deepEqual(line,before);assert.deepEqual(s.trace([[8,8],[10,10]]),[]);
+ assert.deepEqual(s.trace([[1.2,1.2],[1.6,.8]]),[],'Beside an edge and parallel to it is outside, too');
 });

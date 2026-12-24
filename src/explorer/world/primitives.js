@@ -14,6 +14,8 @@ export function polygon(ctx,g,c,pts,y,holes=[]){if(pts.length<3)return;const off
  if(g.name==='nature'&&ctx.surface?.drape)ctx.surface.drape([[a.x,a.z],[d.x,d.z],[b.x,b.z]],y,(p,q,r)=>tri(g,c,p,q,r));
  else tri(g,c,[a.x,offset(a)+y,a.z],[d.x,offset(d)+y,d.z],[b.x,offset(b)+y,b.z]);
 }}
+// Seen from afar a pixel spans metres of height, so roads and what is drawn on them need a higher lift to stay on top.
+export const roadLift=ctx=>ctx.overviewMode?20:1;
 export function groundY(ctx,point){return ctx.surface?.sceneHeight(point)??0;}
 export function path(ctx,g,c,pts,width,y,layout=null){
  const samples=[];

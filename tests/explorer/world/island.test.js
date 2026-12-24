@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 import {gzipSync} from 'node:zlib';
 import {project} from '../../../src/explorer/core/geo.js';
 import {LANDMARKS} from '../../../src/explorer/world/landmarks.js';
-import {faces,index,position,read,surface} from './island-files.js';
+import {COLUMNS,PICTURES,Picture,ROWS,faces,index,picturePen,position,read,serve,surface} from './island-files.js';
 import {applyRelief,loadIsland} from '../../../src/explorer/world/island.js';
 import {THEMES,applyTheme} from '../../../src/explorer/world/style.js';
 import * as THREE from 'three';
@@ -57,27 +57,20 @@ test('lakes lie flat in the relief at their own level',()=>{
  assert.ok(index.lakes.length>=20);
  for(const {level,rings:[shore]} of index.lakes)for(let i=0;i<shore.length;i+=2)assert.ok(Math.abs(metres(shore[i],shore[i+1])/10-level)<.5,`${shore[i]},${shore[i+1]}`);
 });
-// The app's own loader on the shipped files. Node cannot decode the pictures, so these stand-ins of 16 by 8
-// cells take their place: row by row from the north-west, every kind of ground in every tone.
-const COLUMNS=16,ROWS=8,CODES={land:n=>(n+index.levels)%(index.kinds.length*index.levels),sea:n=>Math.round(n/127*255)};
-async function shipped(){
+// The app's own loader on the shipped files, with stand-ins for the pictures.
+async function shipped(pictures=PICTURES){
  const before={fetch,Image:globalThis.Image,document:globalThis.document};
- Object.assign(globalThis,{fetch:async url=>new Response(read(url.split('/').pop())),
-  Image:class{naturalWidth=COLUMNS;naturalHeight=ROWS;async decode(){}},
-  document:{createElement(){
-   const pen={drawImage({src}){pen.data=Uint8ClampedArray.from({length:COLUMNS*ROWS*4},(_,i)=>i%4===3?255:CODES[src.match(/(\w+)\.webp/)[1]](i>>2));},
-    getImageData:()=>({data:pen.data.slice()}),putImageData({data}){pen.data=data.slice();}};
-   return {getContext:()=>pen};
-  }}});
+ Object.assign(globalThis,{fetch:serve,Image:Picture,document:{createElement(){const pen=picturePen(pictures);return {getContext:()=>pen};}}});
  try{return await loadIsland('explorer/');}finally{Object.assign(globalThis,before);}
 }
 const island=await shipped(),[ocean,terrain,lakes]=island.group.children,[x0,z0,x1,z1]=index.bounds;
+const below=(object,{x,z})=>new THREE.Raycaster(new THREE.Vector3(x,1000,z),new THREE.Vector3(0,-1,0)).intersectObject(object)[0];
 const box=object=>new THREE.Box3().setFromObject(object),hex=color=>'#'+color.getHexString();
 const pixel=(texture,n)=>'#'+[...texture.image.getContext().data.subarray(n*4,n*4+3)].map(v=>v.toString(16).padStart(2,'0')).join('');
 test('plants grow on the ground they are drawn on, in the colours of the theme',()=>{
  // The first picture row is the north, its first column the west.
  const cell=(column,row)=>island.coverAt({x:x0+(column+.5)*(x1-x0)/COLUMNS,z:z0+(row+.5)*(z1-z0)/ROWS});
- assert.deepEqual([cell(0,0),cell(1,0),cell(0,1)],[{kind:index.kinds[1],tone:0},{kind:index.kinds[1],tone:1/(index.levels-1)},{kind:index.kinds[3],tone:0}]);
+ assert.deepEqual([cell(0,0),cell(8,0),cell(9,0),cell(0,1)],[{kind:'sea',tone:0},{kind:'forest',tone:0},{kind:'forest',tone:1/7},{kind:'grass',tone:0}]);
  assert.deepEqual(island.coverAt({x:x0-1,z:0}),{kind:'sea',tone:0});
  const {position:at,uv}=terrain.geometry.attributes,seen=new Set();
  for(const id of ['little','dusk']){
@@ -93,6 +86,12 @@ test('plants grow on the ground they are drawn on, in the colours of the theme',
  }
  assert.deepEqual([...seen].sort(),index.kinds.filter(kind=>kind!=='sea'&&kind!=='lake').sort());
 });
+test('where a browser hides what it drew, a plain green island lies in a plain blue sea',async()=>{
+ const noise=n=>n*37%251,hidden=await shipped({land:noise,sea:noise}),[plain]=hidden.group.children,water=[];
+ for(let x=x0;x<x1;x+=97)for(let z=z0;z<z1;z+=97)if(hidden.surface.under({x,z})&&hidden.coverAt({x,z}).kind!=='lake')assert.equal(hidden.coverAt({x,z}).kind,'grass');
+ hidden.paint(THEMES.little);for(let n=0;n<COLUMNS*ROWS;n++)water.push(pixel(plain.material.map,n));
+ assert.deepEqual(new Set(water),new Set([THEMES.little.water]));
+});
 test('bare rock covers the steep triangles, and the relief takes part in the shadows',()=>{
  const [land,cliff]=terrain.geometry.groups;
  assert.deepEqual([land.start,land.count,land.materialIndex],[0,cliff.start,0]);assert.deepEqual([cliff.count,cliff.materialIndex],[index.cliffs*3,1]);
@@ -106,11 +105,16 @@ test('the sea reaches past the island on all sides and lies under all of it',()=
  const sea=box(ocean),margin=index.seaMargin-.01;
  assert.ok(sea.min.x<=x0-margin&&sea.max.x>=x1+margin&&sea.min.z<=z0-margin&&sea.max.z>=z1+margin);
  assert.ok(sea.max.y<0&&box(terrain).min.y>=0&&box(lakes).min.y>0);
+ assert.ok(ocean.renderOrder<0&&!ocean.material.depthWrite,'Drawn first and without depth, it cannot hide the waves just above it');
+ const corner=below(ocean,{x:sea.min.x+1,z:sea.min.z+1});
+ assert.ok(corner.uv.x<.01&&corner.uv.y>.99,'Its picture starts in the north-west');
+ for(const {map} of [ocean.material,terrain.material[0]])assert.equal(map.colorSpace,THREE.SRGBColorSpace);
 });
 test('an islet is land, the water around it is lake',()=>{
  const {rings:[,islet]}=index.lakes.find(lake=>lake.rings.length===2&&Math.hypot(lake.rings[0][0]-place('Ganga Talao').x,lake.rings[0][1]-place('Ganga Talao').z)<30);
  const middle=[0,1].map(axis=>islet.filter((_,i)=>i%2===axis).reduce((sum,v,_,all)=>sum+v/all.length,0)),off=share=>({x:middle[0]+(islet[0]-middle[0])*share,z:middle[1]+(islet[1]-middle[1])*share});
  assert.notEqual(island.coverAt(off(0)).kind,'lake');assert.equal(island.coverAt(off(1.3)).kind,'lake');
+ assert.ok(!below(lakes,off(0))&&below(lakes,off(1.3)),'drawn as counted');
 });
 test('the relief switch flattens land and lakes, and the 2D fallback stays flat',()=>{ // No assert.equal: a failure would print the island.
  const toggle={checked:true},before=globalThis.document,ctx={island,software:false};globalThis.document={getElementById:id=>id==='terrain-enabled'?toggle:{}};
@@ -121,10 +125,12 @@ test('the relief switch flattens land and lakes, and the 2D fallback stays flat'
   toggle.checked=true;ctx.software=true;applyRelief(ctx);assert.ok(ctx.surface===null&&toggle.disabled);
  }finally{globalThis.document=before;}
 });
-test('the 2D fallback paints land inside the coast only',()=>{
- globalThis.Path2D=class{moveTo(){}lineTo(){}closePath(){}};const calls=[];
- island.drawLand(new Proxy({},{get:(_,name)=>()=>calls.push(name),set:()=>true}),[]);
- assert.deepEqual(calls,['save','clip','drawImage','restore','fill']);
+test('the 2D fallback paints land inside the coast only, and none where its picture is out of view',()=>{
+ globalThis.Path2D=class{moveTo(){}lineTo(){}closePath(){}};
+ const calls=seen=>{const names=[];island.drawLand(new Proxy({},{get:(_,name)=>()=>names.push(name),set:()=>true}),[],seen);return names;};
+ const [x0,z0,x1,z1]=index.bounds;
+ assert.deepEqual(calls(index.bounds),['save','clip','drawImage','restore','fill']);
+ for(const [x,z] of [[x0-20,0],[x1+10,0],[0,z0-20],[0,z1+10]])assert.deepEqual(calls([x,z,x+10,z+10]),['save','clip','restore','fill']);
 });
 test('whatever stops the island from loading, the visitor reads what to do and the console names the cause',async()=>{
  const {fetch,Image}=globalThis;globalThis.Image=class{decode(){return new Promise(()=>{});}};

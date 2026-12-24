@@ -204,14 +204,13 @@ function waterfall(out,ground){
   boulders(painter(out),x,ground(x,z)-.06,z,.6+random(i+7)*.6,i));
 }
 // The head of Pieter Both: a boulder about 9 m across, on the tip of the spire that the relief holds.
-export const SPIRE_TIP=[-5,2.2];
 function boulder(out,ground){
- const [x,z]=SPIRE_TIP,foot=ground(x,z)-.12,sides=7;
- const at=([r,y],i)=>{const a=i*TAU/sides+r*3,w=r*(.85+random(i%sides+r*10)*.3);return [x+Math.cos(a)*w,foot+y,z+Math.sin(a)*w];};
+ const foot=ground(0,0)-.12,sides=7;
+ const at=([r,y],i)=>{const a=i*TAU/sides+r*3,w=r*(.85+random(i%sides+r*10)*.3);return [Math.cos(a)*w,foot+y,Math.sin(a)*w];};
  const rings=[[.24,0],[.45,.3],[.42,.62],[.2,.9]];
  for(let i=0;i<sides;i++){
   for(let j=1;j<rings.length;j++)quad(out,BASALT[(i+j)%2],at(rings[j-1],i),at(rings[j],i),at(rings[j],i+1),at(rings[j-1],i+1));
-  triangle(out,BASALT[1],at(rings[3],i),[x,foot+.93,z],at(rings[3],i+1));
+  triangle(out,BASALT[1],at(rings[3],i),[0,foot+.93,0],at(rings[3],i+1));
  }
 }
 export function sceneryTriangles(kind,ground){

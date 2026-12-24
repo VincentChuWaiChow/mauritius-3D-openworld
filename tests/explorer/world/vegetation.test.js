@@ -7,8 +7,8 @@ import {LANDMARKS,sceneryVegetationArea} from '../../../src/explorer/world/landm
 import {project} from '../../../src/explorer/core/geo.js';
 import * as THREE from 'three';
 
-const level={sceneHeight:()=>1,gradient:()=>[0,0]};
-const incline=(east,south)=>({sceneHeight:()=>1,gradient:()=>[east,south]});
+const level={under:()=>true,sceneHeight:()=>1,gradient:()=>[0,0]},sea={...level,under:()=>undefined,sceneHeight:()=>0};
+const incline=(east,south)=>({...level,gradient:()=>[east,south]});
 // One kind of ground everywhere, unless the test says otherwise.
 const world=(kind,{tone=1,surface=level,canPlant=()=>true,coverAt=()=>({kind,tone})}={})=>({coverAt,canPlant,surface});
 const grown=(where,radius=40,step=1)=>plantsAround({x:0,z:0},radius,step,where);
@@ -25,12 +25,17 @@ test('a lattice site grows the same plant, whichever view asks',()=>{
 });
 test('nothing grows in the sea, a lake, on rock, on a cliff or where there is no room',()=>{
  for(const kind of ['sea','lake','rock'])assert.equal(grown(world(kind)).length,0,kind);
- assert.equal(grown(world('forest',{surface:{sceneHeight:()=>0,gradient:()=>[0,0]}})).length,0,'under water');
+ assert.equal(grown(world('forest',{surface:sea})).length,0,'off the coast');
  for(const slope of [[.8,.8],[1.01,0],[0,-1.2]])assert.equal(grown(world('forest',{surface:incline(...slope)})).length,0,`slope ${slope}`);
  assert.equal(grown(world('forest',{canPlant:()=>false})).length,0);
  // A site on land whose plant would stand in the water next to it.
  const shore=grown(world(null,{coverAt:({x})=>({kind:x>0?'lake':'forest',tone:1})}));
  assert.ok(shore.length>100&&shore.every(p=>p.x<=0));
+});
+test('land as low as the sea is planted, but not the wet edge of a beach',()=>{
+ const shore={...level,sceneHeight:({x})=>x>0?.1:0},low=kind=>grown(world(kind,{surface:shore})).filter(p=>p.x<=0).length;
+ for(const kind of ['forest','cane','town','grass'])assert.ok(low(kind)>10,kind);
+ assert.equal(low('sand'),0);assert.ok(grown(world('sand',{surface:shore})).length>100);
 });
 test('steep ground carries fewer and lower plants',()=>{
  const flat=grown(world('forest')),steep=grown(world('forest',{surface:incline(.8,0)}));
@@ -79,20 +84,30 @@ test('remembered sites are not checked for room again',()=>{
  assert.deepEqual(plantsAround({x:0,z:0},20,1,where,sites),first);assert.equal(asked,before);
 });
 // The planting state after one look at a street, 350 m from top to bottom on a 16:9 screen, or further out.
-function street({software=false,surface=null,hidden=surface??level,zoom=1}={}){
+function street({software=false,surface=null,hidden=surface??level,zoom=1,groups={}}={}){
  const camera=new THREE.OrthographicCamera(-31,31,17.5,-17.5,.1,1000);camera.position.set(90,170,130);camera.lookAt(0,0,0);camera.zoom=zoom;camera.updateProjectionMatrix();
  const ctx={camera,software,surface,controls:{target:new THREE.Vector3()},island:{surface:hidden,coverAt:()=>({kind:'forest',tone:1})},streetLayout:{canPlant:()=>true},
-  groups:{},root:new THREE.Group(),scene:new THREE.Scene(),colors:{plants:'#ffffff'},markDirty(){}};
+  groups,root:new THREE.Group(),scene:new THREE.Scene(),colors:{plants:'#ffffff'},markDirty(){}};
  updatePlants(ctx);return {ctx,plants:[...ctx.plants.sites.values()].filter(Boolean)};
 }
 test('on a flat map the hidden relief neither thins nor shades the plants',()=>{
  const steep=incline(.8,0),even=street(),flat=street({hidden:steep}),relief=street({surface:steep});
  assert.ok(even.plants.length>1000);assert.ok(same(flat.plants,even.plants));assert.ok(relief.plants.length<even.plants.length*.7);
  // The sea is still no place for a tree.
- assert.equal(street({hidden:{sceneHeight:()=>0,gradient:()=>[0,0]}}).plants.length,0);
+ assert.equal(street({hidden:sea}).plants.length,0);
 });
-test('a street view plants trees at their own size, also in the 2D fallback',()=>{
- assert.equal(street().ctx.plants.step,1);assert.ok(street({software:true}).ctx.plants.step<1.5);
+test('a street view plants trees at their own size, in the 2D fallback a third as many',()=>{
+ const full=street(),few=street({software:true});
+ assert.equal(full.ctx.plants.step,1);assert.ok(few.ctx.plants.step<1.5&&few.plants.length<full.plants.length*.6);
+ assert.ok(few.ctx.cpuFaces.length>few.plants.length*4,'handed to the 2D renderer');
+});
+test('with trees and parks switched off nothing is planted, and they come back as they were',()=>{
+ for(const software of [false,true]){
+  const nature={visible:false},view=street({software,groups:{nature}}),shown=()=>software?view.ctx.groups.plants:view.ctx.plants.all;
+  assert.equal(view.plants.length,0);
+  nature.visible=true;updatePlants(view.ctx);assert.ok(shown().visible&&shown().children.length>0);
+  nature.visible=false;updatePlants(view.ctx);assert.equal(shown().visible,false);
+ }
 });
 // What the graphics card draws, plant by plant, against the plan.
 function assertStanding({ctx,plants},ground=p=>p.y){

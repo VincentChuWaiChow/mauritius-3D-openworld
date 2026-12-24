@@ -10,7 +10,7 @@ import {nearbyCarRoads,routedFleet} from '../traffic/simulated-traffic.js';
 import {showBuilding} from '../ui/building-detail.js';
 import {$} from '../ui/dom.js';
 import {marker} from '../ui/labels.js';
-import {box,compile,drum,groundY,group,path,polygon,quad,tri} from './primitives.js';
+import {box,compile,drum,groundY,group,path,polygon,quad,roadLift,tri} from './primitives.js';
 import {selectLook,windowSlots} from './style.js';
 import {buildingDimensions,buildingRoof,featurePolygons,renderableBuildings} from './building-geometry.js';
 import * as THREE from 'three';
@@ -38,8 +38,7 @@ export function buildWorld(ctx,region,isOverview=false){
  group(ctx,'flow');
  const projectedRoads=(isOverview?ctx.data.mainRoads:region.roads).map(r=>({...r,points:r.points.map(fromGeo)}));
  const streetLayout=ctx.streetLayout=isOverview?null:createStreetLayout(buildings.flatMap(b=>b.polygons.map(([outer,...holes])=>({outer,holes}))),projectedRoads);
- // Seen from afar a pixel spans metres of height, so roads need a higher lift to stay on top.
- const lift=isOverview?20:1;
+ const lift=roadLift(ctx);
  for(const r of streetLayout?.roads??projectedRoads){
   const {width,casing}=r.style??roadStyle(r.kind),pts=r.points;
   path(ctx,road,ctx.colors.sidewalk,pts,isOverview?Math.max(width,6):casing,.045*lift,streetLayout);

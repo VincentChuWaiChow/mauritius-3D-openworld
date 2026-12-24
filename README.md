@@ -13,7 +13,7 @@ Local source changes are not live until separately deployed.
 
 ## Run locally
 
-Requires Node.js 20.19+ or 22.12+, npm and a WebGL2-capable browser.
+Requires Node.js 20.19+ or 22.12+ (22.15+ for the tests), npm and a WebGL2-capable browser.
 
 ```bash
 npm ci
@@ -281,7 +281,7 @@ have not been benchmarked.
 
 | Search | What it shows | OSM anchor | Reference |
 |---|---|---|---|
-| **Pieter Both** | Summit raised to its published 820 m, with its boulder | Peak `n1012761263` | [Wikipedia](https://en.wikipedia.org/wiki/Pieter_Both_(mountain)) |
+| **Pieter Both** | Summit raised to its published 820 m, with its boulder. The pin stands there, 55 m from the OSM point | Peak `n1012761263` | [Wikipedia](https://en.wikipedia.org/wiki/Pieter_Both_(mountain)) |
 | **Le Morne Brabant** | Baked relief, bare where satellites see bare rock | Peak `n828423453` | [UNESCO](https://whc.unesco.org/en/list/1259/) |
 | **Trou aux Cerfs** / **Curepipe volcano** | Baked relief: the crater and its green bowl | Volcano `n1891384067` | [Curepipe Municipality](https://www.municipal-curepipe.org/management-of-parks-gardens-and-green-spaces/) |
 | **Ganga Talao** / **Grand Bassin** | Mapped lake with its wooded islet | Lake `r1789151` | [Mauritius Telecom tourism](https://www.myt.mu/tourist-tour/explore-info/grand-bassin-ganga-talao) |
@@ -320,7 +320,9 @@ components within the same locality also show coordinates and an OSM way ID.
 Selection frames the mapped component with a steady two-tone outline, one on-road
 arrow and a source link. Clear it with **Clear selected road**, Escape, a new
 place search or **Whole island**. Theme, terrain and streamed-tile rebuilds retain
-the selected identity. Mobile framing keeps the arrow below the search rail.
+the selected identity. On phones the arrow stands below the search rail, and the
+town shortcuts make way for it. A searched place gets the same room, until you clear
+it or empty the search field.
 
 In street view, hover an unobscured named road for one transient name/locality
 label. Dragging or leaving the map dismisses it. Touch users can tap a road or

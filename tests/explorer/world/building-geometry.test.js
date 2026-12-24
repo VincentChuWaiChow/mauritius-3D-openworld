@@ -8,9 +8,10 @@ import {createStreetLayout} from '../../../src/explorer/roads/street-layout.js';
 import {buildWorld} from '../../../src/explorer/world/build-world.js';
 import {unproject} from '../../../src/explorer/core/geo.js';
 import {THEMES} from '../../../src/explorer/world/style.js';
-import {Group} from 'three';
+import {BoxGeometry,Group,Mesh} from 'three';
 import {showBuilding} from '../../../src/explorer/ui/building-detail.js';
 import {collectFaces} from '../../../src/explorer/render/software-renderer.js';
+import {TerrainSurface} from '../../../src/explorer/world/surface.js';
 const ring=(x,z,w,h)=>[[x,z],[x+w,z],[x+w,z+h],[x,z+h],[x,z]];
 const outer=ring(0,0,10,10),hole=ring(3,3,4,4);
 const cartesian=([x,z])=>new Vector3(x,0,z);
@@ -105,6 +106,12 @@ test('production world meshes preserve courtyard caps and raised foundations on 
   assert.equal(containsFootprint(center,hit.polygons),false,'Windows sit outside exterior walls or toward the courtyard, never behind the solid wall');
  }
  assert.equal(pickBuilding(ctx.buildingHits,{x:5,z:5,y:2}),undefined);
+});
+test('a house on a slope stands on its highest ground, and its walls reach down to the lowest',()=>{
+ const {ctx}=scene();ctx.surface={sceneHeight:p=>p.x*.1};
+ buildWorld(ctx,{id:'free',roads:[],parks:[],buildings:[{id:1,tags:{height:'10'},geometry:{type:'Polygon',coordinates:geographic([ring(0,0,10,10)])}}],simple:true});
+ const [{ground,bottomY}]=ctx.buildingHits;
+ assert.ok(Math.abs(ground-1)<1e-8&&bottomY<0&&bottomY>-.1,`from ${bottomY} to ${ground}`);
 });
 test('production inferred gable never creates geometry below its minimum height',()=>{
  const {ctx}=scene(),b={id:7,tags:{height:'10',min_height:'9','roof:shape':'gabled'},geometry:{type:'Polygon',coordinates:geographic([ring(0,0,4,2)])}};
@@ -217,4 +224,31 @@ test('building panel identifies relation sources and levels-derived height witho
  assert.equal(nodes.get('building-link').href,'https://www.openstreetmap.org/relation/12');
  assert.match(nodes.get('building-description').textContent,/estimated from mapped levels/);
  assert.match(nodes.get('building-description').textContent,/2026-12-10T06:22:01Z/);
+});
+test('roads, their picking line and a selected road\'s outline lie on the relief, one above the other, near and from afar',()=>{
+ // A ridge across the road, tilted sideways too: a ribbon that is not draped cuts into it.
+ const positions=[[-30,0],[1,6],[30,0]].flatMap(([x,y])=>[-20,20].flatMap(z=>[x,y+z*.2+5,z]));
+ const surface=new TerrainSurface(positions,[0,1,3,0,3,2,2,3,5,2,5,4]);
+ const points=[[-10,0],[11,0]].map(([x,z])=>unproject({x,z})),road={id:1,kind:'residential',points};
+ const above=vertices=>{
+  const heights=vertices.map(([x,y,z])=>y-surface.sceneHeight({x,z}));
+  assert(heights.length&&Math.max(...heights)-Math.min(...heights)<1e-4,'follows the relief');return heights[0];
+ };
+ const casings=[false,true].map(overview=>{
+  const {ctx}=scene();Object.assign(ctx,{surface,span:100,camera:{zoom:1},host:{clientHeight:900},selectedRoad:{paths:[points]}});
+  ctx.data.mainRoads=[road];
+  buildWorld(ctx,{id:'free',roads:[road],parks:[],buildings:[],simple:true},overview);
+  const {roads,roadSelection}=ctx.groups,layers=[[roads,ctx.colors.sidewalk],[roads,ctx.colors.roads],[roadSelection,'#fffef8'],[roadSelection,'#175b45']]
+   .map(([group,color])=>above(meshTriangles(group,color).flat()));
+  assert(layers[0]>0&&layers.every((height,i)=>!i||height>layers[i-1]),'casing, road, white, green: '+layers);
+  if(!overview)assert(above(ctx.roadPickPaths.flatMap(line=>line.points.map(p=>p.toArray())))>0);
+  return layers[0];
+ });
+ assert(casings[1]>casings[0]*10,'seen from afar, roads need far more height to stay above the ground');
+});
+test('the fallback renderer shades a mesh once and still picks up new ones',()=>{
+ const {ctx}=scene(),add=()=>{const mesh=new Mesh(new BoxGeometry().toNonIndexed());ctx.root.add(mesh);return mesh;};
+ add();collectFaces(ctx);const first=ctx.cpuFaces,added=add();collectFaces(ctx);
+ assert(first.length&&first.every((face,i)=>ctx.cpuFaces[i]===face),'kept, not shaded again');
+ assert.equal(ctx.cpuFaces.filter(face=>face.mesh===added).length,first.length);
 });

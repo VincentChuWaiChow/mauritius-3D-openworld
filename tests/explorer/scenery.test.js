@@ -96,7 +96,8 @@ test('the Pieter Both boulder is about 9 m across and stands on the tip of the s
  const [x,apex,z]=points.reduce((top,p)=>p[1]>top[1]?p:top),foot=Math.min(...points.map(p=>p[1]));
  assert.ok(tip(x,z)-foot>0&&tip(x,z)-foot<.3&&apex-tip(x,z)>.6,`from ${foot} to ${apex} on ${tip(x,z)}`);
  assert.ok(Math.abs(Math.min(...corners(sceneryTriangles('boulder',()=>7)).map(p=>p[1]))-7-(foot-tip(x,z)))<1e-9,'Follows the ground it is given');
- const {x:ox,z:oz}=project(LANDMARKS.find(site=>site.scenery==='boulder').center);
+ const site=LANDMARKS.find(site=>site.scenery==='boulder'),{x:ox,z:oz}=project(site.center);
+ assert.ok(Math.abs(site.height-(apex-tip(x,z)))<.05,'The pin stands on top of it');
  let highest=0;for(let i=0;i<position.length;i+=3)if(Math.hypot(position[i]-ox-x,position[i+2]-oz-z)<3)highest=Math.max(highest,position[i+1]);
  assert.ok(tip(x,z)>highest-.1,`${tip(x,z)*10} m under a ${highest*10} m neighbour`);
 });

@@ -74,7 +74,7 @@ test('Port Louis rendered road triangles and full decorative crowns clear all lo
  assert.equal(collisions,0,'No positive-area road/casing triangle may intrude into a loaded footprint');
  // Town gardens all round the middle of the loaded streets, on flat ground.
  const planted=plantsAround(project([57.5025,-20.1625]),60,1,{coverAt:()=>({kind:'town',tone:1}),canPlant:layout.canPlant,
-  surface:{sceneHeight:()=>1,gradient:()=>[0,0]}}).map(({x,z,wide})=>({x,z,radius:.8*wide}));
+  surface:{under:()=>true,sceneHeight:()=>1,gradient:()=>[0,0]}}).map(({x,z,wide})=>({x,z,radius:.8*wide}));
  assert.ok(planted.length>100,'Do not solve collisions by silently removing every decorative plant');
  const obstacles=[...footprints,...faces.map(f=>f.p)].map(poly=>({poly,b:box(poly)}));
  for(const tree of planted){

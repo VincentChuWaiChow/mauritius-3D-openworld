@@ -17,6 +17,10 @@ test('selected place projects its coordinate and exposes its name without a foot
  assert.match(h.locator.attributes['aria-label'],/Selected map point, not a building outline/);assert.equal(h.nodes['clear-place'].hidden,false);
  assert.ok(Math.abs(parseFloat(h.locator.style.left)-195)<.01);assert.ok(Math.abs(parseFloat(h.locator.style.top)-422)<.1);
 });
+test('the pin of a landmark stands on top of its model',t=>{
+ const tops=[0,10].map(height=>{const h=fixture(t);h.ctx.camera.lookAt(h.ctx.camera.position.clone().add(new Vector3(0,-1,-1)));h.ctx.camera.updateMatrixWorld();h.ctx.searchLocation.height=height;updatePlaceLocator(h.ctx);return parseFloat(h.locator.style.top);});
+ assert.ok(tops[1]<tops[0]-50,`${tops}`);
+});
 test('offscreen and cleared selections hide the locator; clearing preserves camera position',t=>{
  const h=fixture(t),before=h.ctx.camera.position.toArray();h.ctx.searchLocation.center=[58,-20.2];updatePlaceLocator(h.ctx);assert.equal(h.locator.hidden,true);
  assert.equal(clearPlaceSelection(h.ctx),true);assert.equal(h.ctx.searchLocation,null);assert.equal(h.nodes['clear-place'].hidden,true);assert.equal(h.locator.hidden,true);assert.equal(h.ctx.dirty,true);

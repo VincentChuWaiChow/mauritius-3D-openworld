@@ -7,7 +7,7 @@ surveying.
 | File | Holds |
 | --- | --- |
 | `relief.bin` | Triangle mesh of the ground, stored as small differences so that it compresses to a third when served. Per vertex x, height and z as Int16 steps from the vertex before (units of 1 m, 10 cm, 1 m); then three corners per triangle, each a Uint16 distance back from the next new vertex. Bare cliffs come last. |
-| `land.webp` | One byte per 32 m cell: kind of ground × 8 + tone. For plants and towns the tone runs from 0 bare to 7 green, for sand, lakes and rock from 0 dark to 7 light. Colours are applied in the app. |
+| `land.webp` | Kind of ground and tone per 32 m cell: kind × 32 + 16 in red, tone × 32 + 16 in green. They stand 32 apart because Safari's private windows add noise to what a page reads back from a canvas. For plants and towns the tone runs from 0 bare to 7 green, for sand, lakes and rock from 0 dark to 7 light. Colours are applied in the app. |
 | `sea.webp` | Brightness of the sea and lagoon per 48 m cell. |
 | `index.json` | Bounds, counts, lakes with their level and shoreline, SHA-256 of the three files. |
 
@@ -33,8 +33,9 @@ Coordinates are the app's world units (`src/explorer/core/geo.js`): x east, z so
 ## What was changed
 
 - The mesh is simpler than the elevation model. Half of the ground is within 3 m of it
-  and 99% within 12 m; at Le Morne, Trou aux Cerfs and the Chamarel falls 95% is within
-  3 m. Points on steep walls are further off, up to about 40 m. Heights are not exaggerated.
+  and 99% within 12 m; on Le Morne and in the crater of Trou aux Cerfs 95% is within 3 m.
+  Points on steep walls are further off, up to about 30 m. Heights are not exaggerated.
+  Only the two edits below change the ground by more, up to about 90 m.
 - **Three summits are raised by hand.** The 30 m grid cuts off thin rock spires: it has
   814 m for Piton de la Petite Rivière Noire, 734 m for Pieter Both and 768 m for Le
   Pouce. They get their published 828, 820 and 812 m
@@ -48,6 +49,8 @@ Coordinates are the app's world units (`src/explorer/core/geo.js`): x east, z so
 
 ## Known limits
 
+- The mapped coastline has seven pieces of land. Smaller islets are missing, among them
+  Coin de Mire and Île de la Passe, so 68 of 63,724 mapped buildings stand in the sea.
 - All WorldCover cropland is drawn as sugar cane: 389 km² here, against 374 km² of cane
   in the [2024 statistics](https://mauritius-chamber-of-agriculture.org/wp-content/uploads/2025/12/SIS-2024.pdf).
 - WorldCover counts tall shrubs and dense gardens as trees, so forest is probably
