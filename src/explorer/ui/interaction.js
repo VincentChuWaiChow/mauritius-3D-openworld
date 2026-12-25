@@ -51,6 +51,7 @@ export function setupInteraction(ctx,systems){
  $('top').onclick=()=>{ctx.topMode=!ctx.topMode;setRotation(false);$('top').classList.toggle('active',ctx.topMode);$('top').setAttribute('aria-pressed',String(ctx.topMode));ctx.controls.enableRotate=!ctx.topMode;const target=ctx.controls.target.clone();ctx.camera.position.copy(target).add(ctx.topMode?vector(0,ctx.overviewMode?7000:230,.01):vector(ctx.overviewMode?1700:90,ctx.overviewMode?7000:170,ctx.overviewMode?3900:130));ctx.controls.update();ctx.markDirty();};
  const setLayers=open=>{
   showSettings(open);
+  if(open&&!$('layers-panel').offsetHeight)ctx.dismissSearch(); // On a phone the results lie in their place.
   (open?$('close-layers'):$('layers-button')).focus();
  };
  $('layers-button').onclick=()=>setLayers($('layers-panel').hidden);

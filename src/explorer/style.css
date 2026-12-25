@@ -243,8 +243,9 @@ footer{bottom:64px}
  .nav-center,.search-row button,#close-view,#district-view,.explore-heading,.destination small,.region-foot,
  .credits :is(#renderer-status,#renderer-status+b,button+b,span:last-child),
  body:is(.search-active,.has-road-selection,:has(#clear-place:not([hidden]),#detail:not([hidden]),#layers-panel:not([hidden]))) footer,
- .search-active #layers-panel,body:has(#layers-panel:not([hidden])) :is(.region-card,#road-selection,#detail),
- .explore-rail:has(#detail:not([hidden])) #road-selection{display:none}
+ .search-active #layers-panel,body:has(#layers-panel:not([hidden])) #detail{display:none}
+ /* The view leaves room for the card of a chosen place or road. So it keeps its box under whatever lies over it. */
+ body:is(.search-active,:has(#layers-panel:not([hidden]),#detail:not([hidden]))) :is(.region-card,#road-selection:not([hidden])){display:grid;visibility:hidden}
  /* Read out, not drawn. */
  .brand div,.place-search label,body:not(.search-active) .search-panel,.region-card:not(:has(#clear-place:not([hidden]))),
  .visible-buildings:not([open],:focus-within){position:absolute!important;width:1px!important;height:1px;padding:0!important;overflow:hidden!important;clip-path:inset(50%)}
@@ -292,4 +293,5 @@ footer{bottom:64px}
 @media(max-height:500px) and (min-width:560px){
  :root{--bar:340px;--room:calc(100dvh - 106px);--list:calc(100dvh - 72px)}
  .right-tools{top:8px}
+ #flow-credit:not([hidden]){inset:auto 8px 34px auto;max-width:calc(100% - 364px)}
 }

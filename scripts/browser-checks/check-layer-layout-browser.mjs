@@ -93,6 +93,9 @@ try{
     // Layer controls are intentionally disclosed after appearance adjustments.
     // Open their native disclosure before measuring the existing nine-tile grid.
     await ev("document.querySelector('.map-layer-settings').open=true");
+    // Mapbox asks for its credit to be in sight for as long as its traffic is.
+    const credit=await ev("(()=>{const e=document.querySelector('#flow-credit');e.hidden=false;const seen=[...e.querySelectorAll('a')].map(a=>{const r=a.getClientRects()[0];return a.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))});e.hidden=true;return seen})()");
+    if(phone)assert.deepEqual(credit,[true,true,true,true],'On a phone the credit of Mapbox must stay clear of the settings: '+width+'x'+height);
     const layout=await ev(`(()=>{
       const p=document.querySelector('#layers-panel'),grid=p.querySelector('.layer-grid');p.scrollTop=0;
       const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom,right:r.right}};

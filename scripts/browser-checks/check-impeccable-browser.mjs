@@ -102,14 +102,22 @@ try{
  assert.equal(await ev('getComputedStyle(document.querySelector("footer")).display'),'none','The town dock makes way for a selected place');
  await shot('390x664-place');
  checks.push('on a phone it stands between the search bar and its card');
- // One thing at a time lies there, and what was called for last: the settings, a building, a place.
- const only=async shown=>assert.deepEqual(await ev('["#layers-panel","#detail",".region-card"].filter(name=>document.querySelector(name).offsetHeight)'),[shown]);
- await click('#layers-button');await only('#layers-panel');await ready();
+ // One thing at a time lies there, and what was called for last: the settings, a building, results of a search, a place.
+ // The card of the place keeps its room under all of them, so the view stays where it is free.
+ const stands=()=>ev('[".region-card","#place-locator"].map(name=>{const {x,y,width,height}=document.querySelector(name).getBoundingClientRect();return [x,y,width,height].map(Math.round);})');
+ const [card,pinned]=await stands();
+ const only=async shown=>{
+  assert.deepEqual(await ev('["#layers-panel","#detail","#place-results",".region-card"].filter(name=>{const lying=document.querySelector(name);return lying.offsetHeight&&getComputedStyle(lying).visibility==="visible";})'),[shown]);
+  assert.deepEqual((await stands())[0],card,'Room for the card of the place under '+shown);
+ };
+ await click('#layers-button');await only('#layers-panel');await click('#reset');await ready();
+ const [,back]=await stands();assert.ok(back.every((n,i)=>Math.abs(n-pinned[i])<=2),'Reset brings the place back to where it stood, also with the settings open: '+JSON.stringify({pinned,back}));
  await ev('new Promise(filled=>{const list=document.querySelector("#visible-buildings");list.addEventListener("toggle",filled,{once:true});list.open=true;})');
  await click('#visible-buildings-list button');await only('#detail');
- await click('#layers-button');await query('Royal Flo Residence');await wait('document.querySelectorAll("#place-results button").length>0');
- await click('#place-results button');await only('.region-card');
- checks.push('settings, building and place take turns there');
+ const search=async()=>{await query('Royal Flo Residence');await wait('document.querySelectorAll("#place-results button").length>0');await only('#place-results');};
+ await click('#layers-button');await search();await click('#layers-button');await only('#layers-panel');
+ await search();await click('#place-results button');await only('.region-card');
+ checks.push('settings, search, building and place take turns there');
  // One finger moves the map by as much as it moves itself; two zoom, and are no tap on what lies under them.
  await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
  const gesture=async(from,to)=>{

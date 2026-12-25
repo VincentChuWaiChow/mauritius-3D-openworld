@@ -1,7 +1,7 @@
 // Road hover, picking, selection outline and the on-road locator.
 import {frameView,MAX_VIEW,pose,view} from '../camera/view.js';
 import {fromGeo} from '../core/geometry.js';
-import {freeArea} from '../core/resize.js';
+import {freeArea,resize} from '../core/resize.js';
 import {collectFaces} from '../render/software-renderer.js';
 import {loadRoadData} from './road-data.js';
 import {$,reveal} from '../ui/dom.js';
@@ -22,7 +22,7 @@ export function clearRoadSelection(ctx){
  const hadSelection=!!ctx.selectedRoad;
  ctx.roadTapVersion++;ctx.roadSelectionVersion++;ctx.roadSelectionRequest?.abort();ctx.roadSelectionRequest=null;
  ctx.selectedRoad=null;clearRoadHover(ctx);$('road-selection').hidden=true;$('road-locator').hidden=true;
- document.body.classList.remove('has-road-selection');ctx.camera.clearViewOffset();drawSelectedRoad(ctx);
+ document.body.classList.remove('has-road-selection');resize(ctx);drawSelectedRoad(ctx);
  if(hadSelection)$('search-status').textContent='Road selection cleared.';
 }
 export function screenRoads(ctx){

@@ -30,7 +30,7 @@ function element(){
 }
 const page=element(),byId=new Map([['world',Object.assign(element(),host)]]),$=page.querySelector,queue=[],still={matches:true,addEventListener(){}},touch={matches:true};
 for(const id of ['terrain-enabled','labels-check'])$(id).checked=true;
-Object.assign(globalThis,{fetch:serve,Image:Picture,devicePixelRatio:1,matchMedia:query=>query==='(pointer:coarse)'?touch:still,window:page,requestAnimationFrame:run=>queue.push(run),
+Object.assign(globalThis,{fetch:serve,Image:Picture,devicePixelRatio:1,matchMedia:query=>query==='(pointer:coarse)'?touch:still,window:page,requestAnimationFrame:run=>queue.push(run),getComputedStyle:()=>({position:'relative'}),
  Path2D:class{points=[];moveTo(x,z){this.points.push([x,z]);}lineTo(){}closePath(){}},
  document:Object.assign(page,{hidden:false,body:element(),documentElement:element(),createElement:element,createElementNS:element,
   getElementById:id=>byId.get(id)??$(id),querySelectorAll:()=>[]})});
@@ -120,10 +120,13 @@ test('on a phone a searched place or road stands clear of its card, and leaving 
  assert.equal($('region-description').textContent,'Town','A place without a description says what it is');
  for(const [way,leave,then] of [['clearing it',()=>ctx.clearPlaceSelection(),[195,422]],['emptying the search field',()=>search(''),[195,422]],['the whole island',()=>$('overview').onclick(),[195,422]],
   ['a town',()=>goRegion(ctx,'tamarin',false),[195,422]],['a road',()=>search('La Valette Road').then(frames),[165,414]]]){
-  $('detail').hidden=false;await search('Trou aux Cerfs');assert.ok(photo()&&$('detail').hidden);at([165,282],'Above the card with a photo');
+  $('detail').hidden=false;place.scrollTop=229;await search('Trou aux Cerfs');assert.ok(photo()&&$('detail').hidden&&!place.scrollTop);at([165,282],'Above the card with a photo');
   near(view(ctx),65*844/330,'All of it left of the buttons');assert.match($('region-description').textContent,/crater/);
   await leave();assert.ok(!photo()&&$('clear-place').hidden&&!ctx.searchLocation,'No card after '+way);at(then,'After '+way);
  }
+ $('clear-road').onclick();at([195,422],'In the middle again without the road');
+ await search('Trou aux Cerfs');await search('Tamarin Road');assert.ok(ctx.selectedRoad&&!ctx.selectedRoad.paths&&ctx.searchLocation);
+ $('clear-road').onclick();at([165,282],'Above the card of the place again, after giving up a road that was still loading');
  for(let i=0;i<2;i++){await search('Reef near Petit Sable');await frames();} // The first search only loads the reefs.
  near(view(ctx),ctx.searchLocation.view*844/330,'All of a reef, which has no streets to keep in view');
  for(const [clientWidth,clientHeight,middle,size] of [[844,390,[566,195],65*390/312],[568,320,[428,160],65*320/160]]){
@@ -140,6 +143,19 @@ test('on a phone a searched place or road stands clear of its card, and leaving 
   position='fixed';
  }
  $('overview').onclick();document.querySelectorAll=()=>[];
+});
+
+test('the settings and a search take turns where they lie in the same place, as on a phone, and stay side by side elsewhere',async()=>{
+ const body=new Set(),settings=$('layers-panel'),searching=()=>body.has('search-active');
+ document.body.classList={add:name=>body.add(name),remove:name=>body.delete(name),toggle(){},contains:name=>body.has(name)};
+ const type=async()=>{$('place-query').value='Sou';await $('place-query').on.input();};
+ for(const phone of [true,false]){
+  Object.defineProperty(settings,'offsetHeight',{configurable:true,get:()=>settings.hidden||phone&&searching()?0:300});
+  await type();$('layers-button').onclick();assert.ok(!settings.hidden&&searching()!==phone,'Settings opened during a search');
+  $('close-layers').onclick();assert.equal(searching(),!phone,'and closed again');$('layers-button').onclick();
+  await type();assert.ok(searching()&&settings.hidden===phone,'A search begun with the settings open');
+  settings.hidden=true;$('dismiss-search').onclick();
+ }
 });
 
 test('choosing a place puts the keyboard of a touch screen away, and leaves the search field focused elsewhere',async()=>{

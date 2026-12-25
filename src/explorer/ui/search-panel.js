@@ -4,7 +4,7 @@ import {fromGeo} from '../core/geometry.js';
 import {freeArea} from '../core/resize.js';
 import {loadRoadData} from '../roads/road-data.js';
 import {clearRoadSelection,selectRoad} from '../roads/road-selection.js';
-import {$,reveal} from './dom.js';
+import {$,reveal,showSettings} from './dom.js';
 import {clearPlaceSelection,freeLabel,marineSource} from './labels.js';
 import {panelAlpha,searchPlaces} from './search.js';
 import {STREET_VIEW} from '../streaming/track-detail.js';
@@ -50,7 +50,7 @@ export function setupSearch(ctx){
   ctx.searchLocation=place;ctx.streetRequest?.abort();ctx.roamGeneration++;ctx.roamKey='';ctx.roamingRegion=null;
   // The card first: on a phone the camera makes room for it.
   $('detail').hidden=true;$('region-name').textContent=place.name;$('region-description').textContent=place.description;
-  renderHotspot(ctx);reveal($('clear-place'));marineSource(place);input.value=place.name;status.textContent='Exploring '+place.name;
+  renderHotspot(ctx);$('clear-place').hidden=false;reveal(document.querySelector('.region-card'));marineSource(place);input.value=place.name;status.textContent='Exploring '+place.name;
   const target=fromGeo(place.center),[x,z]=place.middle??[0,0];target.x+=x;target.z+=z;target.y=groundY(ctx,target);
   // A view is the height of the whole map. It has to fit into the free part; on land no more than still shows streets.
   const {w,h}=freeArea(ctx),tall=place.view*ctx.host.clientHeight/Math.min(w,h);
@@ -62,6 +62,7 @@ export function setupSearch(ctx){
   if(!q&&ctx.clearPlaceSelection())return; // An empty field lets go of the place. On a phone that also brings back the town shortcuts.
   if(q.length<2){closeResults();status.textContent=q?'Type at least two characters':'Search a road by name and nearby town';return;}
   document.body.classList.add('search-active');dismiss.hidden=false;
+  if(!$('layers-panel').offsetHeight)showSettings(false); // On a phone the results lie in their place.
   let ready=false,marinePlaces=[],marineFailed=false,lastSignature=null;
   function paint(){
    if(!ready||token!==queryVersion)return;
