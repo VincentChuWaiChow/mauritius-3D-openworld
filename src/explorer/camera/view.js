@@ -36,6 +36,12 @@ export function fitCameraDepth(ctx){
  if(Math.abs(ctx.camera.far-far)>.01){ctx.camera.far=far;ctx.camera.updateProjectionMatrix();ctx.markDirty();}
 }
 export function watchControls(ctx){ctx.controls.addEventListener('change',()=>{ctx.roadTapVersion++;ctx.markDirty();});ctx.controls.addEventListener('start',()=>{ctx.roadTapVersion++;ctx.animation=null;ctx.desiredView=null;ctx.anchor=null;ctx.roadDragging=true;clearRoadHover(ctx);});ctx.controls.addEventListener('end',()=>{ctx.roadDragging=false;});}
+// The spot under a point of the page, on level ground at the height of the view's target.
+export function groundAt({camera,controls:{target},renderer},x,y){
+ const {left,top,width,height}=renderer.domElement.getBoundingClientRect(),sight=camera.getWorldDirection(new THREE.Vector3());
+ const spot=vector((x-left)/width*2-1,1-(y-top)/height*2,0).unproject(camera);
+ return spot.addScaledVector(sight,(target.y-spot.y)/sight.y);
+}
 export function queueZoom(ctx,factor,point=null){
  ctx.roadTapVersion++;ctx.animation=null; ctx.anchor=point; ctx.desiredView=THREE.MathUtils.clamp((ctx.desiredView??view(ctx))*factor,MIN_VIEW,MAX_VIEW);
 }
@@ -53,7 +59,7 @@ export function setCameraMode(ctx,mode) {
  }
 }
 export function pose(ctx,target,world=false,animate=true,mode='close'){ctx.roadTapVersion++;ctx.topMode=false;$('top').classList.remove('active');$('top').setAttribute('aria-pressed','false');ctx.controls.enableRotate=true;ctx.controls.autoRotate=false;$('rotate').classList.remove('active');$('rotate').setAttribute('aria-pressed','false');setCameraMode(ctx,world?'overview':mode);const initial=view(ctx);ctx.span=world?7600:cameraSpan(ctx.current,mode);
- const aspect=ctx.host.clientWidth/ctx.host.clientHeight;if(world)ctx.span=Math.min(MAX_VIEW,Math.max(ctx.span,6000/aspect));else if(aspect<.8)ctx.span*=1.3;
+ const aspect=ctx.host.clientWidth/ctx.host.clientHeight;if(world)ctx.span=Math.min(MAX_VIEW,Math.max(ctx.span,7300/aspect));else if(aspect<.8)ctx.span*=1.3;
  resize(ctx);ctx.controls.minZoom=ctx.span/MAX_VIEW;ctx.controls.maxZoom=ctx.span/MIN_VIEW;ctx.desiredView=null;ctx.anchor=null;setView(ctx,animate?initial:ctx.span);
  const pos=target.clone().add(world?vector(1700,7000,3900):mode==='building'?vector(24,48,40):vector(90,170,130));if(animate){ctx.animation={initial,end:ctx.span,start:performance.now(),from:ctx.camera.position.clone(),to:pos,fromTarget:ctx.controls.target.clone(),toTarget:target};}else{ctx.animation=null;ctx.camera.position.copy(pos);ctx.controls.target.copy(target);ctx.controls.update();}ctx.markDirty();}
 export function goRegion(ctx,id,animate=true){clearRoadSelection(ctx);ctx.dismissSearch();clearPlaceSelection(ctx);ctx.streetRequest?.abort();ctx.roamingRegion=null;ctx.roamGeneration++;ctx.roamKey='';const r=ctx.data.regions.find(r=>r.id===id);if(!r)return;buildWorld(ctx,r);$('region-name').innerHTML=r.name+'<span>.</span>';$('region-description').textContent=r.description;$('world-status').textContent='Building close-up · '+r.name;$('overview').classList.remove('active');document.querySelectorAll('.destination').forEach(b=>b.classList.toggle('active',b.dataset.region===id));pose(ctx,closeFocus(ctx,r),false,animate,'close');}

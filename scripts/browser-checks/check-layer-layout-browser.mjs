@@ -48,7 +48,8 @@ try{
   await ev("document.querySelector('#layers-button').click()");
   assert.equal(await ev("document.querySelector('#layers-button').getAttribute('aria-expanded')"),'true');
   await mkdir(output,{recursive:true});
-  for(const [width,height] of [[1440,900],[768,1024],[600,900],[480,800],[420,812],[375,812],[320,640],[960,540],[1920,1080]]){
+  for(const [width,height] of [[1440,900],[768,1024],[720,900],[480,800],[420,812],[375,812],[320,640],[780,320],[960,540],[1920,1080]]){
+    const phone=width<=720||height<=500;
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
     // A software-renderer resize can arrive after the emulation command. Check
     // settled geometry, rather than treating its previous canvas size as overflow.
@@ -70,7 +71,8 @@ try{
           if(r.width&&r.height&&parseFloat(s.fontSize)<12)small.push({text:n.textContent.trim(),size:s.fontSize});
         }
       }
-      return {controls:[...document.querySelectorAll('.right-tools > button,#layers-button,#help,#overview')].map(rect),
+      let map=0,points=0;for(let x=5;x<innerWidth;x+=10)for(let y=5;y<innerHeight;y+=10){points++;map+=document.elementFromPoint(x,y).matches('#world canvas,.pin,.pin *');}
+      return {map:map/points,controls:[...document.querySelectorAll('.right-tools > button,#layers-button,#help,#overview')].filter(e=>e.getClientRects().length).map(rect),
         overlap:overlap(tools,rail)||overlap(tools,dock)||overlap(rail,dock)||overlap(dock,credits),small,
         compactLabelFont:parseFloat(getComputedStyle(document.querySelector('#layers-button'),'::after').fontSize),
         overflow:document.documentElement.scrollWidth>innerWidth};
@@ -78,7 +80,10 @@ try{
     assert.equal(closed.overflow,false,JSON.stringify({width,closed}));
     assert.equal(closed.overlap,false,'Closed tools, search rail, town dock and credits must not overlap: '+width+'x'+height);
     assert.deepEqual(closed.small,[],'Visible functional text must be at least 12px at '+width+'x'+height);
-    if(width<=600||height<=650)assert.ok(closed.compactLabelFont>=12,'Compact Style label must be at least 12px');
+    if(width<=720||height<=650)assert.ok(closed.compactLabelFont>=12,'Compact Style label must be at least 12px');
+    // Pinching does the job of the two buttons for a closer and a wider view.
+    assert.equal(closed.controls.length,phone?8:10);
+    if(phone)assert.ok(closed.map>.64,`A finger reaches the map on most of a ${width}x${height} phone, not on ${closed.map}`);
     for(const c of closed.controls)assert.ok(c.width>=44&&c.height>=44&&c.x>=0&&c.right<=width&&c.y>=0&&c.bottom<=height,JSON.stringify({width,c}));
     const closedShot=await send('Page.captureScreenshot',{format:'png'});
     await writeFile(`${output}/closed-${width}x${height}.png`,Buffer.from(closedShot.data,'base64'));
@@ -158,7 +163,7 @@ try{
   assert.equal(await ev("document.activeElement.id"),'place-query','Closed settings must not steal search focus');
   assert.deepEqual(errors,[]);
   await writeFile(`${output}/measurements.json`,JSON.stringify(reports,null,2));
-  console.log('Layer tiles browser PASS: nine viewports including whole-island mode, content-sized panel, adaptive three/two columns, 44px targets, containment, scrolling, long status, label/keyboard/disabled states and transparency slider.');
+  console.log('Layer tiles browser PASS: ten viewports including whole-island mode, content-sized panel, most of a phone left to the map, adaptive three/two columns, 44px targets, containment, scrolling, long status, label/keyboard/disabled states and transparency slider.');
   console.log(JSON.stringify(reports.map(r=>({viewport:`${r.width}x${r.height}`,panelWidth:r.panel.width,panelHeight:r.panel.height,contentHeight:r.scrollHeight,gridHeight:r.grid.height}))));
   console.log('Screenshots: '+output);
 }finally{

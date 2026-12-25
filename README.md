@@ -4,7 +4,7 @@
 
 # Mauritius Life — a little world to explore
 
-Explore Mauritius in 3D, from a whole-island overview to individual mapped buildings. Point and scroll for smooth zoom, use WASD to travel, and drag to orbit. The four towns are shortcuts rather than travel boundaries.
+Explore Mauritius in 3D, from a whole-island overview to individual mapped buildings. Point and scroll for smooth zoom, use WASD to travel, and drag to orbit. By touch, drag to move and pinch to zoom. The four towns are shortcuts rather than travel boundaries.
 
 Nearby roads and buildings load from bundled OpenStreetMap tiles, not a live Overpass query. Coverage varies; buildings are illustrated, and this is not panoramic street photography.
 
@@ -320,9 +320,9 @@ components within the same locality also show coordinates and an OSM way ID.
 Selection frames the mapped component with a steady two-tone outline, one on-road
 arrow and a source link. Clear it with **Clear selected road**, Escape, a new
 place search or **Whole island**. Theme, terrain and streamed-tile rebuilds retain
-the selected identity. On phones the arrow stands below the search rail, and the
-town shortcuts make way for it. A searched place gets the same room, until you clear
-it or empty the search field.
+the selected identity. On phones the card of a road or a searched place lies at the
+bottom, in place of the town shortcuts, until you close it. The arrow or pin stands
+clear of the card.
 
 In street view, hover an unobscured named road for one transient name/locality
 label. Dragging or leaving the map dismisses it. Touch users can tap a road or

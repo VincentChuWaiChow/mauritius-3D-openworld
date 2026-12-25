@@ -21,22 +21,22 @@ function drawingPen(){
 const screen=drawingPen();
 function element(){
  const found=new Map(),pens={},el={style:{setProperty(){}},classList:{add(){},remove(){},toggle(){},contains:()=>false},dataset:{},on:{},children:[],value:'',textContent:'',hidden:true,checked:false,
-  addEventListener(type,listener){el.on[type]=listener;},removeEventListener(){},setAttribute(){},getAttribute:()=>null,removeAttribute(){},focus(){},after(){},remove(){},contains:()=>false,
+  addEventListener(type,listener){el.on[type]=listener;},removeEventListener(){},setAttribute(){},getAttribute:()=>null,removeAttribute(){},focus(){},blur(){},after(){},remove(){},contains:()=>false,
   append(...added){el.children.push(...added);},replaceChildren(...added){el.children=added;},querySelectorAll:()=>[],
   querySelector:name=>found.get(name)??found.set(name,element()).get(name),getRootNode:()=>el,ownerDocument:{addEventListener(){},removeEventListener(){}},getBoundingClientRect:()=>({left:0,top:0,bottom:0,width:host.clientWidth,height:host.clientHeight}),
   // A canvas read back is one of the island's pictures; the other one is the screen.
   getContext:(type,options)=>type!=='2d'?null:options?pens.picture??=picturePen():screen};
  return el;
 }
-const page=element(),byId=new Map([['world',Object.assign(element(),host)]]),$=page.querySelector,queue=[],still={matches:true};
+const page=element(),byId=new Map([['world',Object.assign(element(),host)]]),$=page.querySelector,queue=[],still={matches:true,addEventListener(){}},touch={matches:true};
 for(const id of ['terrain-enabled','labels-check'])$(id).checked=true;
-Object.assign(globalThis,{fetch:serve,Image:Picture,devicePixelRatio:1,matchMedia:()=>still,window:page,requestAnimationFrame:run=>queue.push(run),
+Object.assign(globalThis,{fetch:serve,Image:Picture,devicePixelRatio:1,matchMedia:query=>query==='(pointer:coarse)'?touch:still,window:page,requestAnimationFrame:run=>queue.push(run),
  Path2D:class{points=[];moveTo(x,z){this.points.push([x,z]);}lineTo(){}closePath(){}},
  document:Object.assign(page,{hidden:false,body:element(),documentElement:element(),createElement:element,createElementNS:element,
   getElementById:id=>byId.get(id)??$(id),querySelectorAll:()=>[]})});
 
 const load=path=>import('../../../src/explorer/'+path);
-const [{createContext},{init},{goRegion,view},{THEMES},{fromGeo},roads,{viewportKeys},{updateTraffic},labels,{buildWorld},{animateScenery}]=await Promise.all(
+const [{createContext},{init},{goRegion,groundAt,view},{THEMES},{fromGeo},roads,{viewportKeys},{updateTraffic},labels,{buildWorld},{animateScenery}]=await Promise.all(
  ['core/context.js','core/init.js','camera/view.js','world/style.js','core/geometry.js','roads/road-selection.js','streaming/track-detail.js','traffic/live-traffic.js','ui/labels.js','world/build-world.js','world/landmark-scenery.js'].map(load));
 const {loadRoadData}=await load('roads/road-data.js');
 const ctx=createContext();
@@ -47,7 +47,7 @@ async function frames(){ // On the clock of camera flights, a fifth of a second 
  for(let i=0;i<5||ctx.animation||ctx.streetRequest;i++){time=Math.max(time,performance.now())+200;for(const run of queue.splice(0))run(time);await new Promise(setImmediate);}
 }
 async function search(name){
- $('place-query').value=name;await $('place-query').on.input();$('place-search-form').onsubmit({preventDefault(){}});
+ $('place-query').value=name;await $('place-query').on.input();await new Promise(setImmediate);$('place-search-form').onsubmit({preventDefault(){}});
 }
 const near=(actual,expected,what)=>assert.ok(Math.abs(actual-expected)<.01,`${what}: ${actual}, not ${expected}`);
 const painted=theme=>{ // The ninth cell of the stand-in land picture is bare forest floor.
@@ -107,19 +107,60 @@ test('a searched landmark fills an upright phone and still shows its streets and
  Object.assign(byId.get('world'),host);
 });
 
-test('on a phone a searched place lies below its card, and leaving the place takes the card along',async()=>{
- // The rail grows with the card, so the card has to be filled before the camera makes room for it.
- const photo=()=>!$('hotspot-media').hidden,card={'Ganga Talao':614,Souillac:399};
- $('.explore-rail').getBoundingClientRect=()=>({bottom:$('clear-place').hidden?347:card[$('region-name').textContent]});
- const height=()=>{ctx.camera.updateMatrixWorld();return (1-ctx.controls.target.clone().project(ctx.camera).y)*422;};
+test('on a phone a searched place or road stands clear of its card, and leaving the place takes the card along',async()=>{
+ // The card is the taller the more it holds, so it has to be filled before the camera makes room for it.
+ const photo=()=>!$('hotspot-media').hidden,tops={'Trou aux Cerfs':470,Souillac:720,'Reef near Petit Sable':700},cards=[$('road-selection'),$('.region-card')],world=byId.get('world');
+ const [road,place]=cards;Object.defineProperty(road,'offsetHeight',{get:()=>road.hidden?0:150});Object.defineProperty(place,'offsetHeight',{get:()=>$('clear-place').hidden?0:200});
+ road.getBoundingClientRect=()=>({top:690,right:348});place.getBoundingClientRect=()=>({top:tops[$('region-name').textContent],right:348});
+ $('.right-tools').getBoundingClientRect=()=>({left:world.clientWidth-60});document.querySelectorAll=names=>names==='#road-selection,.region-card'?cards:[];let position='fixed';globalThis.getComputedStyle=()=>({position});
+ const seen=(spot=ctx.controls.target)=>{ctx.camera.updateMatrixWorld();const {x,y}=spot.clone().project(ctx.camera);return [(x+1)*world.clientWidth/2,(1-y)*world.clientHeight/2];};
+ const at=([x,y],what)=>{near(seen()[0],x,what+', across');near(seen()[1],y,what+', down');};
  $('overview').onclick();
- await search('Souillac');assert.ok(!photo());near(height(),499,'100 pixels below a card without a photo');
- for(const [way,leave,then] of [['clearing it',()=>ctx.clearPlaceSelection(),422],['emptying the search field',()=>search(''),422],['the whole island',()=>$('overview').onclick(),422],
-  ['a town',()=>goRegion(ctx,'tamarin',false),422],['a road',()=>search('Baie du Cap Chamarel Case Noyale Road').then(frames),447]]){
-  await search('Ganga Talao');assert.ok(photo());near(height(),714,'100 pixels below the card with a photo');
-  await leave();assert.ok(!photo()&&$('clear-place').hidden&&!ctx.searchLocation,'No card after '+way);near(height(),then,'Height after '+way);
+ await search('Souillac');assert.ok(!photo());at([165,432],'Above a card without a photo');
+ assert.equal($('region-description').textContent,'Town','A place without a description says what it is');
+ for(const [way,leave,then] of [['clearing it',()=>ctx.clearPlaceSelection(),[195,422]],['emptying the search field',()=>search(''),[195,422]],['the whole island',()=>$('overview').onclick(),[195,422]],
+  ['a town',()=>goRegion(ctx,'tamarin',false),[195,422]],['a road',()=>search('La Valette Road').then(frames),[165,414]]]){
+  $('detail').hidden=false;await search('Trou aux Cerfs');assert.ok(photo()&&$('detail').hidden);at([165,282],'Above the card with a photo');
+  near(view(ctx),65*844/330,'All of it left of the buttons');assert.match($('region-description').textContent,/crater/);
+  await leave();assert.ok(!photo()&&$('clear-place').hidden&&!ctx.searchLocation,'No card after '+way);at(then,'After '+way);
  }
- $('overview').onclick();
+ for(let i=0;i<2;i++){await search('Reef near Petit Sable');await frames();} // The first search only loads the reefs.
+ near(view(ctx),ctx.searchLocation.view*844/330,'All of a reef, which has no streets to keep in view');
+ for(const [clientWidth,clientHeight,middle,size] of [[844,390,[566,195],65*390/312],[568,320,[428,160],65*320/160]]){
+  Object.assign(world,{clientWidth,clientHeight});await search('Trou aux Cerfs');at(middle,'Beside the card on a phone held sideways');near(view(ctx),size,'All of it between card and buttons');
+ }
+ Object.assign(world,{clientWidth:384,clientHeight:330});tops['Trou aux Cerfs']=164;await search('Trou aux Cerfs');at([162,98.4],'Above the card in a split screen, wider than tall');near(view(ctx),65*330/131.2,'All of it there');
+ Object.assign(world,host);position='relative';await search('Souillac');at([195,422],'In the middle where the card is not on the map');
+ for(const [shape,left,top,right,bottom] of [[{clientWidth:1440,clientHeight:900},0,0,1440,900],[{clientWidth:844,clientHeight:390},348,0,784,390],[host,0,64,330,690]]){
+  Object.assign(world,shape);
+  for(const name of ['Tamarin Road','Avenue du Bounty']){ // One runs from west to east, the other from north to south.
+   await search(name);await frames();
+   for(const point of ctx.selectedRoad.paths.flat()){const [x,y]=seen(fromGeo(point));assert.ok(x>left&&x<right&&y>top&&y<bottom,`All of ${name} is in the free part of ${world.clientWidth} x ${world.clientHeight}, not at ${x}, ${y}`);}
+  }
+  position='fixed';
+ }
+ $('overview').onclick();document.querySelectorAll=()=>[];
+});
+
+test('choosing a place puts the keyboard of a touch screen away, and leaves the search field focused elsewhere',async()=>{
+ let away=0;$('place-query').blur=()=>away++;
+ await search('Souillac');assert.equal(away,1);touch.matches=false;await search('Souillac');assert.equal(away,1);
+});
+
+test('the whole-island view shows all of the island on every shape of screen',async()=>{
+ const world=byId.get('world');
+ for(const [clientWidth,clientHeight] of [[320,533],[384,725],[820,1180],[844,390],[1440,900]]){
+  Object.assign(world,{clientWidth,clientHeight});$('overview').onclick();await frames();ctx.camera.updateMatrixWorld();
+  for(const point of ctx.data.land.flat()){const {x,y}=fromGeo(point).project(ctx.camera);assert.ok(Math.abs(x)<1&&Math.abs(y)<1,`${point} is on a screen of ${clientWidth} x ${clientHeight}`);}
+ }
+ Object.assign(world,host);
+});
+
+test('the wheel zooms to the spot under the pointer',async()=>{
+ const at=[300,200],spot=groundAt(ctx,...at),size=view(ctx);
+ ctx.renderer.domElement.on.wheel({preventDefault(){},stopImmediatePropagation(){},deltaY:-10,deltaMode:1,clientX:at[0],clientY:at[1]});await frames();await frames();
+ near(view(ctx),size*Math.exp(-.4),'The view');
+ ctx.camera.updateMatrixWorld();const {x,y}=spot.clone().project(ctx.camera);near((x+1)*host.clientWidth/2,at[0],'It stays, across');near((1-y)*host.clientHeight/2,at[1],'and down');
 });
 
 test('the theme and the relief switch repaint the island and rebuild the streets',async()=>{

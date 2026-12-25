@@ -98,10 +98,37 @@ try{
  await shot('desktop-place-locator');
  checks.push('named place has a visible point locator');
  await send('Emulation.setDeviceMetricsOverride',{width:390,height:664,deviceScaleFactor:1,mobile:true});
- await wait('document.querySelector("#place-locator").getBoundingClientRect().top>=document.querySelector(".explore-rail").getBoundingClientRect().bottom');
+ await wait('(()=>{const box=name=>document.querySelector(name).getBoundingClientRect(),pin=box("#place-locator");return pin.top>=box("header").bottom&&pin.bottom<=box(".region-card").top})()');
  assert.equal(await ev('getComputedStyle(document.querySelector("footer")).display'),'none','The town dock makes way for a selected place');
  await shot('390x664-place');
- checks.push('on a phone it lies below the search rail');
+ checks.push('on a phone it stands between the search bar and its card');
+ // One thing at a time lies there, and what was called for last: the settings, a building, a place.
+ const only=async shown=>assert.deepEqual(await ev('["#layers-panel","#detail",".region-card"].filter(name=>document.querySelector(name).offsetHeight)'),[shown]);
+ await click('#layers-button');await only('#layers-panel');await ready();
+ await ev('new Promise(filled=>{const list=document.querySelector("#visible-buildings");list.addEventListener("toggle",filled,{once:true});list.open=true;})');
+ await click('#visible-buildings-list button');await only('#detail');
+ await click('#layers-button');await query('Royal Flo Residence');await wait('document.querySelectorAll("#place-results button").length>0');
+ await click('#place-results button');await only('.region-card');
+ checks.push('settings, building and place take turns there');
+ // One finger moves the map by as much as it moves itself; two zoom, and are no tap on what lies under them.
+ await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
+ const gesture=async(from,to)=>{
+  const at=share=>from.map(([x,y],id)=>({x:x+(to[id][0]-x)*share,y:y+(to[id][1]-y)*share,id})),before=await ev('window.__MU_TEST__()');
+  await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:at(0)});
+  for(let i=1;i<=6;i++)await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:at(i/6)});
+  await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await sleep(300);
+  const after=await ev('window.__MU_TEST__()');return {moved:moved(before.target,after.target)/before.view*664,zoom:before.view/after.view};
+ };
+ const drag=await gesture([[260,200]],[[140,200]]);
+ assert.ok(Math.abs(drag.moved-120)<3&&Math.abs(drag.zoom-1)<.001,'One finger drags the map along: '+JSON.stringify(drag));
+ const pinch=await gesture([[150,200],[200,200]],[[125,200],[225,200]]);
+ assert.ok(Math.abs(pinch.zoom-2)<.02&&await ev('document.querySelector("#detail").hidden'),'Two fingers zoom: '+JSON.stringify(pinch));
+ await ev('document.querySelector("#overview").click()');await sleep(1200);
+ const pin=await ev('(()=>{for(const pin of document.querySelectorAll(".pin")){const {left,top,width,height}=pin.getBoundingClientRect(),at=[left+width/2,top+height/2];if(pin.contains(document.elementFromPoint(...at)))return at;}})()');
+ const carried=await gesture([pin],[[pin[0]+60,pin[1]]]);
+ assert.ok(Math.abs(carried.moved-60)<3&&await ev('window.__MU_TEST__().overview'),'A drag may start on a pin, and is no tap on it: '+JSON.stringify(carried));
+ await send('Emulation.setTouchEmulationEnabled',{enabled:false});
+ checks.push('one finger moves the map, from a pin, too; two zoom it');
 
  for(const [width,height] of [[390,844],[320,568],[960,540]]){
   await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<600});

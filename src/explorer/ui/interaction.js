@@ -9,7 +9,7 @@ import {normalizeTrafficToken} from '../traffic/traffic-tiles.js';
 import {showBuilding} from './building-detail.js';
 import {mountVisibleBuildings} from './visible-buildings.js';
 import {pickBuilding} from '../world/building-geometry.js';
-import {$} from './dom.js';
+import {$,showSettings} from './dom.js';
 import {clearPlaceSelection} from './labels.js';
 import {setupSearch} from './search-panel.js';
 import {mountWeather} from './weather.js';
@@ -50,7 +50,7 @@ export function setupInteraction(ctx,systems){
  $('rotate').onclick=()=>setRotation(!ctx.controls.autoRotate);
  $('top').onclick=()=>{ctx.topMode=!ctx.topMode;setRotation(false);$('top').classList.toggle('active',ctx.topMode);$('top').setAttribute('aria-pressed',String(ctx.topMode));ctx.controls.enableRotate=!ctx.topMode;const target=ctx.controls.target.clone();ctx.camera.position.copy(target).add(ctx.topMode?vector(0,ctx.overviewMode?7000:230,.01):vector(ctx.overviewMode?1700:90,ctx.overviewMode?7000:170,ctx.overviewMode?3900:130));ctx.controls.update();ctx.markDirty();};
  const setLayers=open=>{
-  $('layers-panel').hidden=!open;$('layers-button').setAttribute('aria-expanded',String(open));
+  showSettings(open);
   (open?$('close-layers'):$('layers-button')).focus();
  };
  $('layers-button').onclick=()=>setLayers($('layers-panel').hidden);
