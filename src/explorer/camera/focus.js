@@ -1,3 +1,4 @@
+import {Vector3} from 'three';
 /** Camera framing derived from mapped OSM building footprints.
  * This module never creates fictional streets or structures.
  * Input [lon, lat] coordinates are transformed with the same map projection
@@ -41,4 +42,16 @@ export function cameraSpan(region, mode='close') {
   if (mode === 'building') return Math.min(15, district / 4);
   // Roughly 300–400 m vertically: buildings are visible without invented density.
   return Math.max(28, Math.min(40, region.span / 52));
+}
+// Radius of the ground in the frame, around the target: where the sightlines through the four
+// corners land. A low camera sees further, and so does one that looks down from a summit.
+export function groundReach({camera,controls:{target},surface}){
+ const sight=camera.getWorldDirection(new Vector3()),fall=Math.max(.2,-sight.y);
+ return Math.max(...[[-1,-1],[-1,1],[1,-1],[1,1]].map(([x,y])=>{
+  const corner=new Vector3(x,y,0).unproject(camera),p=new Vector3();
+  let ground=target.y;
+  // Halfway to the height found each time: a full step would jump to and fro across a steep slope.
+  for(let i=0;i<8;i++){p.copy(corner).addScaledVector(sight,(corner.y-ground)/fall);ground+=((surface?.sceneHeight(p)??0)-ground)/2;}
+  return Math.hypot(p.x-target.x,p.z-target.z);
+ }));
 }

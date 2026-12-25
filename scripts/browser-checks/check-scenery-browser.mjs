@@ -17,29 +17,35 @@ try{
  await sleep(1500);
 
  await send('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false});
- for(const [query,kind] of [['7 colors','w133131985'],['Chamarel Waterfall','n248643391'],['Le Morne Brabant','n828423453'],['Trou aux Cerfs','n1891384067'],['Grand Bassin','r1789151']]){
+ const until=async(done,what)=>{let s;for(let i=0;i<80;i++){s=await state();if(done(s))return s;await sleep(200);}assert.fail(what+' '+JSON.stringify(s));};
+ const search=async query=>{
   await ev(`document.getElementById('place-query').value=${JSON.stringify(query)};document.getElementById('place-query').dispatchEvent(new Event('input'))`);
   for(let i=0;i<100&&!(await ev("document.querySelectorAll('#place-results button').length"));i++)await sleep(50);
   assert((await ev("document.querySelectorAll('#place-results button').length"))>0);
   await ev("document.querySelector('#place-results button').click()");
-  let s;for(let i=0;i<80;i++){await sleep(200);s=await state();if(s.scenery.includes(kind)&&s.sceneryMeshes>0)break;}
-  assert(s.scenery.includes(kind),JSON.stringify({query,state:s}));await sleep(1500);console.log(query,await state());assert((await state()).cachedTiles<=48);
-  if(['n828423453','n1891384067','r1789151'].includes(kind)){
-   const other=['n828423453','n1891384067','r1789151'].filter(id=>id!==kind);
-   assert(!(await state()).scenery.some(id=>other.includes(id)),'Previous distant landmark must unload');
-  }
-  const shot=await send('Page.captureScreenshot',{format:'png'});
-  const fs=await import('node:fs');fs.writeFileSync((process.env.SCREENSHOT_PREFIX||'/tmp/mu-')+kind+'.png',Buffer.from(shot.data,'base64'));
-  if(['n828423453','n1891384067','r1789151'].includes(kind)){
-   await ev("document.getElementById('terrain-enabled').checked=false;document.getElementById('terrain-enabled').dispatchEvent(new Event('change'))");
-   await sleep(1200);assert.equal((await state()).dem,false);assert((await state()).scenery.includes(kind));
-   await ev("document.getElementById('terrain-enabled').checked=true;document.getElementById('terrain-enabled').dispatchEvent(new Event('change'))");
-   await sleep(1200);assert((await state()).scenery.includes(kind));
-  }
-
+ };
+ const relief=async on=>{await ev(`document.getElementById('terrain-enabled').checked=${on};document.getElementById('terrain-enabled').dispatchEvent(new Event('change'))`);await until(s=>s.dem===on,'Terrain switch');};
+ const shoot=async id=>{const fs=await import('node:fs'),shot=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync((process.env.SCREENSHOT_PREFIX||'/tmp/mu-')+id+'.png',Buffer.from(shot.data,'base64'));};
+ // Sites with a model of their own. The falls and the summit boulder only fit the relief.
+ for(const [query,id,needsRelief] of [['7 colors','w133131985',false],['Chamarel Waterfall','n248643391',true],['Pieter Both','n1012761263',true]]){
+  await search(query);
+  await until(s=>s.scenery.includes(id)&&s.sceneryMeshes>0,query);await sleep(1500);console.log(query,await state());assert((await state()).cachedTiles<=48);
+  await shoot(id);
+  await relief(false);await until(s=>s.scenery.includes(id)!==needsRelief,query+' on the flat map');
+  await relief(true);await until(s=>s.scenery.includes(id),query+' back on the relief');
  }
- await ev("document.getElementById('terrain-enabled').checked=false;document.getElementById('terrain-enabled').dispatchEvent(new Event('change'))");
- await sleep(1000);assert.equal((await state()).dem,false);assert((await state()).scenery.includes('r1789151'));
+ assert.deepEqual((await state()).scenery,['n1012761263'],'Previous distant landmarks must unload');
+ // Sites that are the baked relief itself: framed whole, with no model.
+ for(const [query,id,view] of [['Le Morne Brabant','n828423453',150],['Trou aux Cerfs','n1891384067',65],['Ganga Talao','r1789151',75]]){
+  await search(query);
+  await until(s=>Math.abs(s.view-view)<.5&&!s.scenery.length&&s.roamKey&&!s.streetPending,query);await sleep(1500);console.log(query,await state());assert((await state()).cachedTiles<=48);
+  await shoot(id);
+ }
+ // Reduced motion skips the camera flight, not the framing: the mountain must fit.
+ await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+ await search('Le Morne Brabant');assert.equal(Math.round((await state()).view),150);
+ await send('Emulation.setEmulatedMedia',{features:[]});
+ await search('7 colors');await until(s=>s.scenery.includes('w133131985'),'Return to the dunes');
  await ev("document.querySelector('[data-layer=nature]').click()");await sleep(250);
  assert.equal((await state()).sceneryVisible,false);
  await ev("document.querySelector('[data-layer=nature]').click()");await sleep(250);

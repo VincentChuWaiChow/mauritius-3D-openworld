@@ -10,8 +10,8 @@ export function updatePlaceLocator(ctx){
  const locator=$('place-locator'),place=ctx.searchLocation;
  $('clear-place').hidden=!place;
  if(!place){locator.hidden=true;return;}
- // This marks the search coordinate, never an inferred building footprint.
- const point=fromGeo(place.center);point.y=groundY(ctx,point)+.11;point.project(ctx.camera);
+ // This marks the search coordinate, never an inferred building footprint. It stands on top of what is modelled there.
+ const point=fromGeo(place.center);point.y=groundY(ctx,point)+(place.height??0)+.11;point.project(ctx.camera);
  locator.hidden=point.z<-1||point.z>1||Math.abs(point.x)>1||Math.abs(point.y)>1;
  locator.style.left=(point.x+1)*ctx.host.clientWidth/2+'px';locator.style.top=(1-point.y)*ctx.host.clientHeight/2+'px';
  if(locator.querySelector('strong').textContent!==place.name){
@@ -21,7 +21,7 @@ export function updatePlaceLocator(ctx){
 }
 export function clearPlaceSelection(ctx){
  if(!ctx.searchLocation)return false;
- ctx.searchLocation=null;marineSource(null);renderHotspot(ctx);$('place-locator').hidden=true;$('clear-place').hidden=true;ctx.markDirty();
+ ctx.searchLocation=null;marineSource(null);renderHotspot(ctx);$('place-locator').hidden=true;$('clear-place').hidden=true;ctx.camera.clearViewOffset();ctx.markDirty();
  return true;
 }
 export function updateLabels(ctx){ctx.camera.updateMatrixWorld();updatePlaceLocator(ctx);for(const m of ctx.markers){let p=m.position.clone();p.y=p.y+.9;p.project(ctx.camera);m.el.style.left=((p.x+1)*ctx.host.clientWidth/2)+'px';m.el.style.top=((1-p.y)*ctx.host.clientHeight/2)+'px';m.el.hidden=!$('labels-check').checked||p.z>1||Math.abs(p.x)>1||Math.abs(p.y)>1;}}

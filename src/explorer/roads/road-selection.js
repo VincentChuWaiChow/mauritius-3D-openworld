@@ -1,17 +1,18 @@
 // Road hover, picking, selection outline and the on-road locator.
-import {MAX_VIEW,pose,setView,view} from '../camera/view.js';
+import {frameView,MAX_VIEW,pose,view} from '../camera/view.js';
 import {fromGeo} from '../core/geometry.js';
 import {collectFaces} from '../render/software-renderer.js';
 import {loadRoadData} from './road-data.js';
 import {$} from '../ui/dom.js';
-import {compile,groundY,group,path} from '../world/primitives.js';
+import {clearPlaceSelection} from '../ui/labels.js';
+import {compile,groundY,group,path,roadLift} from '../world/primitives.js';
 export function clearRoadHover(ctx,keepPointer=false){if(!keepPointer)ctx.roadPointer=null;ctx.roadHover=null;$('road-tooltip').hidden=true;}
 export function drawSelectedRoad(ctx){
  const old=ctx.groups.roadSelection;
  if(old){old.traverse(o=>{o.geometry?.dispose();o.material?.dispose();});ctx.root.remove(old);delete ctx.groups.roadSelection;}
  if(ctx.selectedRoad?.paths){
-  const g=group(ctx,'roadSelection');ctx.roadOutlineWidth=Math.max(.18,view(ctx)/ctx.host.clientHeight*3.5);
-  for(const points of ctx.selectedRoad.paths){const line=points.map(fromGeo);path(ctx,g,'#fffef8',line,ctx.roadOutlineWidth*2,.095);path(ctx,g,'#175b45',line,ctx.roadOutlineWidth,.105);}
+  const g=group(ctx,'roadSelection'),lift=roadLift(ctx);ctx.roadOutlineWidth=Math.max(.18,view(ctx)/ctx.host.clientHeight*3.5);
+  for(const points of ctx.selectedRoad.paths){const line=points.map(fromGeo);path(ctx,g,'#fffef8',line,ctx.roadOutlineWidth*2,.095*lift);path(ctx,g,'#175b45',line,ctx.roadOutlineWidth,.105*lift);}
   compile(ctx,g);
  }
  if(ctx.software)collectFaces(ctx);ctx.markDirty();
@@ -76,7 +77,7 @@ export async function selectRoad(ctx,road){
   if(token!==ctx.roadSelectionVersion||request.signal.aborted)return;
   const paths=bucket.roads?.[road.id]?.paths,anchorPoint=ctx.roadModule.pathAnchor(paths);
   if(!anchorPoint)throw Error();ctx.selectedRoad={road,paths,anchor:anchorPoint};
-  ctx.searchLocation=null;ctx.streetRequest?.abort();ctx.roamGeneration++;ctx.roamKey='';
+  clearPlaceSelection(ctx);ctx.streetRequest?.abort();ctx.roamGeneration++;ctx.roamKey='';
   const target=fromGeo(anchorPoint);target.y=groundY(ctx,target);
   const a=fromGeo(road.bounds.slice(0,2)),b=fromGeo(road.bounds.slice(2));
   const halfWidth=Math.max(Math.abs(a.x-target.x),Math.abs(b.x-target.x)),halfHeight=Math.max(Math.abs(a.z-target.z),Math.abs(b.z-target.z));
@@ -84,7 +85,7 @@ export async function selectRoad(ctx,road){
   const animate=!ctx.reducedMotion.matches;
   $('road-selection-status').textContent='Selected on the map · '+road.wayIds.length+' mapped '+(road.wayIds.length===1?'segment':'segments');
   $('search-status').textContent='Road selected · '+road.locality;
-  pose(ctx,target,false,animate,'close');if(ctx.animation)ctx.animation.end=desired;else setView(ctx,desired);
+  pose(ctx,target,false,animate,'close');frameView(ctx,desired);
   drawSelectedRoad(ctx);
   $('world-status').textContent='Selected road · '+road.name;ctx.markDirty();
  }catch(error){if(token===ctx.roadSelectionVersion&&!request.signal.aborted){$('road-selection-status').textContent='Road geometry unavailable. Select the result again to retry.';}}

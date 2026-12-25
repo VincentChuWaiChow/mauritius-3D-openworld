@@ -2,11 +2,10 @@
 import {fitCameraDepth,goRegion,MAX_VIEW,setCameraMode,setView,view} from '../camera/view.js';
 import {project} from './geo.js';
 import {vector} from './geometry.js';
-import {followSun} from './loop.js';
 import {resize} from './resize.js';
 import {trackDetail,viewportKeys} from '../streaming/track-detail.js';
 import {$} from '../ui/dom.js';
-import {THEMES} from '../world/style.js';
+import {applyTheme} from '../world/style.js';
 
 const fail = () => { throw new TypeError('Invalid Phase A visual fixture'); };
 const finite = (values, size) => Array.isArray(values) && values.length === size && [...values].every(Number.isFinite);
@@ -79,15 +78,14 @@ export function installVisualFixture(ctx, systems, host = window) {
       for (const input of document.querySelectorAll('[data-layer]')) input.checked = input.dataset.layer !== 'traffic';
       $('labels-check').checked = false;
       $('height').value = '1'; $('height-value').value = '1×'; ctx.heightScale = 1;
-      $('theme').value = preset.theme; ctx.themeId = preset.theme; Object.assign(ctx.colors, THEMES[preset.theme]);
-      ctx.scene.background.set(ctx.colors.water);
+      $('theme').value = preset.theme; applyTheme(ctx, preset.theme);
       goRegion(ctx, 'port-louis', false);
       ctx.animation = null; ctx.desiredView = null; ctx.anchor = null; ctx.held.clear();
       ctx.motionTime = 0; ctx.previousFrame = null; ctx.lastCarTime = -Infinity;
       ctx.span = preset.view; resize(ctx); ctx.controls.minZoom = ctx.span / MAX_VIEW; ctx.controls.maxZoom = ctx.span / 3; setView(ctx, ctx.span);
       const point = project(preset.target), target = vector(point.x, 0, point.z);
       ctx.controls.target.copy(target); ctx.camera.position.copy(target).add(vector(...preset.offset));
-      ctx.controls.update(); fitCameraDepth(ctx); followSun(ctx); setCameraMode(ctx, 'free');
+      ctx.controls.update(); fitCameraDepth(ctx); setCameraMode(ctx, 'free');
       ctx.lastCheck = 0; ctx.markDirty(); void trackDetail(ctx, systems);
     },
     read: () => readVisualState(ctx),

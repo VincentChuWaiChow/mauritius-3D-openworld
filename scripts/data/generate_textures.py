@@ -133,6 +133,14 @@ def make_atlas(imgs, name):
 
 make_atlas(terrain,'surface-atlas.png')
 make_atlas(buildings,'building-atlas.png')
+
+# The explorer multiplies its textures by the palette in world/style.js. They carry
+# grain and no hue, averaging 97% white, so a palette colour is drawn as authored.
+EXPLORER = OUT.parent / 'explorer' / 'textures'
+for name, image in {'asphalt': terrain[6], 'grassland': terrain[7], 'stucco': buildings[0],
+                    'roof-concrete': buildings[4], 'roof-metal': buildings[6]}.items():
+    grain = np.asarray(image.convert('L'), dtype=float)
+    Image.fromarray(np.clip(grain * 248 / grain.mean(), 0, 255).astype('uint8')).save(EXPLORER / f'{name}.png', optimize=True)
 labels1=['Lagoon & reef','Coral sand','Sugarcane','Tropical canopy','Volcanic basalt','Colored earth','Road asphalt','Grassland']
 labels2=['Stucco','Apartment windows','Masonry','Metal facade','Concrete roof','Terracotta tiles','Metal roof','Pale rooftop']
 thumb=Image.new('RGB',(1040,1200),(245,246,241))

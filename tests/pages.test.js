@@ -61,7 +61,7 @@ test('production assets and textures work under the GitHub Pages project path', 
     const bundle = await readFile(join(outDir, entry.slice(base.length)), 'utf8');
     assert.ok(bundle.includes(base + 'explorer/'));
     assert.doesNotMatch(bundle, /Road helper update failed|__vite__createHotContext/, 'development HMR hooks must not ship in production');
-    for (const asset of ['tiles/index.json','mauritius-osm.json','terrain-mesh.json','textures/asphalt.png'])
+    for (const asset of ['tiles/index.json','mauritius-osm.json',...['index.json','relief.bin','land.webp','sea.webp'].map(name=>'island/'+name),'textures/asphalt.png'])
       assert.ok((await stat(join(outDir,'explorer',asset))).isFile());
     const html = await readFile(join(outDir, 'classic.html'), 'utf8');
     const assets = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(match => match[1]);

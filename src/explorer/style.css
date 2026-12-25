@@ -111,6 +111,7 @@ header,footer,.region-card,.right-tools,#layers-panel,#detail,.credits,.place-se
 #road-locator .locator-casing{stroke:var(--cream);stroke-width:8}
 @media(max-width:600px){
  .search-active .region-card,.search-active #detail,.search-active footer,.has-road-selection footer{display:none}
+ body:has(#clear-place:not([hidden])) footer{display:none}
  .search-active .explore-rail,.has-road-selection .explore-rail{max-height:calc(100dvh - 145px)}
  .explore-rail #place-results{max-height:24dvh}
  #road-selection{padding:14px}

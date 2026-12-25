@@ -21,10 +21,9 @@ export class TileStore {
 export function visibleTileKeys(bounds,index){
  const minX=Math.floor((bounds.minLon-57)*200)-1,maxX=Math.floor((bounds.maxLon-57)*200)+1;
  const minY=Math.floor((bounds.minLat+21)*200)-1,maxY=Math.floor((bounds.maxLat+21)*200)+1;
- // Near-horizon views can cover the entire island. Use overview rather than
- // attempting an unbounded street mesh or silently dropping random buildings.
- if((maxX-minX+1)*(maxY-minY+1)>100)return null;
  const keys=[];
  for(let x=minX;x<=maxX;x++)for(let y=minY;y<=maxY;y++)if(index.has(x+'_'+y))keys.push(x+'_'+y);
- return keys;
+ // Near-horizon views can cover the entire island. Use overview rather than
+ // attempting an unbounded street mesh or silently dropping random buildings.
+ return keys.length>100?null:keys;
 }

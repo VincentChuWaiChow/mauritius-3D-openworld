@@ -69,7 +69,7 @@ try{
  await choose('Paquet Bay');assert.match(await ev("document.querySelector('#marine-source').href"),/openstreetmap\.org\/way\/351208823$/);await shot('lagoon');
  const old=(await stats()).geometryIds;await ev("document.querySelector('#theme').value='dusk';document.querySelector('#theme').dispatchEvent(new Event('change'))");
  await wait("__MU_TEST__().theme==='dusk'");assert.notDeepEqual((await stats()).geometryIds,old);assert.equal((await stats()).meshCount,initial.meshCount);
- await click('#terrain-enabled');await click('#terrain-enabled');await wait("/fallback|unavailable/.test(document.querySelector('#terrain-status').textContent)");
+ await click('#terrain-enabled');await click('#terrain-enabled');await wait("document.querySelector('#terrain-status').textContent===(__MU_TEST__().software?'Flat map':'Copernicus elevation')");
  assert.equal((await stats()).featureCount,39);
  // Hidden tab must not advance the shared foreground motion clock.
  await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});await sleep(200);

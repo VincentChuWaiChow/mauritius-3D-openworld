@@ -1,0 +1,132 @@
+// The page's own start-up on the shipped data. Node has no WebGL, so it comes up in the 2D fallback.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {registerHooks} from 'node:module';
+import {Matrix3,Vector2,Vector3} from 'three';
+import {Picture,index,picturePen,serve} from '../world/island-files.js';
+
+// Vite fills in `import.meta.env`; here the site lies at the root and no token is set.
+registerHooks({load(url,context,next){
+ const found=next(url,context);
+ return url.endsWith('/explorer/core/context.js')?{...found,source:Buffer.from(found.source).toString().replaceAll('import.meta.env','({BASE_URL:""})')}:found;
+}});
+
+const host={clientWidth:390,clientHeight:844}; // A phone held upright.
+function drawingPen(){
+ const calls=[],saved=[];let at=new Matrix3();
+ const matrix=(a,b,c,d,e,f)=>new Matrix3().set(a,c,e,b,d,f,0,0,1);
+ return {calls,setTransform(...m){at=matrix(...m);},transform(...m){at=at.clone().multiply(matrix(...m));},save(){saved.push(at);},restore(){at=saved.pop();},
+  drawImage(...args){calls.push({args,at});},clip(path){calls.push({clip:path});},fill(){},fillRect(){},beginPath(){},moveTo(){},lineTo(){},closePath(){}};
+}
+const screen=drawingPen();
+function element(){
+ const found=new Map(),pens={},el={style:{setProperty(){}},classList:{add(){},remove(){},toggle(){},contains:()=>false},dataset:{},on:{},children:[],value:'',textContent:'',hidden:true,checked:false,
+  addEventListener(type,listener){el.on[type]=listener;},removeEventListener(){},setAttribute(){},getAttribute:()=>null,removeAttribute(){},focus(){},after(){},remove(){},contains:()=>false,
+  append(...added){el.children.push(...added);},replaceChildren(...added){el.children=added;},querySelectorAll:()=>[],
+  querySelector:name=>found.get(name)??found.set(name,element()).get(name),getRootNode:()=>el,ownerDocument:{addEventListener(){},removeEventListener(){}},getBoundingClientRect:()=>({left:0,top:0,bottom:0,width:host.clientWidth,height:host.clientHeight}),
+  // A canvas read back is one of the island's pictures; the other one is the screen.
+  getContext:(type,options)=>type!=='2d'?null:options?pens.picture??=picturePen():screen};
+ return el;
+}
+const page=element(),byId=new Map([['world',Object.assign(element(),host)]]),$=page.querySelector,queue=[],still={matches:true};
+for(const id of ['terrain-enabled','labels-check'])$(id).checked=true;
+Object.assign(globalThis,{fetch:serve,Image:Picture,devicePixelRatio:1,matchMedia:()=>still,window:page,requestAnimationFrame:run=>queue.push(run),
+ Path2D:class{points=[];moveTo(x,z){this.points.push([x,z]);}lineTo(){}closePath(){}},
+ document:Object.assign(page,{hidden:false,body:element(),documentElement:element(),createElement:element,createElementNS:element,
+  getElementById:id=>byId.get(id)??$(id),querySelectorAll:()=>[]})});
+
+const load=path=>import('../../../src/explorer/'+path);
+const [{createContext},{init},{goRegion,view},{THEMES},{fromGeo},roads,{viewportKeys},{updateTraffic},labels,{buildWorld},{animateScenery}]=await Promise.all(
+ ['core/context.js','core/init.js','camera/view.js','world/style.js','core/geometry.js','roads/road-selection.js','streaming/track-detail.js','traffic/live-traffic.js','ui/labels.js','world/build-world.js','world/landmark-scenery.js'].map(load));
+const {loadRoadData}=await load('roads/road-data.js');
+const ctx=createContext();
+await init(ctx,{...roads,...labels,viewportKeys,updateTraffic,buildWorld,animateScenery,loadRoadData});
+
+let time=0;
+async function frames(){ // On the clock of camera flights, a fifth of a second apart, until flights and downloads are over.
+ for(let i=0;i<5||ctx.animation||ctx.streetRequest;i++){time=Math.max(time,performance.now())+200;for(const run of queue.splice(0))run(time);await new Promise(setImmediate);}
+}
+async function search(name){
+ $('place-query').value=name;await $('place-query').on.input();$('place-search-form').onsubmit({preventDefault(){}});
+}
+const near=(actual,expected,what)=>assert.ok(Math.abs(actual-expected)<.01,`${what}: ${actual}, not ${expected}`);
+const painted=theme=>{ // The ninth cell of the stand-in land picture is bare forest floor.
+ const {data}=ctx.island.group.children[1].material[0].map.image.getContext('2d',{});
+ assert.equal('#'+Buffer.from(data.subarray(32,35)).toString('hex'),THEMES[theme].ground.forest[0]);
+};
+const roadColours=()=>ctx.groups.roads.children.map(mesh=>mesh.userData.color);
+
+test('the page comes up with the island in the scene, painted, flat without WebGL, and with plants',async()=>{
+ assert.ok($('error').hidden,$('error-message').textContent);
+ assert.ok(ctx.software&&ctx.island.group.parent===ctx.scene,'The island is in the scene');
+ assert.ok(!$('terrain-enabled').checked&&$('terrain-enabled').disabled&&ctx.island.group.children[1].scale.y<.01,'The relief is off');
+ await frames();
+ painted('little');
+ assert.ok(ctx.groups.plants?.children.length,'Plants');
+});
+
+test('the 2D view lays sea and land where the camera sees them, the land inside the coast',async()=>{
+ const [x0,z0,x1,z1]=index.bounds,m=index.seaMargin;
+ for(const [view,go] of [['the start',()=>{}],['the whole island',()=>$('overview').onclick()]]){
+  go();await frames();screen.calls.length=0;ctx.markDirty();await frames();
+  const pictures=screen.calls.filter(c=>c.args);assert.equal(pictures.length%2,0);
+  for(const [name,call,west,north,east,south] of [['sea',pictures[0],x0-m,z0-m,x1+m,z1+m],['land',pictures[1],x0,z0,x1,z1]]){
+   const [{width,height},left,top,across,down,x,z,wide,deep]=call.args,what=`${name} from ${view}`;
+   near(x,west+left/width*(east-west),what+', west edge');near(z,north+top/height*(south-north),what+', north edge');
+   near(wide,across/width*(east-west),what+', width');near(deep,down/height*(south-north),what+', depth');
+   for(const corner of [[x+wide,z],[x,z+deep]]){
+    const pen=new Vector2(...corner).applyMatrix3(call.at),seen=new Vector3(corner[0],0,corner[1]).project(ctx.camera);
+    near(pen.x,(seen.x+1)*host.clientWidth/2,what+' across');near(pen.y,(1-seen.y)*host.clientHeight/2,what+' down');
+   }
+   // Where the window ends, the drawn part goes on, or the whole picture ends there, too.
+   const corners=[[0,0],[1,0],[0,1],[1,1]].map(([u,v])=>new Vector2(u*host.clientWidth,v*host.clientHeight).applyMatrix3(call.at.clone().invert()));
+   assert.ok(corners.every(p=>(p.x>=x||!left)&&(p.x<=x+wide||left+across===width)&&(p.y>=z||!top)&&(p.y<=z+deep||top+down===height)),what+' fills the window');
+   assert.ok(view!=='the start'||across*down<width*height/4,what+' is only the part in view');
+  }
+ }
+ const [start]=screen.calls.find(c=>c.clip).clip.points,coast=fromGeo(ctx.data.land[0][0]);
+ near(start[0],coast.x,'Coast x');near(start[1],coast.z,'Coast z');
+});
+
+test('a searched landmark fills an upright phone and still shows its streets and plants',async()=>{
+ const {x,z}=fromGeo([57.3213024,-20.4540752]),wholeIsland=()=>$('overview').onclick();
+ for(const [from,go] of [['a town',()=>{}],
+  // Tamarin leaves a camera span from which 180 works out a hair above it.
+  ['the whole island, after Tamarin',async()=>{goRegion(ctx,'tamarin',false);wholeIsland();await frames();}],
+  ['the flight to the whole island',wholeIsland]]){
+  await go();await search('Le Morne Brabant');await frames();
+  near(view(ctx),180,'View from '+from);
+  near(Math.hypot(ctx.controls.target.x-x,ctx.controls.target.z-z),0,'Distance to Le Morne from '+from);
+  assert.ok(ctx.roamingRegion?.roads.length&&ctx.groups.plants?.children.length,'Streets and plants from '+from);
+ }
+ await search('Chamarel Waterfall');const falls=ctx.searchLocation,rim=fromGeo(falls.center);
+ near(ctx.controls.target.x-rim.x,falls.middle[0],'The pool in the middle, east');near(ctx.controls.target.z-rim.z,falls.middle[1],'and south');
+ await search('Ganga Talao');near(view(ctx),75*844/390,'As much width as asked for');
+ Object.assign(byId.get('world'),{clientWidth:844,clientHeight:390});
+ await search('Ganga Talao');near(view(ctx),75,'A wide window needs no more height');
+ Object.assign(byId.get('world'),host);
+});
+
+test('on a phone a searched place lies below its card, and leaving the place takes the card along',async()=>{
+ // The rail grows with the card, so the card has to be filled before the camera makes room for it.
+ const photo=()=>!$('hotspot-media').hidden,card={'Ganga Talao':614,Souillac:399};
+ $('.explore-rail').getBoundingClientRect=()=>({bottom:$('clear-place').hidden?347:card[$('region-name').textContent]});
+ const height=()=>{ctx.camera.updateMatrixWorld();return (1-ctx.controls.target.clone().project(ctx.camera).y)*422;};
+ $('overview').onclick();
+ await search('Souillac');assert.ok(!photo());near(height(),499,'100 pixels below a card without a photo');
+ for(const [way,leave,then] of [['clearing it',()=>ctx.clearPlaceSelection(),422],['emptying the search field',()=>search(''),422],['the whole island',()=>$('overview').onclick(),422],
+  ['a town',()=>goRegion(ctx,'tamarin',false),422],['a road',()=>search('Baie du Cap Chamarel Case Noyale Road').then(frames),447]]){
+  await search('Ganga Talao');assert.ok(photo());near(height(),714,'100 pixels below the card with a photo');
+  await leave();assert.ok(!photo()&&$('clear-place').hidden&&!ctx.searchLocation,'No card after '+way);near(height(),then,'Height after '+way);
+ }
+ $('overview').onclick();
+});
+
+test('the theme and the relief switch repaint the island and rebuild the streets',async()=>{
+ $('theme').value='dusk';$('theme').onchange();
+ assert.ok(roadColours().includes(THEMES.dusk.roads),'Streets rebuilt in the new colours'); // Before a frame streams them anew.
+ painted('dusk');
+ const before=ctx.groups.roads;
+ ctx.software=false;$('terrain-enabled').checked=true;$('terrain-enabled').onchange();ctx.software=true; // As with WebGL.
+ assert.ok(ctx.surface===ctx.island.surface&&ctx.groups.roads!==before,'Streets rebuilt on the relief');
+});

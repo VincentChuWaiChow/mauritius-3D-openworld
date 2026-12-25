@@ -5,7 +5,7 @@ import {ShapeUtils,Vector2} from 'three';
 import {project} from '../../../src/explorer/core/geo.js';
 import {createStreetLayout} from '../../../src/explorer/roads/street-layout.js';
 import {ribbon} from '../../../src/explorer/roads/road-ribbon.js';
-import {roadsideTrees} from '../../../src/explorer/world/vegetation.js';
+import {plantsAround} from '../../../src/explorer/world/vegetation.js';
 
 const box=ps=>({x:Math.min(...ps.map(p=>p.x)),X:Math.max(...ps.map(p=>p.x)),z:Math.min(...ps.map(p=>p.z)),Z:Math.max(...ps.map(p=>p.z))});
 const overlap=(a,b)=>a.x<=b.X&&a.X>=b.x&&a.z<=b.Z&&a.Z>=b.z;
@@ -72,14 +72,18 @@ test('Port Louis rendered road triangles and full decorative crowns clear all lo
   if(overlap(face.b,building.b)&&interiorOverlap(face.p,building.p))collisions++;
  }
  assert.equal(collisions,0,'No positive-area road/casing triangle may intrude into a loaded footprint');
- const data=JSON.parse(readFileSync(new URL('../../../public/explorer/mauritius-osm.json',import.meta.url)));
- const planted=roadsideTrees({roads},data.land.map(r=>r.slice(0,-1).map(project)),layout)
-  .map(({palm,x,z,size})=>({x,z,radius:(palm?1.5:.85)*size}));
- assert.ok(planted.length>0,'Do not solve collisions by silently removing every decorative tree');
- assert.ok(planted.length<=180);
- for(const tree of planted)for(const poly of [...footprints,...faces.map(f=>f.p)]){
-  assert.ok(!contains(tree,poly));
-  for(let i=0;i<poly.length;i++)assert.ok(distance(tree,poly[i],poly[(i+1)%poly.length])>tree.radius+.09999);
+ // Town gardens all round the middle of the loaded streets, on flat ground.
+ const planted=plantsAround(project([57.5025,-20.1625]),60,1,{coverAt:()=>({kind:'town',tone:1}),canPlant:layout.canPlant,
+  surface:{under:()=>true,sceneHeight:()=>1,gradient:()=>[0,0]}}).map(({x,z,wide})=>({x,z,radius:.8*wide}));
+ assert.ok(planted.length>100,'Do not solve collisions by silently removing every decorative plant');
+ const obstacles=[...footprints,...faces.map(f=>f.p)].map(poly=>({poly,b:box(poly)}));
+ for(const tree of planted){
+  const reach=tree.radius+.09999,near={x:tree.x-reach,X:tree.x+reach,z:tree.z-reach,Z:tree.z+reach};
+  for(const {poly,b} of obstacles){
+   if(!overlap(near,b))continue;
+   assert.ok(!contains(tree,poly));
+   for(let i=0;i<poly.length;i++)assert.ok(distance(tree,poly[i],poly[(i+1)%poly.length])>reach);
+  }
  }
  assert.equal(JSON.stringify({roads,buildings}),original,'Source road/building geometry is unchanged');
  console.log(`Port Louis spatial proof: ${buildings.length} footprints, ${faces.length} road triangles, ${centrelineSamples} covered centreline samples, ${planted.length} clear crowns`);
