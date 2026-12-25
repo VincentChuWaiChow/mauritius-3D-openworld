@@ -18,6 +18,10 @@ export function setupSearch(ctx){
  const input=$('place-query'),results=$('place-results'),status=$('search-status');
  const dismiss=$('dismiss-search');
  setupHotspotMedia(ctx);
+ function openResults(){
+  document.body.classList.add('search-active');dismiss.hidden=false;
+  if(!$('layers-panel').offsetHeight)showSettings(false); // On a phone the results lie in their place.
+ }
  function closeResults(){
   const wasActive=!results.hidden||document.body.classList.contains('search-active');
   queryVersion++;results.hidden=true;dismiss.hidden=true;document.body.classList.remove('search-active');
@@ -61,8 +65,7 @@ export function setupSearch(ctx){
   matches=[];results.replaceChildren();results.hidden=true;
   if(!q&&ctx.clearPlaceSelection())return; // An empty field lets go of the place. On a phone that also brings back the town shortcuts.
   if(q.length<2){closeResults();status.textContent=q?'Type at least two characters':'Search a road by name and nearby town';return;}
-  document.body.classList.add('search-active');dismiss.hidden=false;
-  if(!$('layers-panel').offsetHeight)showSettings(false); // On a phone the results lie in their place.
+  openResults();
   let ready=false,marinePlaces=[],marineFailed=false,lastSignature=null;
   function paint(){
    if(!ready||token!==queryVersion)return;
@@ -101,10 +104,11 @@ export function setupSearch(ctx){
   ready=true;paint();
  }
  input.addEventListener('input',update);
+ input.addEventListener('click',()=>results.hidden&&update()); // Back to the results that were left.
  input.addEventListener('focus',async()=>{
   if(places&&ctx.roadIndex)return;
   const token=++queryVersion;
-  if(input.value.trim().length>=2){document.body.classList.add('search-active');dismiss.hidden=false;}
+  if(input.value.trim().length>=2)openResults();
   const [placesOK]=await Promise.all([loadPlaces(),loadRoadData(ctx,true)]);
   if(placesOK&&token===queryVersion)void update();
  });

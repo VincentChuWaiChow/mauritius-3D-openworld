@@ -116,7 +116,8 @@ try{
  await click('#visible-buildings-list button');await only('#detail');
  const search=async()=>{await query('Royal Flo Residence');await wait('document.querySelectorAll("#place-results button").length>0');await only('#place-results');};
  await click('#layers-button');await search();await click('#layers-button');await only('#layers-panel');
- await search();await click('#place-results button');await only('.region-card');
+ await search();await click('#dismiss-search');await click('#place-query');await wait('document.querySelectorAll("#place-results button").length>0');await only('#place-results'); // A tap into the field brings them back.
+ await click('#place-results button');await only('.region-card');
  checks.push('settings, search, building and place take turns there');
  // One finger moves the map by as much as it moves itself; two zoom, and are no tap on what lies under them.
  await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});

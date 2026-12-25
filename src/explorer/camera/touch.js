@@ -3,16 +3,19 @@
 // finger, and every pinch turns it.
 import {groundAt,setView,view} from './view.js';
 import {$} from '../ui/dom.js';
-import {setAutoRotation} from '../ui/interaction.js';
+import {setAutoRotation,TAP} from '../ui/interaction.js';
 // The middle between two fingers, and the way from one to the other; none for a single finger.
 const hand=([a,b=a])=>({x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2,dx:b.clientX-a.clientX,dy:b.clientY-a.clientY});
 export function setupTouch(ctx){
+ if(!window.TouchEvent)return; // OrbitControls reads the pointers instead.
  const {camera,controls}=ctx,held=new WeakSet(); // The map and the pins that fingers went down on, not buttons and cards.
  const fingers=e=>[...e.touches].filter(touch=>held.has(touch.target));
  let start,last,tilting; // `tilting` stays open until the fingers have moved enough to tell.
  const grip=e=>{const on=fingers(e);tilting=undefined;if(on.length)start=last=hand(on);else controls.dispatchEvent({type:'end'});};
  const move=e=>{
-  const on=fingers(e),from=last,to=last=hand(on),two=on.length>1,turnable=two&&controls.enableRotate;
+  const on=fingers(e),from=last,to=hand(on),two=on.length>1,turnable=two&&controls.enableRotate;
+  if(ctx.pointerDown&&Math.hypot(to.x-start.x,to.y-start.y)<=TAP)return; // Still a tap.
+  ctx.pointerDown=null;last=to;
   if(turnable&&tilting===undefined){
    const x=Math.abs(to.x-start.x),y=Math.abs(to.y-start.y),apart=Math.hypot(to.dx-start.dx,to.dy-start.dy);
    if(x+y>20)tilting=y>x+apart; // One finger may set off a little later than the other.

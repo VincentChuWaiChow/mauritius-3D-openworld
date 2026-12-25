@@ -71,12 +71,13 @@ export function setupInteraction(ctx,systems){
  window.addEventListener('resize',()=>resize(ctx));
  document.addEventListener('keydown',e=>handleInteractionKeyDown(ctx,e,{setLayers,setRotation}));
 }
+export const TAP=5; // Pixels that a finger or the mouse may stray in a tap.
 // A short tap opens a building, otherwise selects the nearest visible road.
 // Road lookups come in as `systems` so tests can hold the lazy index pending.
 export async function handleMapTap(ctx,systems,e){
  const {loadRoadData,pickVisibleRoad,selectRoad}=systems;
   ctx.roadDragging=false;
-  const click=ctx.pointerDown&&Math.hypot(e.clientX-ctx.pointerDown[0],e.clientY-ctx.pointerDown[1])<=5;ctx.pointerDown=null;
+  const click=ctx.pointerDown&&Math.hypot(e.clientX-ctx.pointerDown[0],e.clientY-ctx.pointerDown[1])<=TAP;ctx.pointerDown=null;
   if(!click||ctx.overviewMode)return;
   const box=ctx.renderer.domElement.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top;
   ctx.pointer.set(x/ctx.host.clientWidth*2-1,1-y/ctx.host.clientHeight*2);ctx.raycaster.setFromCamera(ctx.pointer,ctx.camera);ctx.root.updateMatrixWorld(true);

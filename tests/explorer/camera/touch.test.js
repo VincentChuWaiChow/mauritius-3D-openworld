@@ -1,7 +1,7 @@
 // Fingers on the map, on three.js's own camera and controls.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {OrthographicCamera,Vector3} from 'three';
+import {OrthographicCamera,TOUCH,Vector3} from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {setupTouch} from '../../../src/explorer/camera/touch.js';
 import {groundAt,view} from '../../../src/explorer/camera/view.js';
@@ -10,6 +10,7 @@ const degrees=Math.PI/180,W=384,H=725;
 // A part of the page. What it hears goes on to the part around it.
 const part=around=>{const on={};return {on,around,addEventListener:(type,run)=>(on[type]??=new Set()).add(run),removeEventListener(){},classList:{toggle(){}},setAttribute(){}};};
 function phone({tilt=47,turn=30}={}){
+ globalThis.window??={TouchEvent:class{}};
  const labels=part(),pin=part(labels),button=part(),canvas=Object.assign(part(),{style:{},clientHeight:H,setPointerCapture(){},
   ownerDocument:{addEventListener(){},removeEventListener(){}},getRootNode:()=>canvas,getBoundingClientRect:()=>({left:0,top:0,width:W,height:H})});
  globalThis.document={getElementById:()=>labels};
@@ -34,6 +35,15 @@ test('the ground stays under one finger, however the map is tilted and turned',(
   near(p.page(spot),[70,390],`At ${tilt}° and ${turn}°`);
   const {target:now,...after}=p.pose();near(Object.values(after),Object.values(before),'Neither zoomed nor turned');assert.notDeepEqual(now,target);near([spot.y,now[1]],[2,2],'The map stays level');
  }
+});
+test('a tap may tremble without moving the map, and a drag takes the map along from where it began',()=>{
+ const p=phone(),spot=p.spot([160,450]),before=p.pose();p.ctx.pointerDown=[160,450]; // As the page notes it for a tap.
+ p.fire('touchstart',[[160,450]]);p.fire('touchmove',[[163,454]]);assert.deepEqual(p.pose(),before);assert.ok(p.ctx.pointerDown,'Still a tap');
+ for(const at of [[164,454],[161,451]]){p.fire('touchmove',[at]);near(p.page(spot),at,'A drag, also back near its start');assert.equal(p.ctx.pointerDown,null);}
+});
+test('a browser without Touch Events keeps the touch modes of OrbitControls',()=>{
+ globalThis.window={};
+ try{const {ctx,canvas}=phone();assert.equal(ctx.controls.touches.ONE,TOUCH.ROTATE);assert.ok(!canvas.on.touchstart);}finally{delete globalThis.window;}
 });
 test('two fingers zoom and turn the map between them, and seen from above each keeps its spot',()=>{
  const from=[[110,450],[210,400]],to=[[150,300],[190,520]],p=phone({tilt:89.99}),spots=from.map(p.spot);

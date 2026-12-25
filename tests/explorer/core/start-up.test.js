@@ -146,6 +146,7 @@ test('on a phone a searched place or road stands clear of its card, and leaving 
 });
 
 test('the settings and a search take turns where they lie in the same place, as on a phone, and stay side by side elsewhere',async()=>{
+ const index=ctx.roadIndex;
  const body=new Set(),settings=$('layers-panel'),searching=()=>body.has('search-active');
  document.body.classList={add:name=>body.add(name),remove:name=>body.delete(name),toggle(){},contains:name=>body.has(name)};
  const type=async()=>{$('place-query').value='Sou';await $('place-query').on.input();};
@@ -154,8 +155,17 @@ test('the settings and a search take turns where they lie in the same place, as 
   await type();$('layers-button').onclick();assert.ok(!settings.hidden&&searching()!==phone,'Settings opened during a search');
   $('close-layers').onclick();assert.equal(searching(),!phone,'and closed again');$('layers-button').onclick();
   await type();assert.ok(searching()&&settings.hidden===phone,'A search begun with the settings open');
-  settings.hidden=true;$('dismiss-search').onclick();
+  $('dismiss-search').onclick();settings.hidden=false;ctx.roadIndex=null;
+  void $('place-query').on.focus();assert.ok(searching()&&settings.hidden===phone,'and one that still loads its places and roads');
+  ctx.roadIndex=index;settings.hidden=true;$('dismiss-search').onclick();
  }
+});
+
+test('a tap into the search field brings back the results that were left, and leaves alone what is there',async()=>{
+ const results=$('place-results'),tap=()=>$('place-query').on.click();
+ $('place-query').value='Sou';await $('place-query').on.input();const found=results.children.length;assert.ok(found>1&&!results.hidden);
+ $('dismiss-search').onclick();assert.ok(results.hidden);await tap();assert.ok(!results.hidden&&!$('dismiss-search').hidden&&results.children.length===found);
+ const [first]=results.children;await tap();assert.equal(results.children[0],first,'Not built anew');$('dismiss-search').onclick();
 });
 
 test('choosing a place puts the keyboard of a touch screen away, and leaves the search field focused elsewhere',async()=>{
