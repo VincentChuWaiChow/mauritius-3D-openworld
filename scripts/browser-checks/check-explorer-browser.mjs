@@ -46,6 +46,7 @@ try{
  console.log('interior',s);assert(s.view<3.05&&!s.overview&&s.roamKey&&s.buildingHits>0);
  assert.ok(s.simulatedCars.total>0&&s.simulatedCars.total<=14,'Uncovered interior retains local cars');
  assert.deepEqual(s.simulatedCars.routeIds,[],'No preset routes appear in the interior');
+ await ev("document.querySelector('#world canvas').focus()"); // Keys move the map while it has the focus.
  await send('Input.dispatchKeyEvent',{type:'keyDown',key:'w',code:'KeyW'});await sleep(650);await send('Input.dispatchKeyEvent',{type:'keyUp',key:'w',code:'KeyW'});const m=await state();
  assert(Math.hypot(m.target[0]-s.target[0],m.target[2]-s.target[2])>.2);console.log('WASD passed');
  for(const town of ['grand-baie','mahebourg','tamarin']){

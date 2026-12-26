@@ -38,7 +38,7 @@ Object.assign(globalThis,{fetch:serve,Image:Picture,devicePixelRatio:1,matchMedi
 const load=path=>import('../../../src/explorer/'+path);
 const [{createContext},{init},{goRegion,groundAt,view},{THEMES},{fromGeo},roads,{viewportKeys},{updateTraffic},labels,{buildWorld},{animateScenery}]=await Promise.all(
  ['core/context.js','core/init.js','camera/view.js','world/style.js','core/geometry.js','roads/road-selection.js','streaming/track-detail.js','traffic/live-traffic.js','ui/labels.js','world/build-world.js','world/landmark-scenery.js'].map(load));
-const {loadRoadData}=await load('roads/road-data.js');
+const {loadRoadData}=await load('roads/road-data.js'),{land}=await load('camera/focus.js');
 const ctx=createContext();
 await init(ctx,{...roads,...labels,viewportKeys,updateTraffic,buildWorld,animateScenery,loadRoadData});
 
@@ -49,6 +49,11 @@ async function frames(){ // On the clock of camera flights, a fifth of a second 
 async function search(name){
  $('place-query').value=name;await $('place-query').on.input();await new Promise(setImmediate);$('place-search-form').onsubmit({preventDefault(){}});
 }
+// Where on the page a spot is seen.
+const seen=(spot=ctx.controls.target)=>{
+ const {clientWidth,clientHeight}=byId.get('world');ctx.camera.updateMatrixWorld();const {x,y}=spot.clone().project(ctx.camera);
+ return [(x+1)*clientWidth/2,(1-y)*clientHeight/2];
+};
 const near=(actual,expected,what)=>assert.ok(Math.abs(actual-expected)<.01,`${what}: ${actual}, not ${expected}`);
 const painted=theme=>{ // The ninth cell of the stand-in land picture is bare forest floor.
  const {data}=ctx.island.group.children[1].material[0].map.image.getContext('2d',{});
@@ -113,7 +118,6 @@ test('on a phone a searched place or road stands clear of its card, and leaving 
  const [road,place]=cards;Object.defineProperty(road,'offsetHeight',{get:()=>road.hidden?0:150});Object.defineProperty(place,'offsetHeight',{get:()=>$('clear-place').hidden?0:200});
  road.getBoundingClientRect=()=>({top:690,right:348});place.getBoundingClientRect=()=>({top:tops[$('region-name').textContent],right:348});
  $('.right-tools').getBoundingClientRect=()=>({left:world.clientWidth-60});document.querySelectorAll=names=>names==='#road-selection,.region-card'?cards:[];let position='fixed';globalThis.getComputedStyle=()=>({position});
- const seen=(spot=ctx.controls.target)=>{ctx.camera.updateMatrixWorld();const {x,y}=spot.clone().project(ctx.camera);return [(x+1)*world.clientWidth/2,(1-y)*world.clientHeight/2];};
  const at=([x,y],what)=>{near(seen()[0],x,what+', across');near(seen()[1],y,what+', down');};
  $('overview').onclick();
  await search('Souillac');assert.ok(!photo());at([165,432],'Above a card without a photo');
@@ -189,7 +193,7 @@ test('the wheel zooms to the spot under the pointer',async()=>{
  const at=[300,200],spot=groundAt(ctx,...at),size=view(ctx);
  ctx.renderer.domElement.on.wheel({preventDefault(){},stopImmediatePropagation(){},deltaY:-10,deltaMode:1,clientX:at[0],clientY:at[1]});await frames();await frames();
  near(view(ctx),size*Math.exp(-.4),'The view');
- ctx.camera.updateMatrixWorld();const {x,y}=spot.clone().project(ctx.camera);near((x+1)*host.clientWidth/2,at[0],'It stays, across');near((1-y)*host.clientHeight/2,at[1],'and down');
+ seen(spot).forEach((v,i)=>near(v,at[i],'It stays'));
 });
 
 test('the theme and the relief switch repaint the island and rebuild the streets',async()=>{
@@ -199,4 +203,20 @@ test('the theme and the relief switch repaint the island and rebuild the streets
  const before=ctx.groups.roads;
  ctx.software=false;$('terrain-enabled').checked=true;$('terrain-enabled').onchange();ctx.software=true; // As with WebGL.
  assert.ok(ctx.surface===ctx.island.surface&&ctx.groups.roads!==before,'Streets rebuilt on the relief');
+});
+
+test('on a mountain the picture moves as asked and no more, and the view stays on the ground',async()=>{
+ const {target}=ctx.controls,landed=what=>near(target.y,ctx.ground(target),what+': the height of the view'),frame=()=>{time+=200;for(const run of queue.splice(0))run(time);};
+ goRegion(ctx,'tamarin');await frames();landed('A town');
+ await search('Pieter Both');await frames();landed('A summit');assert.ok(target.y>81);
+ const at=[300,300],spot=land(ctx,groundAt(ctx,...at)),summit=target.clone(),steps=[];assert.ok(target.y-spot.y>10,'A slope under the pointer');
+ ctx.renderer.domElement.on.wheel({preventDefault(){},stopImmediatePropagation(){},deltaY:-40,deltaMode:1,clientX:at[0],clientY:at[1]});await frames();await frames();
+ seen(spot).forEach((v,i)=>near(v,at[i],'The wheel zooms to the spot under the pointer'));landed('After the wheel');
+ await search('Pieter Both');await frames();ctx.held.add('w');
+ for(let i=0,last=seen(summit)[1];i<9;i++){frame();const now=seen(summit)[1];steps.push(now-last);last=now;landed('On the way');}
+ ctx.held.clear();assert.ok(target.y<60,'Down from the summit');steps.forEach(step=>near(step,steps[0],'Each frame goes as far'));
+ goRegion(ctx,'tamarin');ctx.animation.start=time;frame();assert.ok(ctx.animation&&Math.abs(target.y-ctx.ground(target))>5,'High above the ground');ctx.controls.dispatchEvent({type:'start'});
+ const still=seen(spot);frame();frame();seen(spot).forEach((v,i)=>near(v,still[i],'A flight that is broken off stands still at once'));landed('Broken off');
+ await search('Le Pouce');await frames();const {x,z}=target,tilt=ctx.controls.getPolarAngle();$('terrain-enabled').checked=false;$('terrain-enabled').onchange();await frames();
+ near(target.x,x,'Without the relief the same spot is in the middle, east');near(target.z,z,'and south');near(target.y,0,'and down');near(ctx.controls.getPolarAngle(),tilt,'The view is tilted as before');
 });

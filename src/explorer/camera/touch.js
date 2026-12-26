@@ -1,6 +1,7 @@
 // Touch as on other phone maps: the ground stays under the fingers. One finger moves it, two also zoom and turn it,
 // and two that slide up or down together tilt the view. In OrbitControls' own touch modes a tilted map lags behind the
 // finger, and every pinch turns it.
+import {land} from './focus.js';
 import {groundAt,setView,view} from './view.js';
 import {$} from '../ui/dom.js';
 import {setAutoRotation,TAP} from '../ui/interaction.js';
@@ -10,8 +11,12 @@ export function setupTouch(ctx){
  if(!window.TouchEvent)return; // OrbitControls reads the pointers instead.
  const {camera,controls}=ctx,held=new WeakSet(); // The map and the pins that fingers went down on, not buttons and cards.
  const fingers=e=>[...e.touches].filter(touch=>held.has(touch.target));
- let start,last,tilting; // `tilting` stays open until the fingers have moved enough to tell.
- const grip=e=>{const on=fingers(e);tilting=undefined;if(on.length)start=last=hand(on);else controls.dispatchEvent({type:'end'});};
+ // `level` is how high the ground lies between the fingers. `tilting` stays open until they have moved enough to tell.
+ let start,last,level,tilting;
+ const grip=e=>{
+  const on=fingers(e);tilting=undefined;if(!on.length){controls.dispatchEvent({type:'end'});return;}
+  start=last=hand(on);level=land(ctx,groundAt(ctx,last.x,last.y)).y;
+ };
  const move=e=>{
   const on=fingers(e),from=last,to=hand(on),two=on.length>1,turnable=two&&controls.enableRotate;
   if(ctx.pointerDown&&Math.hypot(to.x-start.x,to.y-start.y)<=TAP)return; // Still a tap.
@@ -21,10 +26,10 @@ export function setupTouch(ctx){
    if(x+y>20)tilting=y>x+apart; // One finger may set off a little later than the other.
   }
   if(tilting){controls.rotateUp((to.y-from.y)/ctx.host.clientHeight*2*Math.PI);return;}
-  const ground=groundAt(ctx,from.x,from.y);
+  const ground=groundAt(ctx,from.x,from.y,level);
   if(two)setView(ctx,view(ctx)*Math.hypot(from.dx,from.dy)/(Math.hypot(to.dx,to.dy)||1));
   if(turnable)controls.rotateLeft(Math.atan2(from.dy,from.dx)-Math.atan2(to.dy,to.dx));
-  ground.sub(groundAt(ctx,to.x,to.y));camera.position.add(ground);controls.target.add(ground);
+  ground.sub(groundAt(ctx,to.x,to.y,level));camera.position.add(ground);controls.target.add(ground);
  };
  const press=e=>{
   // Whatever a finger went down on hears of it to the end, even a pin that goes when the streets are built anew.

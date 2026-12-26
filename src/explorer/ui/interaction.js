@@ -60,7 +60,10 @@ export function setupInteraction(ctx,systems){
  document.querySelectorAll('[data-layer]').forEach(input=>input.onchange=()=>{ctx.groups[input.dataset.layer].visible=input.checked;ctx.markDirty();});$('labels-check').onchange=()=>ctx.markDirty();$('height').oninput=()=>{ctx.heightScale=+$('height').value;$('height-value').value=ctx.heightScale+'×';rebuild();};
  const rebuild=()=>buildWorld(ctx,ctx.roamingRegion??ctx.current,ctx.overviewMode);
  $('theme').onchange=()=>{applyTheme(ctx,$('theme').value);rebuild();};
- $('terrain-enabled').onchange=()=>{applyRelief(ctx);rebuild();};
+ $('terrain-enabled').onchange=()=>{
+  const {target}=ctx.controls,before=target.y;
+  applyRelief(ctx);target.y=ctx.ground(target);ctx.camera.position.y+=target.y-before;rebuild(); // The same spot stays in the middle.
+ };
  $('help').onclick=$('credits-button').onclick=()=>$('about').showModal();$('close-about').onclick=()=>$('about').close();$('about').onclick=e=>{if(e.target===$('about'))$('about').close()};$('close-detail').onclick=()=>closeBuildingDetail(ctx);
  ctx.renderer.domElement.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||ctx.roadDragging)return;const box=ctx.renderer.domElement.getBoundingClientRect();ctx.roadPointer={x:e.clientX-box.left,y:e.clientY-box.top};});
  ctx.renderer.domElement.addEventListener('pointerleave',()=>clearRoadHover(ctx));

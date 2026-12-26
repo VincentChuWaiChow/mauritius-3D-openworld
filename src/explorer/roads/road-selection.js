@@ -79,7 +79,7 @@ export async function selectRoad(ctx,road){
   const paths=bucket.roads?.[road.id]?.paths,anchorPoint=ctx.roadModule.pathAnchor(paths);
   if(!anchorPoint)throw Error();ctx.selectedRoad={road,paths,anchor:anchorPoint};
   clearPlaceSelection(ctx);ctx.streetRequest?.abort();ctx.roamGeneration++;ctx.roamKey='';
-  const target=fromGeo(anchorPoint);target.y=groundY(ctx,target);
+  const target=fromGeo(anchorPoint);
   const a=fromGeo(road.bounds.slice(0,2)),b=fromGeo(road.bounds.slice(2));
   const halfWidth=Math.max(Math.abs(a.x-target.x),Math.abs(b.x-target.x)),halfHeight=Math.max(Math.abs(a.z-target.z),Math.abs(b.z-target.z));
   const animate=!ctx.reducedMotion.matches;

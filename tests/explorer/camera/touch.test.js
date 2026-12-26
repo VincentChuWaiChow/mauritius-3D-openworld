@@ -4,27 +4,28 @@ import assert from 'node:assert/strict';
 import {OrthographicCamera,TOUCH,Vector3} from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {setupTouch} from '../../../src/explorer/camera/touch.js';
-import {groundAt,view} from '../../../src/explorer/camera/view.js';
+import {land} from '../../../src/explorer/camera/focus.js';
+import {fitCameraDepth,groundAt,view} from '../../../src/explorer/camera/view.js';
 
 const degrees=Math.PI/180,W=384,H=725;
 // A part of the page. What it hears goes on to the part around it.
 const part=around=>{const on={};return {on,around,addEventListener:(type,run)=>(on[type]??=new Set()).add(run),removeEventListener(){},classList:{toggle(){}},setAttribute(){}};};
-function phone({tilt=47,turn=30}={}){
+function phone({tilt=47,turn=30,ground=()=>2}={}){
  globalThis.window??={TouchEvent:class{}};
  const labels=part(),pin=part(labels),button=part(),canvas=Object.assign(part(),{style:{},clientHeight:H,setPointerCapture(){},
   ownerDocument:{addEventListener(){},removeEventListener(){}},getRootNode:()=>canvas,getBoundingClientRect:()=>({left:0,top:0,width:W,height:H})});
  globalThis.document={getElementById:()=>labels};
  const camera=new OrthographicCamera(-45*W/H/2,45*W/H/2,22.5,-22.5,.1,4000);
- camera.position.setFromSphericalCoords(230,(90-tilt)*degrees,turn*degrees);camera.position.y+=2; // On a hill.
- const controls=new OrbitControls(camera,canvas),ctx={camera,controls,renderer:{domElement:canvas},host:canvas,span:45,markDirty(){}};
- controls.target.y=2;controls.maxPolarAngle=Math.PI*.43;controls.update();setupTouch(ctx);
+ camera.position.setFromSphericalCoords(230,(90-tilt)*degrees,turn*degrees);camera.position.y+=ground({x:0,z:0});
+ const controls=new OrbitControls(camera,canvas),ctx={camera,controls,renderer:{domElement:canvas},host:canvas,span:45,surface:{sceneHeight:ground},cameraOffset:new Vector3(),markDirty(){}};
+ controls.target.y=ground({x:0,z:0});controls.maxPolarAngle=Math.PI*.43;controls.update();setupTouch(ctx);
  // As in a browser, each part of the page that a finger went down on hears of all of them, also of the last one that lifts.
- const fire=(type,fingers,on=fingers.map(()=>canvas),heard=on)=>{const touches=fingers.map(([clientX,clientY],i)=>({clientX,clientY,target:on[i]}));for(const target of new Set(heard))for(let at=target;at;at=at.around)at.on[type]?.forEach(run=>run({target,touches}));};
+ const fire=(type,fingers,on=fingers.map(()=>canvas),heard=on)=>{const touches=fingers.map(([clientX,clientY],i)=>({clientX,clientY,target:on[i]}));for(const target of new Set(heard))for(let at=target;at;at=at.around)at.on[type]?.forEach(run=>run({target,touches}));land(ctx,controls.target);fitCameraDepth(ctx);controls.update();}; // As every frame does.
  // Each finger goes its way in ten steps. `lift` ends the gesture.
  const move=(from,to,lift=true,on=from.map(()=>canvas))=>{fire('touchstart',from,on);for(let i=1;i<=10;i++)fire('touchmove',from.map((f,k)=>f.map((v,j)=>v+(to[k][j]-v)*i/10)),on);if(lift)fire('touchend',[],[],on);};
  const pose=()=>({tilt:90-controls.getPolarAngle()/degrees,turn:controls.getAzimuthalAngle()/degrees,view:view(ctx),target:controls.target.toArray()});
  const page=spot=>{camera.updateMatrixWorld();const {x,y}=spot.clone().project(camera);return [(x+1)*W/2,(1-y)*H/2];};
- return {ctx,pin,button,canvas,fire,move,pose,page,spot:([x,y])=>groundAt(ctx,x,y)};
+ return {ctx,pin,button,canvas,fire,move,pose,page,spot:([x,y])=>land(ctx,groundAt(ctx,x,y))};
 }
 const near=(actual,expected,what,by=1e-6)=>[actual].flat().forEach((v,i)=>assert.ok(Math.abs(v-[expected].flat()[i])<by,`${what}: ${actual}, not ${expected}`));
 
@@ -34,6 +35,17 @@ test('the ground stays under one finger, however the map is tilted and turned',(
   p.move([[160,450]],[[70,390]]);
   near(p.page(spot),[70,390],`At ${tilt}° and ${turn}°`);
   const {target:now,...after}=p.pose();near(Object.values(after),Object.values(before),'Neither zoomed nor turned');assert.notDeepEqual(now,target);near([spot.y,now[1]],[2,2],'The map stays level');
+ }
+});
+test('the ground stays under the fingers on every slope, and the view turns around the ground in its middle',()=>{
+ // From the sea up to a summit, as on the island.
+ const grounds={slope:({x,z})=>20+.6*x-.5*z,steep:({x,z})=>20+1.4*z-x,ridge:({x,z})=>30-1.5*Math.abs(x+z),cliff:({x})=>1+24*(x-3)},middle=([a,b=a])=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+ for(const [name,height] of Object.entries(grounds))for(const tilt of [90,47,15]){
+  const ground=spot=>Math.min(name==='cliff'?25:83,Math.max(0,height(spot))),p=phone({tilt,ground}),{target}=p.ctx.controls;
+  for(const [from,to] of [[[[160,450]],[[160,330]]],[[[160,450]],[[40,450]]],[[[110,460],[210,440]],[[90,360],[250,470]]],[[[160,450]],[[160,570]]],[[[160,450]],[[280,450]]]]){
+   const what=`${name} at ${tilt}°, to ${to}`,spot=p.spot(middle(from));p.move(from,to);near(p.page(spot),middle(to),what);
+   near(p.page(target),[W/2,H/2],what+': the target in the middle');assert.ok(name==='cliff'||Math.abs(target.y-ground(target))<.01,`${what}: ${target.y} on ground at ${ground(target)}`);
+  }
  }
 });
 test('a tap may tremble without moving the map, and a drag takes the map along from where it began',()=>{

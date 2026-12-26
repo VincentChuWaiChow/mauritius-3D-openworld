@@ -136,12 +136,17 @@ try{
  assert.ok(Math.abs(drag.moved-120)<3&&Math.abs(drag.zoom-1)<.001,'One finger drags the map along: '+JSON.stringify(drag));
  const pinch=await gesture([[150,200],[200,200]],[[125,200],[225,200]]);
  assert.ok(Math.abs(pinch.zoom-2)<.02&&await ev('document.querySelector("#detail").hidden'),'Two fingers zoom: '+JSON.stringify(pinch));
+ // With both of them on a menu the whole page would grow, and the map gives no way back. One still scrolls the menu.
+ await click('#layers-button');const [left,middle]=await ev('(()=>{const {x,y,height}=document.querySelector("#layers-panel").getBoundingClientRect();return [x+6,y+height/2]})()');
+ await gesture([[150,middle],[200,middle]],[[100,middle],[250,middle]]);assert.equal(await ev('visualViewport.scale'),1,'Two fingers on a menu leave the page as it is');
+ await gesture([[left,middle+40]],[[left,middle-60]]);assert.ok(await ev('document.querySelector("#layers-panel").scrollTop')>20,'One finger scrolls the settings');
+ await click('#close-layers');
  await ev('document.querySelector("#overview").click()');await sleep(1200);
  const pin=await ev('(()=>{for(const pin of document.querySelectorAll(".pin")){const {left,top,width,height}=pin.getBoundingClientRect(),at=[left+width/2,top+height/2];if(pin.contains(document.elementFromPoint(...at)))return at;}})()');
  const carried=await gesture([pin],[[pin[0]+60,pin[1]]]);
  assert.ok(Math.abs(carried.moved-60)<3&&await ev('window.__MU_TEST__().overview'),'A drag may start on a pin, and is no tap on it: '+JSON.stringify(carried));
  await send('Emulation.setTouchEmulationEnabled',{enabled:false});
- checks.push('one finger moves the map, from a pin, too; two zoom it');
+ checks.push('one finger moves the map, from a pin, too; two zoom it, and never the page');
 
  for(const [width,height] of [[390,844],[320,568],[960,540]]){
   await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<600});

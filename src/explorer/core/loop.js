@@ -1,4 +1,5 @@
 // The animation frame loop.
+import {land} from '../camera/focus.js';
 import {fitCameraDepth,setView,view} from '../camera/view.js';
 import {vector} from './geometry.js';
 import {followSun} from '../render/daylight.js';
@@ -6,7 +7,6 @@ import {softwareRender} from '../render/software-renderer.js';
 import {trackDetail} from '../streaming/track-detail.js';
 import {animateCars} from '../traffic/cars.js';
 import {updateScenery} from '../world/landmark-scenery.js';
-import {groundY} from '../world/primitives.js';
 import {updatePlants} from '../world/vegetation.js';
 // Per-frame systems come in as `systems` (wired in main.js) so tests can replace them.
 export function tick(ctx,systems,time){
@@ -23,10 +23,8 @@ export function tick(ctx,systems,time){
    const shift=vector(dx*Math.cos(a)+dz*Math.sin(a),0,-dx*Math.sin(a)+dz*Math.cos(a)).multiplyScalar(step);
    ctx.camera.position.add(shift);ctx.controls.target.add(shift);ctx.anchor=null;ctx.markDirty();
  }
- if(!ctx.animation){
-  const h=groundY(ctx,ctx.controls.target),dy=(h-ctx.controls.target.y)*(1-Math.exp(-8*delta));
-  ctx.controls.target.y+=dy;ctx.camera.position.y+=dy;if(Math.abs(dy)>.0001)ctx.markDirty();
- }
+ // The view turns around the ground in its middle, and its depth takes the camera along.
+ if(!ctx.animation)land(ctx,ctx.controls.target);
  fitCameraDepth(ctx);ctx.controls.update(delta);
  // Screen-space consumers run before renderer.render refreshes camera matrices.
  ctx.camera.updateMatrixWorld();updateRoadHover(ctx,time);

@@ -11,7 +11,6 @@ import {STREET_VIEW} from '../streaming/track-detail.js';
 import {withLandmarks} from '../world/landmarks.js';
 import {loadHotspots,renderHotspot,setupHotspotMedia,withHotspots} from './hotspot-media.js';
 import {getMarineControls} from '../world/marine-layer.js';
-import {groundY} from '../world/primitives.js';
 export const placeKindLabel=kind=>String(kind??'Place').replaceAll('_',' ').replace(/^./,letter=>letter.toUpperCase());
 export function setupSearch(ctx){
  let places=null,matches=[],placesLoading=null,queryVersion=0;
@@ -54,7 +53,7 @@ export function setupSearch(ctx){
   // The card first: on a phone the camera makes room for it.
   $('detail').hidden=true;$('region-name').textContent=place.name;$('region-description').textContent=place.description;
   renderHotspot(ctx);$('clear-place').hidden=false;reveal(document.querySelector('.region-card'));marineSource(place);input.value=place.name;status.textContent='Exploring '+place.name;
-  const target=fromGeo(place.center),[x,z]=place.middle??[0,0];target.x+=x;target.z+=z;target.y=groundY(ctx,target);
+  const target=fromGeo(place.center),[x,z]=place.middle??[0,0];target.x+=x;target.z+=z;
   // A view is the height of the whole map. It has to fit into the free part; on land no more than still shows streets.
   const {w,h}=freeArea(ctx),tall=place.view*ctx.host.clientHeight/Math.min(w,h);
   pose(ctx,target,false,!ctx.reducedMotion.matches,'close');if(place.marine){frameView(ctx,tall);void getMarineControls(ctx).then(m=>m.setEnabled(true)).catch(()=>{});}else if(place.view)frameView(ctx,Math.min(STREET_VIEW,tall),place.from);
