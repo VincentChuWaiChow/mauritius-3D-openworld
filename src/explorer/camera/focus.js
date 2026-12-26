@@ -1,3 +1,4 @@
+import {groundY} from '../world/primitives.js';
 import {Vector3} from 'three';
 /** Camera framing derived from mapped OSM building footprints.
  * This module never creates fictional streets or structures.
@@ -43,15 +44,24 @@ export function cameraSpan(region, mode='close') {
   // Roughly 300–400 m vertically: buildings are visible without invented density.
   return Math.max(28, Math.min(40, region.span / 52));
 }
+// Takes a point along the line of sight to the ground. In the picture it stays where it is; straight up or down it
+// would slide on every slope.
+export function land(ctx,point){
+ const way=ctx.controls.target.clone().sub(ctx.camera.position);way.divideScalar(way.y); // For one unit up.
+ for(let i=0,part=1,last=0;i<40;i++){
+  const rise=groundY(ctx,point)-point.y;
+  if(Math.abs(rise)<.001)break;
+  if(rise*last<0)part/=2; // Across a steep slope full steps would jump to and fro.
+  point.addScaledVector(way,rise*part);last=rise;
+ }
+ return point;
+}
 // Radius of the ground in the frame, around the target: where the sightlines through the four
 // corners land. A low camera sees further, and so does one that looks down from a summit.
-export function groundReach({camera,controls:{target},surface}){
- const sight=camera.getWorldDirection(new Vector3()),fall=Math.max(.2,-sight.y);
+export function groundReach(ctx){
+ const {camera,controls:{target}}=ctx;camera.updateMatrixWorld();
  return Math.max(...[[-1,-1],[-1,1],[1,-1],[1,1]].map(([x,y])=>{
-  const corner=new Vector3(x,y,0).unproject(camera),p=new Vector3();
-  let ground=target.y;
-  // Halfway to the height found each time: a full step would jump to and fro across a steep slope.
-  for(let i=0;i<8;i++){p.copy(corner).addScaledVector(sight,(corner.y-ground)/fall);ground+=((surface?.sceneHeight(p)??0)-ground)/2;}
-  return Math.hypot(p.x-target.x,p.z-target.z);
+  const corner=land(ctx,new Vector3(x,y,-1).unproject(camera));
+  return Math.hypot(corner.x-target.x,corner.z-target.z);
  }));
 }

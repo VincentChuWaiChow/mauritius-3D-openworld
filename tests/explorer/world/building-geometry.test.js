@@ -79,7 +79,7 @@ test('courtyard roads remain open and canopy clearance uses the inner wall',()=>
  assert.equal(layout.canPlant({x:3.05,z:5},.4),false);
 });
 function scene(){
- const nodes=new Map();globalThis.document={getElementById:id=>{if(!nodes.has(id))nodes.set(id,{append(){}});return nodes.get(id);},querySelectorAll:()=>[],createElement:()=>({setAttribute(){},querySelector:()=>({}),remove(){}})};
+ const nodes=new Map();globalThis.document={getElementById:id=>{if(!nodes.has(id))nodes.set(id,{append(){}});return nodes.get(id);},querySelectorAll:()=>[],createElement:()=>({setAttribute(){},querySelector:()=>({}),remove(){}})};globalThis.getComputedStyle=()=>({});
  const ctx={root:new Group(),markers:[],buildingHits:[],cars:[],cpuFaces:[],groups:{},selectedBuilding:null,roadTapVersion:0,
   data:{land:[],mainRoads:[],regions:[]},colors:{...THEMES.little},heightScale:1,software:false,
   controls:{target:new Vector3()},textures:()=>null,trafficLines:[],selectedRoad:null,marineControls:null,markDirty(){}};

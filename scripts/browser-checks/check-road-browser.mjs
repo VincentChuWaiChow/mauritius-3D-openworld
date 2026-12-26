@@ -151,6 +151,7 @@ try {
   await send('Emulation.setDeviceMetricsOverride', {width: 390, height: 844, deviceScaleFactor: 1, mobile: true});
   await send('Emulation.setTouchEmulationEnabled', {enabled: true, maxTouchPoints: 1});
   await send('Emulation.setEmulatedMedia', {features: [{name: 'prefers-reduced-motion', value: 'reduce'}]});
+  await click('#layers-button'); // The card of a road takes the place of open settings.
   await query(longest.name); await waitFor(`document.querySelector(${JSON.stringify(resultSelector(longest))})`, 'long road result');
   const touch = await ev(`{const b=document.querySelector(${JSON.stringify(resultSelector(longest))});b.scrollIntoView({block:'center'});const r=b.getBoundingClientRect();({x:r.x+r.width/2,y:r.y+r.height/2})}`);
   await send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [touch]});
@@ -159,7 +160,8 @@ try {
   const pose = await ev('({target:__MU_TEST__().target,view:__MU_TEST__().view})'); await sleep(250);
   assert.deepEqual(await ev('({target:__MU_TEST__().target,view:__MU_TEST__().view})'), pose, 'Reduced-motion selection must settle without a camera animation');
   assert(await ev("document.documentElement.scrollWidth<=innerWidth && document.getElementById('road-selection-name').scrollWidth<=document.getElementById('road-selection-name').clientWidth+1"), 'Long mobile names must not overflow');
-  assert(await ev("document.getElementById('road-locator').getBoundingClientRect().top>document.getElementById('road-selection').getBoundingClientRect().bottom+12"),'Mobile locator must remain below the search/selection rail');
+  assert(await ev("(()=>{const box=name=>document.querySelector(name).getBoundingClientRect(),arrow=box('#road-locator');return arrow.top>box('header').bottom+12&&arrow.bottom<box('#road-selection').top-12})()"),'Mobile locator must stand between the search bar and the card of the road');
+  assert.equal(await ev("document.querySelector('#layers-panel').hidden"), true);
   await screenshot('mobile-selected'); await click('#overview'); await cleared();
   assert.equal(await ev('__MU_TEST__().overview'), true);
   assert(await ev('__MU_TEST__().cachedTiles<=48 && __MU_TEST__().roadGeometryBuckets<=4'), 'Caches must remain bounded');

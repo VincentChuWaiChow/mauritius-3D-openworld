@@ -9,7 +9,7 @@ import {normalizeTrafficToken} from '../traffic/traffic-tiles.js';
 import {showBuilding} from './building-detail.js';
 import {mountVisibleBuildings} from './visible-buildings.js';
 import {pickBuilding} from '../world/building-geometry.js';
-import {$} from './dom.js';
+import {$,closeCoveredSettings,showSettings} from './dom.js';
 import {clearPlaceSelection} from './labels.js';
 import {setupSearch} from './search-panel.js';
 import {mountWeather} from './weather.js';
@@ -50,7 +50,8 @@ export function setupInteraction(ctx,systems){
  $('rotate').onclick=()=>setRotation(!ctx.controls.autoRotate);
  $('top').onclick=()=>{ctx.topMode=!ctx.topMode;setRotation(false);$('top').classList.toggle('active',ctx.topMode);$('top').setAttribute('aria-pressed',String(ctx.topMode));ctx.controls.enableRotate=!ctx.topMode;const target=ctx.controls.target.clone();ctx.camera.position.copy(target).add(ctx.topMode?vector(0,ctx.overviewMode?7000:230,.01):vector(ctx.overviewMode?1700:90,ctx.overviewMode?7000:170,ctx.overviewMode?3900:130));ctx.controls.update();ctx.markDirty();};
  const setLayers=open=>{
-  $('layers-panel').hidden=!open;$('layers-button').setAttribute('aria-expanded',String(open));
+  showSettings(open);
+  if(open&&!$('layers-panel').offsetHeight)ctx.dismissSearch(); // On a phone the results lie in their place.
   (open?$('close-layers'):$('layers-button')).focus();
  };
  $('layers-button').onclick=()=>setLayers($('layers-panel').hidden);
@@ -59,7 +60,12 @@ export function setupInteraction(ctx,systems){
  document.querySelectorAll('[data-layer]').forEach(input=>input.onchange=()=>{ctx.groups[input.dataset.layer].visible=input.checked;ctx.markDirty();});$('labels-check').onchange=()=>ctx.markDirty();$('height').oninput=()=>{ctx.heightScale=+$('height').value;$('height-value').value=ctx.heightScale+'×';rebuild();};
  const rebuild=()=>buildWorld(ctx,ctx.roamingRegion??ctx.current,ctx.overviewMode);
  $('theme').onchange=()=>{applyTheme(ctx,$('theme').value);rebuild();};
- $('terrain-enabled').onchange=()=>{applyRelief(ctx);rebuild();};
+ $('terrain-enabled').onchange=()=>{
+  applyRelief(ctx);
+  // The same spot stays in the middle, and a flight still ends at its own.
+  for(const [spot,eye] of [[ctx.controls.target,ctx.camera.position],[ctx.animation?.toTarget,ctx.animation?.to]])if(spot){const {y}=spot;spot.y=ctx.ground(spot);eye.y+=spot.y-y;}
+  rebuild();
+ };
  $('help').onclick=$('credits-button').onclick=()=>$('about').showModal();$('close-about').onclick=()=>$('about').close();$('about').onclick=e=>{if(e.target===$('about'))$('about').close()};$('close-detail').onclick=()=>closeBuildingDetail(ctx);
  ctx.renderer.domElement.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||ctx.roadDragging)return;const box=ctx.renderer.domElement.getBoundingClientRect();ctx.roadPointer={x:e.clientX-box.left,y:e.clientY-box.top};});
  ctx.renderer.domElement.addEventListener('pointerleave',()=>clearRoadHover(ctx));
@@ -67,17 +73,17 @@ export function setupInteraction(ctx,systems){
  ctx.renderer.domElement.addEventListener('pointerdown',e=>{ctx.roadTapVersion++;ctx.pointerDown=[e.clientX,e.clientY];clearRoadHover(ctx);ctx.dismissSearch();});
  ctx.renderer.domElement.addEventListener('pointerup',e=>handleMapTap(ctx,systems,e));
 
- window.addEventListener('resize',()=>resize(ctx));
+ window.addEventListener('resize',()=>{closeCoveredSettings();resize(ctx);}); // Also a phone that is folded.
  document.addEventListener('keydown',e=>handleInteractionKeyDown(ctx,e,{setLayers,setRotation}));
 }
+export const TAP=10; // Pixels that a finger may roll in a tap. Chrome on Android reports no move below 8.
 // A short tap opens a building, otherwise selects the nearest visible road.
 // Road lookups come in as `systems` so tests can hold the lazy index pending.
 export async function handleMapTap(ctx,systems,e){
- const {loadRoadData,pickVisibleRoad,selectRoad}=systems;
-  ctx.roadDragging=false;
-  const click=ctx.pointerDown&&Math.hypot(e.clientX-ctx.pointerDown[0],e.clientY-ctx.pointerDown[1])<=5;ctx.pointerDown=null;
-  if(!click||ctx.overviewMode)return;
-  const box=ctx.renderer.domElement.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top;
+ const {loadRoadData,pickVisibleRoad,selectRoad}=systems,down=ctx.pointerDown;
+  ctx.roadDragging=false;ctx.pointerDown=null;
+  if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>(e.pointerType==='mouse'?5:TAP)||ctx.overviewMode)return;
+  const box=ctx.renderer.domElement.getBoundingClientRect(),x=down[0]-box.left,y=down[1]-box.top;
   ctx.pointer.set(x/ctx.host.clientWidth*2-1,1-y/ctx.host.clientHeight*2);ctx.raycaster.setFromCamera(ctx.pointer,ctx.camera);ctx.root.updateMatrixWorld(true);
   const hits=ctx.groups.buildings.visible?ctx.raycaster.intersectObjects(ctx.groups.buildings.children,false):[];
   if(hits.length){const hit=hits[0],b=pickBuilding(ctx.buildingHits,hit.point,hit);if(b){ctx.buildingDetailReturnFocus=null;showBuilding(ctx,b);}return;}

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {setupMapMovement} from '../../../src/explorer/core/init.js';
+import {reveal} from '../../../src/explorer/ui/dom.js';
 import {handleInteractionKeyDown,setAutoRotation} from '../../../src/explorer/ui/interaction.js';
 
 function node(values={}){
@@ -47,6 +48,13 @@ test('Escape dismisses one topmost overlay and respects already handled search e
   handleInteractionKeyDown(f.ctx,f.event('Escape'),effects);assert.equal(f.elements.detail.hidden,true);assert(returnFocus.focused);assert.equal(rotation,0);
   handleInteractionKeyDown(f.ctx,f.event('Escape'),effects);assert.equal(rotation,1);
  }finally{globalThis.document=old;}
+});
+test('a card puts the settings away where they lie in its place, as on a phone, and not beside it',()=>{
+ const f=fixture(),old=globalThis.document,settings=f.elements['layers-panel'],button=f.elements['layers-button']=node();globalThis.document=f.doc;
+ try{for(const [position,away] of [['fixed',true],['relative',false]]){
+  globalThis.getComputedStyle=()=>({position});const card=node({hidden:true,scrollTop:229});settings.hidden=false;button.attrs['aria-expanded']='true';reveal(card);
+  assert.equal(card.hidden,false);assert.equal(card.scrollTop,0,'It opens at its start, not where the last one was left');assert.equal(settings.hidden,away);assert.equal(button.attrs['aria-expanded'],String(!away));
+ }}finally{globalThis.document=old;}
 });
 test('R resets only focused map without modifiers; rotation setter synchronizes all representations',()=>{
  const f=fixture(),old=globalThis.document;globalThis.document=f.doc;

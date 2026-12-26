@@ -1,7 +1,7 @@
 // Start-up: renderer (WebGL or 2D fallback), controls, input listeners, lights
 // and the map, island and tile-index downloads; then the first region and frame.
-import {goRegion,queueZoom,watchControls} from '../camera/view.js';
-import {vector} from './geometry.js';
+import {setupTouch} from '../camera/touch.js';
+import {goRegion,groundAt,queueZoom,watchControls} from '../camera/view.js';
 import {onVisibilityChange,tick} from './loop.js';
 import {$} from '../ui/dom.js';
 import {addDaylight} from '../render/daylight.js';
@@ -24,16 +24,13 @@ export async function init(ctx,systems){try{
  });
  [,ctx.data,ctx.island]=await Promise.all([rendererReady,mapReady,loadIsland(ctx.assets)]);
  ctx.scene.add(ctx.island.group);applyTheme(ctx,ctx.themeId);
- ctx.renderer.domElement.setAttribute('aria-label','Explore Mauritius: WASD to move, drag to rotate, point and scroll to zoom');ctx.renderer.domElement.tabIndex=0;ctx.host.append(ctx.renderer.domElement);ctx.controls=new OrbitControls(ctx.camera,ctx.renderer.domElement);ctx.controls.enableDamping=false;ctx.controls.screenSpacePanning=false;ctx.controls.maxPolarAngle=Math.PI*.43;ctx.controls.minPolarAngle=.001;ctx.controls.minZoom=.35;ctx.controls.maxZoom=18;ctx.controls.autoRotateSpeed=.4;watchControls(ctx);
+ ctx.renderer.domElement.setAttribute('aria-label','Explore Mauritius: WASD to move, drag to rotate, point and scroll to zoom. By touch, drag to move and pinch to zoom.');ctx.renderer.domElement.tabIndex=0;ctx.host.append(ctx.renderer.domElement);ctx.controls=new OrbitControls(ctx.camera,ctx.renderer.domElement);ctx.controls.enableDamping=false;ctx.controls.screenSpacePanning=false;ctx.controls.maxPolarAngle=Math.PI*.43;ctx.controls.minPolarAngle=.001;ctx.controls.minZoom=.35;ctx.controls.maxZoom=18;ctx.controls.autoRotateSpeed=.4;watchControls(ctx);
  ctx.renderer.domElement.addEventListener('wheel',e=>{
    e.preventDefault();e.stopImmediatePropagation();
-   const box=ctx.renderer.domElement.getBoundingClientRect();
-   ctx.pointer.set((e.clientX-box.left)/box.width*2-1,1-(e.clientY-box.top)/box.height*2);
-   ctx.raycaster.setFromCamera(ctx.pointer,ctx.camera);
-   const hit=ctx.raycaster.ray.intersectPlane(new THREE.Plane(vector(0,1,0),-ctx.controls.target.y),new THREE.Vector3());
-   queueZoom(ctx,Math.exp(THREE.MathUtils.clamp(e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?box.height:1)*.0025,-1,1)),hit);
+   const step=e.deltaMode===1?16:e.deltaMode===2?ctx.host.clientHeight:1;
+   queueZoom(ctx,Math.exp(THREE.MathUtils.clamp(e.deltaY*step*.0025,-1,1)),groundAt(ctx,e.clientX,e.clientY));
  },{capture:true,passive:false});
- setupMapMovement(ctx);
+ setupMapMovement(ctx);setupTouch(ctx);
  document.addEventListener('visibilitychange',()=>onVisibilityChange(ctx,systems));
  addDaylight(ctx);
  applyRelief(ctx);

@@ -21,7 +21,6 @@ const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const deadline=Date.now()+10*60_000;
 let tab,ws,id=0;
 const pending=new Map(),requests=new Map(),assetJobs=new Set();
-let fixturePage=false;
 const send=(method,params={})=>new Promise((resolve,reject)=>{
   const key=++id,timer=setTimeout(()=>{pending.delete(key);reject(Error('CDP timeout: '+method));},10_000);
   pending.set(key,{resolve,reject,timer});ws.send(JSON.stringify({id:key,method,params}));
@@ -88,7 +87,8 @@ try{
     if(m.method==='Runtime.consoleAPICalled'&&m.params.type==='error')
       report.errors.push(m.params.args.map(arg=>arg.description??String(arg.value)).join(' '));
     if(m.method==='Network.requestWillBeSent'){
-      const url=new URL(m.params.request.url);
+      // The page before the fixture may still load files while it is left. Their bodies are gone by then.
+      const url=new URL(m.params.request.url),fixturePage=m.params.documentURL.includes('visual-fixture=');
       requests.set(m.params.requestId,{url,fixturePage,local:url.origin===app.origin});
     }
     if(m.method==='Network.responseReceived'){
@@ -144,7 +144,6 @@ try{
   await waitFor(()=>ev('window.__MU_TEST__?.()?.region'),Boolean);
   assert.equal(await ev('typeof window.__MU_VISUAL__'),'undefined','Normal development page must not expose capture controls');
   app.searchParams.set('visual-fixture','1');
-  fixturePage=true;
   await send('Page.navigate',{url:app.href});
   await waitFor(()=>ev('typeof window.__MU_VISUAL__'),value=>value==='object');
   report.environment=await ev(`(()=>{

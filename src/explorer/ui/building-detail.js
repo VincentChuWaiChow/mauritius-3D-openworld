@@ -1,7 +1,7 @@
-import {$} from './dom.js';
+import {$,reveal} from './dom.js';
 import {buildingDimensions,featureKey} from '../world/building-geometry.js';
 export function showBuilding(ctx,entry){
- ctx.selectedBuilding=entry;$('detail').hidden=false;$('building-name').textContent=entry.b.name||'Island rooftop';
+ ctx.selectedBuilding=entry;reveal($('detail'));$('building-name').textContent=entry.b.name||'Island rooftop';
  const height=entry.heightInfo??buildingDimensions(entry.b,ctx.heightScale);
  const description=height.heightStatus==='mapped'?'Height from a mapped tag; not independently surveyed.':height.heightStatus==='estimated'?'Height estimated from mapped levels at 3 m per level.':'Height is representative; no usable height or level count was recorded.';
  const minimum=height.minimumMetres?` Minimum height: ${height.minimumMetres} m (${entry.b.tags?.min_height?'mapped tag':'estimated from levels'}).`:'';
