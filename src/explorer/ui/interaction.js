@@ -61,8 +61,10 @@ export function setupInteraction(ctx,systems){
  const rebuild=()=>buildWorld(ctx,ctx.roamingRegion??ctx.current,ctx.overviewMode);
  $('theme').onchange=()=>{applyTheme(ctx,$('theme').value);rebuild();};
  $('terrain-enabled').onchange=()=>{
-  const {target}=ctx.controls,before=target.y;
-  applyRelief(ctx);target.y=ctx.ground(target);ctx.camera.position.y+=target.y-before;rebuild(); // The same spot stays in the middle.
+  applyRelief(ctx);
+  // The same spot stays in the middle, and a flight still ends at its own.
+  for(const [spot,eye] of [[ctx.controls.target,ctx.camera.position],[ctx.animation?.toTarget,ctx.animation?.to]])if(spot){const {y}=spot;spot.y=ctx.ground(spot);eye.y+=spot.y-y;}
+  rebuild();
  };
  $('help').onclick=$('credits-button').onclick=()=>$('about').showModal();$('close-about').onclick=()=>$('about').close();$('about').onclick=e=>{if(e.target===$('about'))$('about').close()};$('close-detail').onclick=()=>closeBuildingDetail(ctx);
  ctx.renderer.domElement.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||ctx.roadDragging)return;const box=ctx.renderer.domElement.getBoundingClientRect();ctx.roadPointer={x:e.clientX-box.left,y:e.clientY-box.top};});

@@ -12,20 +12,21 @@ const degrees=Math.PI/180,W=384,H=725;
 const part=around=>{const on={};return {on,around,addEventListener:(type,run)=>(on[type]??=new Set()).add(run),removeEventListener(){},classList:{toggle(){}},setAttribute(){}};};
 function phone({tilt=47,turn=30,ground=()=>2}={}){
  globalThis.window??={TouchEvent:class{}};
- const labels=part(),pin=part(labels),button=part(),canvas=Object.assign(part(),{style:{},clientHeight:H,setPointerCapture(){},
+ const labels=part(),pin=part(labels),button=part(),cancelled=new Set(),canvas=Object.assign(part(),{style:{},clientHeight:H,setPointerCapture(){},
   ownerDocument:{addEventListener(){},removeEventListener(){}},getRootNode:()=>canvas,getBoundingClientRect:()=>({left:0,top:0,width:W,height:H})});
- globalThis.document={getElementById:()=>labels};
+ const over={at:canvas,left:0}; // What is under the finger as it lifts, and how often the focus has left.
+ globalThis.document={getElementById:()=>labels,elementFromPoint:()=>over.at,activeElement:{blur(){over.left++;}}};
  const camera=new OrthographicCamera(-45*W/H/2,45*W/H/2,22.5,-22.5,.1,4000);
  camera.position.setFromSphericalCoords(230,(90-tilt)*degrees,turn*degrees);camera.position.y+=ground({x:0,z:0});
  const controls=new OrbitControls(camera,canvas),ctx={camera,controls,renderer:{domElement:canvas},host:canvas,span:45,surface:{sceneHeight:ground},cameraOffset:new Vector3(),markDirty(){}};
  controls.target.y=ground({x:0,z:0});controls.maxPolarAngle=Math.PI*.43;controls.update();setupTouch(ctx);
  // As in a browser, each part of the page that a finger went down on hears of all of them, also of the last one that lifts.
- const fire=(type,fingers,on=fingers.map(()=>canvas),heard=on)=>{const touches=fingers.map(([clientX,clientY],i)=>({clientX,clientY,target:on[i]}));for(const target of new Set(heard))for(let at=target;at;at=at.around)at.on[type]?.forEach(run=>run({target,touches}));land(ctx,controls.target);fitCameraDepth(ctx);controls.update();}; // As every frame does.
+ const fire=(type,fingers,on=fingers.map(()=>canvas),heard=on)=>{const touches=fingers.map(([clientX,clientY],i)=>({clientX,clientY,target:on[i]}));for(const target of new Set(heard))for(let at=target;at;at=at.around)at.on[type]?.forEach(run=>run({target,touches,changedTouches:[{}],preventDefault:()=>cancelled.add(target)}));land(ctx,controls.target);fitCameraDepth(ctx);controls.update();}; // As every frame does.
  // Each finger goes its way in ten steps. `lift` ends the gesture.
  const move=(from,to,lift=true,on=from.map(()=>canvas))=>{fire('touchstart',from,on);for(let i=1;i<=10;i++)fire('touchmove',from.map((f,k)=>f.map((v,j)=>v+(to[k][j]-v)*i/10)),on);if(lift)fire('touchend',[],[],on);};
  const pose=()=>({tilt:90-controls.getPolarAngle()/degrees,turn:controls.getAzimuthalAngle()/degrees,view:view(ctx),target:controls.target.toArray()});
  const page=spot=>{camera.updateMatrixWorld();const {x,y}=spot.clone().project(camera);return [(x+1)*W/2,(1-y)*H/2];};
- return {ctx,pin,button,canvas,fire,move,pose,page,spot:([x,y])=>land(ctx,groundAt(ctx,x,y))};
+ return {ctx,pin,button,canvas,cancelled,over,fire,move,pose,page,spot:([x,y])=>land(ctx,groundAt(ctx,x,y))};
 }
 const near=(actual,expected,what,by=1e-6)=>[actual].flat().forEach((v,i)=>assert.ok(Math.abs(v-[expected].flat()[i])<by,`${what}: ${actual}, not ${expected}`));
 
@@ -52,6 +53,12 @@ test('a tap may tremble without moving the map, and a drag takes the map along f
  const p=phone(),spot=p.spot([160,450]),before=p.pose();p.ctx.pointerDown=[160,450]; // As the page notes it for a tap.
  p.fire('touchstart',[[160,450]]);p.fire('touchmove',[[166,458]]);assert.deepEqual(p.pose(),before);assert.ok(p.ctx.pointerDown,'Still a tap');
  for(const at of [[167,458],[161,451]]){p.fire('touchmove',[at]);near(p.page(spot),at,'A drag, also back near its start');assert.equal(p.ctx.pointerDown,null);}
+});
+test('the click of a tap does not press a button of the card that has opened under the finger',()=>{
+ const p=phone(),tap=(on,under)=>{p.over.at=under;p.cancelled.clear();p.fire('touchstart',[[160,450]],[on]);p.fire('touchend',[],[],[on]);return [p.cancelled.size,p.over.left];};
+ assert.deepEqual(tap(p.canvas,p.canvas),[0,0],'Still the map there: the browser does as ever');
+ assert.deepEqual(tap(p.canvas,p.button),[1,1],'A card: no click, and the keyboard goes as it would by the click');
+ assert.deepEqual(tap(p.pin,p.pin),[0,1],'A pin needs its click');
 });
 test('a browser without Touch Events keeps the touch modes of OrbitControls',()=>{
  globalThis.window={};

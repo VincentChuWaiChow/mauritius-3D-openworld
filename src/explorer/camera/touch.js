@@ -41,4 +41,10 @@ export function setupTouch(ctx){
  };
  controls.touches={};
  for(const surface of [ctx.renderer.domElement,$('labels')])surface.addEventListener('touchstart',press,{passive:true}); // A drag may start on a pin.
+ // A tap on the map acts as the finger lifts. Where a card has opened under it by then, the click that follows would
+ // press a button in it. Without that click a phone would leave its keyboard over the card.
+ ctx.renderer.domElement.addEventListener('touchend',e=>{
+  const {clientX,clientY}=e.changedTouches[0];
+  if(document.elementFromPoint(clientX,clientY)!==ctx.renderer.domElement){e.preventDefault();document.activeElement.blur();}
+ });
 }

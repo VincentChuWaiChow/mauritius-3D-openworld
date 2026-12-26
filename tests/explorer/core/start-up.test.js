@@ -219,4 +219,6 @@ test('on a mountain the picture moves as asked and no more, and the view stays o
  const still=seen(spot);frame();frame();seen(spot).forEach((v,i)=>near(v,still[i],'A flight that is broken off stands still at once'));landed('Broken off');
  await search('Le Pouce');await frames();const {x,z}=target,tilt=ctx.controls.getPolarAngle();$('terrain-enabled').checked=false;$('terrain-enabled').onchange();await frames();
  near(target.x,x,'Without the relief the same spot is in the middle, east');near(target.z,z,'and south');near(target.y,0,'and down');near(ctx.controls.getPolarAngle(),tilt,'The view is tilted as before');
+ goRegion(ctx,'port-louis');ctx.animation.start=time;frame();const goal=ctx.animation.toTarget.clone();ctx.software=false;$('terrain-enabled').checked=true;$('terrain-enabled').onchange();ctx.software=true;await frames();
+ near(target.x,goal.x,'The relief comes back during a flight, which ends where it was going, east');near(target.z,goal.z,'and south');landed('Port Louis');assert.ok(target.y>1,'Not at the height of the sea');
 });

@@ -141,10 +141,15 @@ try{
  await gesture([[150,middle],[200,middle]],[[100,middle],[250,middle]]);assert.equal(await ev('visualViewport.scale'),1,'Two fingers on a menu leave the page as it is');
  await gesture([[left,middle+40]],[[left,middle-60]]);assert.ok(await ev('document.querySelector("#layers-panel").scrollTop')>20,'One finger scrolls the settings');
  await click('#close-layers');
+ // The card of a building opens under the finger. A click of the same tap would press a button in it.
+ await click('[data-region=port-louis]');await sleep(1500);await ev('window.clicks=0;addEventListener("click",()=>window.clicks++,true)');
+ await gesture([[145,540]],[[145,540]]);assert.deepEqual(await ev('[!document.querySelector("#detail").hidden,window.clicks]'),[true,0],'A tap on a building opens its card and presses nothing in it');
+ await click('#close-detail');
  await ev('document.querySelector("#overview").click()');await sleep(1200);
  const pin=await ev('(()=>{for(const pin of document.querySelectorAll(".pin")){const {left,top,width,height}=pin.getBoundingClientRect(),at=[left+width/2,top+height/2];if(pin.contains(document.elementFromPoint(...at)))return at;}})()');
  const carried=await gesture([pin],[[pin[0]+60,pin[1]]]);
  assert.ok(Math.abs(carried.moved-60)<3&&await ev('window.__MU_TEST__().overview'),'A drag may start on a pin, and is no tap on it: '+JSON.stringify(carried));
+ pin[0]+=60;await gesture([pin],[pin]);assert.ok(!await ev('window.__MU_TEST__().overview'),'A tap on the pin goes to its town');
  await send('Emulation.setTouchEmulationEnabled',{enabled:false});
  checks.push('one finger moves the map, from a pin, too; two zoom it, and never the page');
 
