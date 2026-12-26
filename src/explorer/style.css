@@ -288,10 +288,11 @@ footer{bottom:64px}
  #place-locator small{display:none}
  #place-locator strong{border-radius:8px}
  #flow-credit:not([hidden]){inset:72px auto auto 8px;max-width:calc(100% - 124px)}
+ .search-active #flow-credit:not([hidden]){inset:auto auto 34px 8px} /* The results lie at the top. */
  dialog{padding:28px 24px}
 }
 @media(max-height:500px) and (min-width:560px){
  :root{--bar:340px;--room:calc(100dvh - 106px);--list:calc(100dvh - 72px)}
  .right-tools{top:8px}
- #flow-credit:not([hidden]){inset:auto 8px 34px auto;max-width:calc(100% - 364px)}
+ :root #flow-credit:not([hidden]){inset:auto 8px 34px auto;max-width:calc(100% - 364px)}
 }

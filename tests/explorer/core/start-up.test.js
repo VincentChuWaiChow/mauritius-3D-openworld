@@ -150,8 +150,8 @@ test('the settings and a search take turns where they lie in the same place, as 
  const body=new Set(),settings=$('layers-panel'),searching=()=>body.has('search-active');
  document.body.classList={add:name=>body.add(name),remove:name=>body.delete(name),toggle(){},contains:name=>body.has(name)};
  const type=async()=>{$('place-query').value='Sou';await $('place-query').on.input();};
- for(const phone of [true,false]){
-  Object.defineProperty(settings,'offsetHeight',{configurable:true,get:()=>settings.hidden||phone&&searching()?0:300});
+ let phone;Object.defineProperty(settings,'offsetHeight',{configurable:true,get:()=>settings.hidden||phone&&searching()?0:300});
+ for(phone of [true,false]){
   await type();$('layers-button').onclick();assert.ok(!settings.hidden&&searching()!==phone,'Settings opened during a search');
   $('close-layers').onclick();assert.equal(searching(),!phone,'and closed again');$('layers-button').onclick();
   await type();assert.ok(searching()&&settings.hidden===phone,'A search begun with the settings open');
@@ -159,6 +159,9 @@ test('the settings and a search take turns where they lie in the same place, as 
   void $('place-query').on.focus();assert.ok(searching()&&settings.hidden===phone,'and one that still loads its places and roads');
   ctx.roadIndex=index;settings.hidden=true;$('dismiss-search').onclick();
  }
+ await type();$('layers-button').onclick();page.on.resize();assert.ok(searching()&&!settings.hidden,'Both open in a window that stays large');
+ phone=true;ctx.camera.clearViewOffset();page.on.resize();assert.ok(searching()&&settings.hidden,'and then folded to the size of a phone');
+ assert.ok(ctx.camera.view.enabled,'The view takes the new size too');$('dismiss-search').onclick();
 });
 
 test('a tap into the search field brings back the results that were left, and leaves alone what is there',async()=>{

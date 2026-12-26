@@ -38,8 +38,8 @@ test('the ground stays under one finger, however the map is tilted and turned',(
 });
 test('a tap may tremble without moving the map, and a drag takes the map along from where it began',()=>{
  const p=phone(),spot=p.spot([160,450]),before=p.pose();p.ctx.pointerDown=[160,450]; // As the page notes it for a tap.
- p.fire('touchstart',[[160,450]]);p.fire('touchmove',[[163,454]]);assert.deepEqual(p.pose(),before);assert.ok(p.ctx.pointerDown,'Still a tap');
- for(const at of [[164,454],[161,451]]){p.fire('touchmove',[at]);near(p.page(spot),at,'A drag, also back near its start');assert.equal(p.ctx.pointerDown,null);}
+ p.fire('touchstart',[[160,450]]);p.fire('touchmove',[[166,458]]);assert.deepEqual(p.pose(),before);assert.ok(p.ctx.pointerDown,'Still a tap');
+ for(const at of [[167,458],[161,451]]){p.fire('touchmove',[at]);near(p.page(spot),at,'A drag, also back near its start');assert.equal(p.ctx.pointerDown,null);}
 });
 test('a browser without Touch Events keeps the touch modes of OrbitControls',()=>{
  globalThis.window={};

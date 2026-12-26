@@ -117,6 +117,10 @@ try{
  const search=async()=>{await query('Royal Flo Residence');await wait('document.querySelectorAll("#place-results button").length>0');await only('#place-results');};
  await click('#layers-button');await search();await click('#layers-button');await only('#layers-panel');
  await search();await click('#dismiss-search');await click('#place-query');await wait('document.querySelectorAll("#place-results button").length>0');await only('#place-results'); // A tap into the field brings them back.
+ // A window with both open that shrinks to a phone's keeps the search. The settings would stay open out of sight.
+ await click('#dismiss-search');await send('Emulation.setDeviceMetricsOverride',{width:1180,height:820,deviceScaleFactor:1,mobile:true});await click('#layers-button');await click('#place-query');
+ await wait('document.querySelectorAll("#place-results button").length>0&&document.querySelector("#layers-panel").offsetHeight>0');await send('Emulation.setDeviceMetricsOverride',{width:390,height:664,deviceScaleFactor:1,mobile:true});
+ await wait('document.querySelector("#layers-panel").hidden');await only('#place-results');
  await click('#place-results button');await only('.region-card');
  checks.push('settings, search, building and place take turns there');
  // One finger moves the map by as much as it moves itself; two zoom, and are no tap on what lies under them.

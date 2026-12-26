@@ -9,7 +9,7 @@ import {normalizeTrafficToken} from '../traffic/traffic-tiles.js';
 import {showBuilding} from './building-detail.js';
 import {mountVisibleBuildings} from './visible-buildings.js';
 import {pickBuilding} from '../world/building-geometry.js';
-import {$,showSettings} from './dom.js';
+import {$,closeCoveredSettings,showSettings} from './dom.js';
 import {clearPlaceSelection} from './labels.js';
 import {setupSearch} from './search-panel.js';
 import {mountWeather} from './weather.js';
@@ -68,18 +68,17 @@ export function setupInteraction(ctx,systems){
  ctx.renderer.domElement.addEventListener('pointerdown',e=>{ctx.roadTapVersion++;ctx.pointerDown=[e.clientX,e.clientY];clearRoadHover(ctx);ctx.dismissSearch();});
  ctx.renderer.domElement.addEventListener('pointerup',e=>handleMapTap(ctx,systems,e));
 
- window.addEventListener('resize',()=>resize(ctx));
+ window.addEventListener('resize',()=>{closeCoveredSettings();resize(ctx);}); // Also a phone that is folded.
  document.addEventListener('keydown',e=>handleInteractionKeyDown(ctx,e,{setLayers,setRotation}));
 }
-export const TAP=5; // Pixels that a finger or the mouse may stray in a tap.
+export const TAP=10; // Pixels that a finger may roll in a tap. Chrome on Android reports no move below 8.
 // A short tap opens a building, otherwise selects the nearest visible road.
 // Road lookups come in as `systems` so tests can hold the lazy index pending.
 export async function handleMapTap(ctx,systems,e){
- const {loadRoadData,pickVisibleRoad,selectRoad}=systems;
-  ctx.roadDragging=false;
-  const click=ctx.pointerDown&&Math.hypot(e.clientX-ctx.pointerDown[0],e.clientY-ctx.pointerDown[1])<=TAP;ctx.pointerDown=null;
-  if(!click||ctx.overviewMode)return;
-  const box=ctx.renderer.domElement.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top;
+ const {loadRoadData,pickVisibleRoad,selectRoad}=systems,down=ctx.pointerDown;
+  ctx.roadDragging=false;ctx.pointerDown=null;
+  if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>(e.pointerType==='mouse'?5:TAP)||ctx.overviewMode)return;
+  const box=ctx.renderer.domElement.getBoundingClientRect(),x=down[0]-box.left,y=down[1]-box.top;
   ctx.pointer.set(x/ctx.host.clientWidth*2-1,1-y/ctx.host.clientHeight*2);ctx.raycaster.setFromCamera(ctx.pointer,ctx.camera);ctx.root.updateMatrixWorld(true);
   const hits=ctx.groups.buildings.visible?ctx.raycaster.intersectObjects(ctx.groups.buildings.children,false):[];
   if(hits.length){const hit=hits[0],b=pickBuilding(ctx.buildingHits,hit.point,hit);if(b){ctx.buildingDetailReturnFocus=null;showBuilding(ctx,b);}return;}

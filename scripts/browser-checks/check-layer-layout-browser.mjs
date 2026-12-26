@@ -25,6 +25,9 @@ const ev=async expression=>{
 };
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const wait=async expression=>{for(let i=0;i<100;i++){if(await ev(expression))return;await sleep(100);}throw Error('Timed out: '+expression);};
+// Mapbox asks for its credit to be in sight for as long as its traffic is: are all four links within reach?
+const credit=()=>ev("(()=>{const e=document.querySelector('#flow-credit');e.hidden=false;const seen=[...e.querySelectorAll('a')].map(a=>{const r=a.getClientRects()[0];return a.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))});e.hidden=true;return seen})()");
+const search=q=>ev(`(()=>{const field=document.querySelector('#place-query');field.value='${q}';field.dispatchEvent(new Event('input',{bubbles:true}))})()`);
 const reports=[];
 try{
   await send('Page.enable');await send('Runtime.enable');await send('Network.enable');
@@ -87,15 +90,18 @@ try{
     for(const c of closed.controls)assert.ok(c.width>=44&&c.height>=44&&c.x>=0&&c.right<=width&&c.y>=0&&c.bottom<=height,JSON.stringify({width,c}));
     const closedShot=await send('Page.captureScreenshot',{format:'png'});
     await writeFile(`${output}/closed-${width}x${height}.png`,Buffer.from(closedShot.data,'base64'));
+    if(phone){
+      await search('Sou');await wait('document.querySelectorAll("#place-results button").length>0');
+      assert.deepEqual(await credit(),[true,true,true,true],'On a phone the credit of Mapbox must stay clear of the results of a search: '+width+'x'+height);
+      await search('');
+    }
     await ev("document.querySelector('#layers-button').click()");
     assert.equal(await ev("document.activeElement.id"),'close-layers','Opening focuses the visible exit');
     assert.equal(await ev("(()=>{const e=document.querySelector('#close-layers'),r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))})()"),true,'Close must not be behind another overlay');
     // Layer controls are intentionally disclosed after appearance adjustments.
     // Open their native disclosure before measuring the existing nine-tile grid.
     await ev("document.querySelector('.map-layer-settings').open=true");
-    // Mapbox asks for its credit to be in sight for as long as its traffic is.
-    const credit=await ev("(()=>{const e=document.querySelector('#flow-credit');e.hidden=false;const seen=[...e.querySelectorAll('a')].map(a=>{const r=a.getClientRects()[0];return a.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))});e.hidden=true;return seen})()");
-    if(phone)assert.deepEqual(credit,[true,true,true,true],'On a phone the credit of Mapbox must stay clear of the settings: '+width+'x'+height);
+    if(phone)assert.deepEqual(await credit(),[true,true,true,true],'On a phone the credit of Mapbox must stay clear of the settings: '+width+'x'+height);
     const layout=await ev(`(()=>{
       const p=document.querySelector('#layers-panel'),grid=p.querySelector('.layer-grid');p.scrollTop=0;
       const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom,right:r.right}};

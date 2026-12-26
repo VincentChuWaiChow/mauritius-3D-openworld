@@ -4,7 +4,7 @@ import {fromGeo} from '../core/geometry.js';
 import {freeArea} from '../core/resize.js';
 import {loadRoadData} from '../roads/road-data.js';
 import {clearRoadSelection,selectRoad} from '../roads/road-selection.js';
-import {$,reveal,showSettings} from './dom.js';
+import {$,closeCoveredSettings,reveal} from './dom.js';
 import {clearPlaceSelection,freeLabel,marineSource} from './labels.js';
 import {panelAlpha,searchPlaces} from './search.js';
 import {STREET_VIEW} from '../streaming/track-detail.js';
@@ -19,8 +19,7 @@ export function setupSearch(ctx){
  const dismiss=$('dismiss-search');
  setupHotspotMedia(ctx);
  function openResults(){
-  document.body.classList.add('search-active');dismiss.hidden=false;
-  if(!$('layers-panel').offsetHeight)showSettings(false); // On a phone the results lie in their place.
+  document.body.classList.add('search-active');dismiss.hidden=false;closeCoveredSettings();
  }
  function closeResults(){
   const wasActive=!results.hidden||document.body.classList.contains('search-active');
